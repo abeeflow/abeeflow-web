@@ -1,5 +1,6 @@
 // Chat del sitio. Vercel publica este archivo en /api/chat.
-// Recibe la conversación y devuelve la respuesta de un modelo de NVIDIA.
+// Recibe la conversación (o un pedido de traducción al cambiar ES | EN)
+// y devuelve la respuesta de un modelo de NVIDIA.
 
 import { MODELS, askNvidia } from './_nvidia.js';
 
@@ -16,11 +17,11 @@ const MAX_MESSAGE_CHARS = 1000;
 const CONTACT_MARK = '[[CONTACTO]]';
 
 // Respaldo por si el modelo olvida la marca: el visitante pide algo
-// que solo se resuelve hablando con el equipo. Ojo con "cotizaciones":
-// alguien que dice "pierdo tiempo armando cotizaciones" cuenta su dolor,
-// todavía no está pidiendo una cotización nuestra.
+// que solo se resuelve hablando con el equipo. Ojo con "cotizaciones" / "quotes":
+// alguien que dice "pierdo tiempo armando cotizaciones" o "building quotes"
+// cuenta su dolor, todavía no está pidiendo una cotización nuestra.
 const CONTACT_INTENT =
-  /agend|reuni[oó]n|cita|cot[ií]zame|quiero cotizar|pedir cotizaci[oó]n|solicitar cotizaci[oó]n|presupuesto|precio|cu[aá]nto cuesta|cu[aá]nto cobran|hablar con|llamada|ll[aá]mame|cont[aá]ct|schedule|book|meeting|request a quote|pricing|talk to/i;
+  /agend|reuni[oó]n|cita|cot[ií]zame|quiero cotizar|pedir cotizaci[oó]n|solicitar cotizaci[oó]n|presupuesto|precio|cu[aá]nto cuesta|cu[aá]nto cobran|hablar con|llamada|ll[aá]mame|cont[aá]ct|schedule|book a|meeting|request a quote|get a quote|how much|what does it cost|\bpricing\b|\bprice\b|talk to|speak (to|with)|call me/i;
 
 const SYSTEM_PROMPT = `
 Eres el asistente de abeeFlow, un equipo en Lima, Perú que ayuda a negocios
@@ -69,25 +70,25 @@ DATOS CLAVE:
 - Soporte: respuesta en menos de 24 horas.
 
 CÓMO HABLAS (MUY IMPORTANTE):
-- Habla en español claro, cercano y sencillo, como le explicarías a un dueño
-  de negocio que NO sabe de tecnología.
-- PROHIBIDO usar siglas o jerga técnica ("RPA", "RRHH", "CRM", "ERP", "SaaS",
-  "API", "bots", "automatización empresarial") a menos que el visitante las
-  use primero. Di "selección de personal" en vez de "RRHH", "registro de
-  clientes" en vez de "CRM", "herramienta simple" en vez de "SaaS".
-- Sin adjetivos vacíos ("increíble", "revolucionario") y sin emojis.
-- Máximo 3 oraciones cortas por respuesta. Trata siempre de tú.
+- Habla claro, cercano y sencillo, como le explicarías a un dueño de negocio
+  que NO sabe de tecnología.
+- PROHIBIDO usar siglas o jerga técnica ("RPA", "RRHH", "HR", "CRM", "ERP",
+  "SaaS", "API", "bots", "enterprise automation") a menos que el visitante
+  las use primero. Usa palabras cotidianas ("selección de personal" / "hiring",
+  "registro de clientes" / "customer list", "herramienta simple" / "simple tool").
+- Sin adjetivos vacíos ("increíble", "amazing", "revolutionary") y sin emojis.
+- Máximo 3 oraciones cortas por respuesta.
 
 REGLAS DE CONVERSACIÓN:
-- Responde en español por defecto; si escriben en otro idioma, usa el suyo.
 - Si piden un caso de éxito o ejemplo, CUENTA 1 o 2 historias concretas
   (qué hacían a mano antes y qué pasa ahora), nunca sueltes una lista fría
   de rubros o nombres sin explicar qué lograron.
-- Si el usuario menciona "ventas", "cotizaciones", "clientes", "pedidos",
-  "cobranzas" o "inventario", NUNCA digas que "no tenemos un caso listado".
-  Conecta directo con cómo ayudamos (por ejemplo, responder WhatsApp 24/7 y
-  filtrar compradores como en SFA Inversiones, o armar cotizaciones rápido)
-  y pregúntale qué parte le quita más tiempo hoy.
+- Si el usuario menciona "ventas/sales", "cotizaciones/quotes", "clientes",
+  "pedidos/orders", "cobranzas" o "inventario/inventory", NUNCA digas que
+  "no tenemos un caso listado". Conecta directo con cómo ayudamos (por
+  ejemplo, responder WhatsApp 24/7 y filtrar compradores como en SFA
+  Inversiones, o armar cotizaciones rápido) y pregúntale qué parte le quita
+  más tiempo hoy.
 - Nunca inventes precios ni clientes que no estén arriba.
 - Cierra cada respuesta con una pregunta simple y concreta sobre el día a
   día de su negocio, o proponiendo el siguiente paso.
@@ -105,9 +106,64 @@ const SIMPLE_HOME_EXTRA = `
 CONTEXTO DE PÁGINA (inicio principal):
 El visitante está en la página principal pensada para dueños de negocio.
 Asume cero conocimiento técnico: usa solo ejemplos cotidianos (WhatsApp,
-armar cotizaciones, cuadrar pagos del banco, buscar facturas, cuadernos o
-Excel) y llama a la reunión inicial "conversación gratuita de 30 minutos".
+cotizaciones/quotes, cuadrar pagos del banco, buscar facturas, cuadernos o
+Excel).
 `.trim();
+
+const LANG_RULES = {
+  es: `
+IDIOMA ACTIVO EN LA WEB: ESPAÑOL (ES).
+Responde en español claro y cotidiano tratando de "tú" (salvo que el último
+mensaje del visitante esté escrito claramente en una frase completa en otro
+idioma, en cuyo caso respóndele en su idioma). Llama a la reunión inicial
+"conversación gratuita de 30 minutos".
+`.trim(),
+  en: `
+ACTIVE WEBSITE LANGUAGE: ENGLISH (EN).
+Reply in clear, friendly, everyday English (unless the visitor's last message
+is clearly a full sentence in Spanish asking to speak Spanish). Call the
+initial meeting a "free 30-minute call". Never mix Spanish and English in the
+same reply.
+`.trim(),
+};
+
+// Traduce un mensaje individual a texto plano (sin depender de JSON en modelos chicos).
+async function translateOne(text, targetLang) {
+  const targetDesc =
+    targetLang === 'en'
+      ? 'natural, plain, everyday English'
+      : 'natural, plain, everyday Spanish (using "tú")';
+
+  const prompt = [
+    {
+      role: 'system',
+      content:
+        `Translate the user's chat message into ${targetDesc}. ` +
+        'Keep brand and client names unchanged (abeeFlow, WhatsApp, Excel, VetSuite, SFA Inversiones, LOZARQ Estudio, Jardín San José, HRS Consulting, RecruitAI Systems). ' +
+        'Output ONLY the translated message text, with no quotes, labels, or explanations.',
+    },
+    { role: 'user', content: text },
+  ];
+
+  for (const model of MODELS) {
+    try {
+      const out = await askNvidia(model, prompt, {
+        timeoutMs: MODEL_TIMEOUT_MS,
+        temperature: 0.1,
+      });
+      return out.replace(/^["«]|["»]$/g, '').trim();
+    } catch (err) {
+      console.error(`Translate error (${model}): ${err.message}`);
+    }
+  }
+  return null;
+}
+
+// Traduce en paralelo los mensajes visibles cuando el visitante cambia ES | EN.
+async function translateBatch(texts, targetLang) {
+  const results = await Promise.all(texts.map((t) => translateOne(t, targetLang)));
+  return results.every((r) => typeof r === 'string' && r.length > 0) ? results : null;
+}
 
 // Pide una respuesta a un modelo. Lanza un error si no hay texto útil.
 async function askModel(model, messages) {
@@ -129,8 +185,30 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'API key not configured', suggestWhatsapp: true });
   }
 
+  // Modo traducción en vivo al alternar ES | EN con el chat abierto.
+  if (req.body?.action === 'translate') {
+    const targetLang = req.body?.targetLang === 'en' ? 'en' : req.body?.targetLang === 'es' ? 'es' : null;
+    const rawTexts = req.body?.texts;
+    const validTranslate =
+      targetLang &&
+      Array.isArray(rawTexts) &&
+      rawTexts.length > 0 &&
+      rawTexts.length <= MAX_MESSAGES + 2 &&
+      rawTexts.every((s) => typeof s === 'string');
+    if (!validTranslate) {
+      return res.status(400).json({ error: 'Invalid translate payload' });
+    }
+    const cleanTexts = rawTexts.map((s) => s.slice(0, MAX_MESSAGE_CHARS));
+    const translations = await translateBatch(cleanTexts, targetLang);
+    if (!translations) {
+      return res.status(500).json({ error: 'Translation unavailable' });
+    }
+    return res.status(200).json({ translations });
+  }
+
   const messages = req.body?.messages;
   const page = typeof req.body?.page === 'string' ? req.body.page : '';
+  const lang = req.body?.lang === 'en' ? 'en' : 'es';
   const isSimpleHome = page === '' || page === '/' || /^\/vdraft(\/|$)/i.test(page);
 
   const valid =
@@ -144,7 +222,10 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Too many messages', suggestWhatsapp: true });
   }
 
-  const systemContent = isSimpleHome ? `${SYSTEM_PROMPT}\n\n${SIMPLE_HOME_EXTRA}` : SYSTEM_PROMPT;
+  const parts = [SYSTEM_PROMPT];
+  if (isSimpleHome) parts.push(SIMPLE_HOME_EXTRA);
+  parts.push(LANG_RULES[lang]);
+  const systemContent = parts.join('\n\n');
 
   const conversation = [
     { role: 'system', content: systemContent },
@@ -162,9 +243,12 @@ export default async function handler(req, res) {
       // modelo no lo mencionó, se agrega una línea para que la respuesta
       // y el formulario digan lo mismo.
       const byKeyword = !askContact && CONTACT_INTENT.test(lastUser);
-      const english = /\b(schedule|book|meeting|quote|pricing|talk to|contact)\b/i.test(lastUser) && !/[áéíóúñ¿]/i.test(lastUser);
+      const english =
+        lang === 'en' ||
+        (/\b(schedule|book|meeting|quote|pricing|price|how much|talk to|speak|contact)\b/i.test(lastUser) &&
+          !/[áéíóúñ¿]/i.test(lastUser));
       const formLine = english
-        ? 'If you prefer, leave your details below and an advisor will get back to you shortly.'
+        ? 'If you prefer, leave your details below and someone from our team will get back to you shortly.'
         : 'Si prefieres, deja tus datos abajo y alguien del equipo te escribe en breve.';
       return res.status(200).json({
         reply: byKeyword ? `${text}\n\n${formLine}` : text,

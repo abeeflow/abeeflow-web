@@ -248,6 +248,137 @@ export const translations = {
         ask: 'Quiero hablar con un asesor.',
         reply: 'Perfecto. Déjanos tus datos y una persona del equipo te escribe en breve. También puedes elegir un horario.'
       }
+    },
+    simpleHome: {
+      hero: {
+        lead: 'Menos Excel y WhatsApp a mano.',
+        rest: 'Más tiempo para hacer crecer tu negocio.',
+        description: 'Nos encargamos de las tareas repetitivas que hoy te quitan horas: responder mensajes, armar cotizaciones, cuadrar pagos del banco y pasar datos de un lado a otro. Sin programas complicados ni saber de tecnología.',
+        cta: 'Agendar conversación gratis',
+        whatsapp: 'Escríbenos por WhatsApp',
+        facts: [
+          '30 minutos gratis, sin compromiso',
+          'Precio y fecha fijos por escrito',
+          'Sin frenar tu negocio mientras lo armamos'
+        ],
+        cells: {
+          nw: 'CUENTAS',
+          ne: 'MENSAJES',
+          w: 'VENTAS',
+          e: 'AGENDA',
+          sw: 'PEDIDOS',
+          se: 'CLIENTES'
+        }
+      },
+      pains: {
+        title: '¿Te suena familiar?',
+        subtitle: 'Tareas del día a día que te quitan horas, y cómo quedan resueltas.',
+        now: 'Hoy',
+        fix: 'Con abeeFlow',
+        items: [
+          {
+            pain: 'Respondes las mismas preguntas por WhatsApp todo el día.',
+            fix: 'Un asistente contesta al instante a cualquier hora, pide los datos y te avisa cuando alguien ya quiere comprar.'
+          },
+          {
+            pain: 'Revisar pagos y cuadrar el banco te toma horas cada día.',
+            fix: 'Tus movimientos se revisan solos y ves al toque si falta algo. Un negocio pasó de tardar 8 horas al día a tenerlo listo en 30 minutos.'
+          },
+          {
+            pain: 'Copias los mismos datos a mano del WhatsApp o correo al Excel.',
+            fix: 'Los datos pasan solos y quedan ordenados en las hojas o programas que ya usas, sin errores de tipeo.'
+          },
+          {
+            pain: 'Armar cada cotización te quita tiempo y el cliente se enfría esperando.',
+            fix: 'Con lo que pide el cliente, tu cotización sale lista en minutos con tus precios para enviarla por WhatsApp o correo.'
+          },
+          {
+            pain: 'Buscar una factura, boleta o contrato antiguo te toma horas.',
+            fix: 'Dejamos tus documentos ordenados para que encuentres cualquiera en segundos desde tu celular o computadora.'
+          },
+          {
+            pain: 'Anotas citas, pedidos o inventario en cuadernos y hojas sueltas.',
+            fix: 'Te hacemos una herramienta simple, solo con lo que tu negocio usa, para llevar el control desde el celular o la compu.'
+          }
+        ],
+        note: '¿Hay otra tarea que te quita tiempo? Cuéntanos cómo la haces hoy y te decimos si se puede simplificar.',
+        noteCta: 'Contar mi caso'
+      },
+      results: {
+        title: 'Negocios que ya trabajan así',
+        subtitle: 'Ejemplos reales de lo que antes hacían a mano y cómo funciona ahora.',
+        items: [
+          {
+            area: 'Ventas por WhatsApp',
+            headline: 'Atención día y noche',
+            story: 'Antes los interesados esperaban horas por respuesta. Ahora les contestan al instante, también de noche y domingos, y el vendedor recibe solo a quienes ya quieren comprar.'
+          },
+          {
+            area: 'Cuentas y pagos',
+            headline: 'De 8 horas a 30 minutos',
+            story: 'Antes revisaban los movimientos del banco a mano todos los días. Ahora las cuentas se cuadran solas cada mañana y sin errores.'
+          },
+          {
+            area: 'Facturas y contratos',
+            headline: 'Aparecen en segundos',
+            story: 'Antes tenían todo en papel o carpetas sueltas y tardaban horas en hallar un comprobante. Hoy escriben un nombre y sale al instante.'
+          }
+        ],
+        clientsLabel: 'Rubros que ya confían en nosotros:',
+        clientRubros: [
+          'Inversiones (SFA Inversiones)',
+          'Arquitectura (LOZARQ Estudio)',
+          'Educación (Jardín San José)',
+          'Clínicas veterinarias (VetSuite)',
+          'Selección de personal (HRS Consulting)'
+        ]
+      },
+      faq: {
+        title: 'Preguntas frecuentes',
+        items: [
+          {
+            q: '¿Necesito saber de computación o tecnología?',
+            a: 'Para nada. Tú nos muestras cómo trabajas hoy (así uses cuaderno, notas de voz, WhatsApp o Excel) y nosotros dejamos todo armado y fácil de usar. Además, te enseñamos paso a paso.'
+          },
+          {
+            q: '¿Es solo para empresas grandes?',
+            a: 'No, al contrario. Trabajamos con negocios pequeños, tiendas, clínicas, estudios, talleres y empresas familiares, incluso si llevas el negocio tú solo o con pocas personas.'
+          },
+          {
+            q: '¿Cuánto cuesta y cuánto demora en estar listo?',
+            a: 'Ambos dependen de qué quieras resolver, pero no necesitas un gran presupuesto ni esperar meses: empezamos por una tarea puntual para que lo tengas funcionando rápido, mientras tu negocio sigue atendiendo normal. En la conversación gratuita te damos el precio fijo y la fecha de entrega por escrito antes de empezar.'
+          },
+          {
+            q: '¿Qué pasa si después tengo dudas o algo falla?',
+            a: 'Nos escribes directo por WhatsApp y te ayudamos en menos de 24 horas. No te dejamos solo después de entregar.'
+          },
+          {
+            q: '¿Quedo amarrado a pagar alquiler o mensualidades obligatorias?',
+            a: 'No. Pagas por lo que armamos para tu negocio y queda para ti, sin licencias ni alquileres por usarlo. Solo si tú quieres que nos encarguemos de cuidarlo y hacerle mejoras mes a mes, tenemos un plan opcional.'
+          }
+        ]
+      },
+      steps: [
+        {
+          number: '01',
+          title: 'Conversamos 30 minutos',
+          description: 'Gratis, por llamada o videollamada. Nos cuentas qué tareas te quitan más tiempo y vemos juntos cuál te conviene resolver primero.'
+        },
+        {
+          number: '02',
+          title: 'Te damos un precio fijo',
+          description: 'Te enviamos por escrito qué vamos a hacer, cuánto cuesta y qué día queda listo. Sin letra chica; tú decides con calma si avanzamos.'
+        },
+        {
+          number: '03',
+          title: 'Lo dejamos funcionando',
+          description: 'Empezamos por lo más urgente para que lo estés usando pronto y sin frenar tu negocio. Te enseñamos a manejarlo y seguimos atentos por WhatsApp.'
+        }
+      ],
+      backupBadge: {
+        aria: 'Backup: volver a la página principal',
+        text: 'Ir a la versión principal'
+      }
     }
   },
   en: {
@@ -491,6 +622,137 @@ export const translations = {
         button: 'Talk to an advisor',
         ask: 'I want to talk to an advisor.',
         reply: 'Great. Leave your details and someone from our team will get back to you shortly. You can also pick a time.'
+      }
+    },
+    simpleHome: {
+      hero: {
+        lead: 'Less manual Excel and WhatsApp.',
+        rest: 'More time to grow your business.',
+        description: 'We handle the repetitive tasks eating up your hours today: replying to messages, putting quotes together, matching bank payments, and moving info from one place to another. No complicated software or tech skills needed.',
+        cta: 'Book a free call',
+        whatsapp: 'Message us on WhatsApp',
+        facts: [
+          '30 minutes free, no commitment',
+          'Fixed price and delivery date in writing',
+          'Your business keeps running while we build it'
+        ],
+        cells: {
+          nw: 'ACCOUNTS',
+          ne: 'MESSAGES',
+          w: 'SALES',
+          e: 'SCHEDULE',
+          sw: 'ORDERS',
+          se: 'CLIENTS'
+        }
+      },
+      pains: {
+        title: 'Sound familiar?',
+        subtitle: 'Everyday tasks that eat up your hours, and how we get them off your plate.',
+        now: 'Today',
+        fix: 'With abeeFlow',
+        items: [
+          {
+            pain: 'You answer the same questions on WhatsApp all day long.',
+            fix: 'An assistant replies right away at any hour, collects their details, and alerts you when someone is ready to buy.'
+          },
+          {
+            pain: 'Checking payments and matching the bank takes hours every day.',
+            fix: 'Transactions get matched on their own and you spot anything missing right away. One business went from 8 hours a day down to 30 minutes.'
+          },
+          {
+            pain: 'You copy the same info by hand from WhatsApp or email into Excel.',
+            fix: 'Info moves over on its own and stays organized in the spreadsheets or tools you already use, with zero typos.'
+          },
+          {
+            pain: 'Putting each quote together takes too long and buyers cool off waiting.',
+            fix: 'From what the customer asks for, your quote comes out ready in minutes with your prices to send on WhatsApp or email.'
+          },
+          {
+            pain: 'Tracking down an old invoice, receipt, or contract takes hours.',
+            fix: 'We organize your documents so you can find any file in seconds from your phone or computer.'
+          },
+          {
+            pain: 'You track appointments, orders, or stock in notebooks and loose sheets.',
+            fix: 'We build a simple tool with only what your business uses, so you stay in control from your phone or computer.'
+          }
+        ],
+        note: 'Have another task eating up your time? Tell us how you do it today and we\'ll tell you if it can be simplified.',
+        noteCta: 'Share my case'
+      },
+      results: {
+        title: 'Businesses already working like this',
+        subtitle: 'Real examples of what they used to do by hand and how it works now.',
+        items: [
+          {
+            area: 'WhatsApp sales',
+            headline: 'Day and night replies',
+            story: 'Interested buyers used to wait hours for an answer. Now they get an instant reply, including nights and Sundays, and the salesperson only steps in when someone is ready to buy.'
+          },
+          {
+            area: 'Accounts and payments',
+            headline: 'From 8 hours to 30 minutes',
+            story: 'They used to check bank transactions by hand every single day. Now accounts are matched on their own each morning without errors.'
+          },
+          {
+            area: 'Invoices and contracts',
+            headline: 'Found in seconds',
+            story: 'Everything used to sit on paper or scattered folders and finding a receipt took hours. Today they type a name and it comes right up.'
+          }
+        ],
+        clientsLabel: 'Industries that already trust us:',
+        clientRubros: [
+          'Investments (SFA Inversiones)',
+          'Architecture (LOZARQ Estudio)',
+          'Education (Jardín San José)',
+          'Veterinary clinics (VetSuite)',
+          'Recruiting (HRS Consulting)'
+        ]
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          {
+            q: 'Do I need to know about computers or technology?',
+            a: 'Not at all. You show us how you work today (whether in a notebook, voice notes, WhatsApp, or Excel) and we set everything up so it\'s easy to use. Plus, we walk you through it step by step.'
+          },
+          {
+            q: 'Is this only for big companies?',
+            a: 'No, quite the opposite. We work with small businesses, shops, clinics, studios, workshops, and family businesses, even if you run things on your own or with a few people.'
+          },
+          {
+            q: 'How much does it cost and how long does it take?',
+            a: 'Both depend on what you want to solve, and you don\'t need a big budget or months of waiting: we start with one focused task so you have it working quickly while your business keeps running as usual. On the free call we give you the fixed price and delivery date in writing before starting.'
+          },
+          {
+            q: 'What if I have questions later or something breaks?',
+            a: 'You message us directly on WhatsApp and we help you in under 24 hours. We don\'t leave you on your own after delivery.'
+          },
+          {
+            q: 'Am I locked into paying rent or mandatory monthly fees?',
+            a: 'No. You pay for what we build for your business and it stays yours, with no licenses or rent to use it. Only if you want us to look after it and make improvements month to month, we have an optional plan.'
+          }
+        ]
+      },
+      steps: [
+        {
+          number: '01',
+          title: 'We talk for 30 minutes',
+          description: 'Free, by phone or video call. You tell us which tasks eat up your time and together we see which one makes sense to solve first.'
+        },
+        {
+          number: '02',
+          title: 'We give you a fixed price',
+          description: 'We send you in writing what we\'ll do, what it costs, and the day it will be ready. No fine print; you decide calmly if we move forward.'
+        },
+        {
+          number: '03',
+          title: 'We get it up and running',
+          description: 'We start with what\'s most urgent so you\'re using it soon without slowing down your business. We show you how to use it and stay available on WhatsApp.'
+        }
+      ],
+      backupBadge: {
+        aria: 'Backup: go back to the main page',
+        text: 'Go to main version'
       }
     }
   }

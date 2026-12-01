@@ -42,7 +42,7 @@ function App() {
   const isMainHome = Page === Home;
 
   return (
-    <LanguageProvider forcedLanguage={isMainHome ? 'es' : undefined}>
+    <LanguageProvider>
       <HoneycombBackground />
       <SkipLink />
       <Header mype={isMainHome} />

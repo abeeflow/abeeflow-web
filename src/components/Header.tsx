@@ -10,7 +10,7 @@ import './Header.css';
 const sections = ['servicios', 'casos', 'faq', 'contacto'] as const;
 
 interface HeaderProps {
-  // En /vdraft la página es solo en español: se oculta el cambio de idioma.
+  // En el inicio principal usa los nombres simples de sección ("Qué resolvemos").
   mype?: boolean;
 }
 
@@ -29,6 +29,7 @@ const Header = ({ mype = false }: HeaderProps) => {
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
   const toggleLang = () => setLanguage(language === 'es' ? 'en' : 'es');
   const navLabels = mype ? t.nav.mype : t.nav;
+  const langAria = language === 'es' ? 'Switch to English' : 'Cambiar a español';
 
   // El mismo menú se muestra en escritorio y dentro del menú móvil.
   const navItems = sections.map((id) => (
@@ -67,11 +68,9 @@ const Header = ({ mype = false }: HeaderProps) => {
 
         <div className="header-toggles">
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
-          {!mype && (
-            <button className="lang-toggle" onClick={toggleLang} aria-label="Cambiar idioma">
-              {langLabels}
-            </button>
-          )}
+          <button className="lang-toggle" onClick={toggleLang} aria-label={langAria}>
+            {langLabels}
+          </button>
         </div>
 
         <button
@@ -93,11 +92,9 @@ const Header = ({ mype = false }: HeaderProps) => {
           {navItems}
           <li className="mobile-toggles">
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            {!mype && (
-              <button className="lang-toggle-mobile" onClick={toggleLang}>
-                {langLabels}
-              </button>
-            )}
+            <button className="lang-toggle-mobile" onClick={toggleLang} aria-label={langAria}>
+              {langLabels}
+            </button>
           </li>
         </ul>
       </nav>

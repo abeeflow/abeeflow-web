@@ -1,10 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { translations, type Language, type Translations } from '../i18n/translations';
 import { CALENDAR_URL, WHATSAPP_URL } from '../lib/links';
 import './ChatWidget.css';
 
-type Message = { role: 'user' | 'assistant'; content: string };
+type Message = {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  // Guarda cada globo en ES y EN para que cambiar el idioma de la web
+  // traduzca también la conversación en curso y vuelva al instante.
+  byLang?: Partial<Record<Language, string>>;
+  preset?: 'advisor-ask' | 'advisor-reply';
+};
 type LeadStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 // Las mismas reglas que valida api/lead.js.
@@ -22,14 +31,23 @@ const withLinks = (text: string) =>
     )
   );
 
+const textForMessage = (m: Message, lang: Language, t: Translations) => {
+  if (m.preset === 'advisor-ask') return t.chatWidget.advisor.ask;
+  if (m.preset === 'advisor-reply') return t.chatWidget.advisor.reply;
+  return m.byLang?.[lang] ?? m.content;
+};
+
+let nextMsgId = 1;
+const makeId = () => `msg-${nextMsgId++}`;
+
 interface ChatWidgetProps {
-  // En /vdraft saluda y sugiere temas con palabras del día a día, sin jerga.
+  // En el inicio principal saluda y sugiere temas con palabras del día a día, sin jerga.
   mype?: boolean;
 }
 
 // Botón flotante que abre el chat con el asistente (api/chat.js).
 const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const welcomeText = mype ? t.chatWidget.mypeWelcome : t.chatWidget.welcome;
   const quickOptions = mype ? t.chatWidget.mypeQuickOptions : t.chatWidget.quickOptions;
 
@@ -78,6 +96,46 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
     }
   }, [messages, loading, open, showLead, leadStatus]);
 
+  // Si el visitante cambia ES | EN mientras avanza en la conversación,
+  // traduce los globos que aún no tengan versión en el idioma elegido.
+  useEffect(() => {
+    const missing = messages.filter((m) => !m.preset && !m.byLang?.[language]);
+    if (missing.length === 0) return;
+
+    const controller = new AbortController();
+    fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'translate',
+        targetLang: language,
+        texts: missing.map((m) => m.content),
+      }),
+      signal: controller.signal,
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const list: unknown = data?.translations;
+        if (!Array.isArray(list) || list.length !== missing.length) return;
+        const byId = new Map<string, string>();
+        missing.forEach((m, idx) => {
+          if (typeof list[idx] === 'string' && list[idx].trim()) {
+            byId.set(m.id, list[idx].trim());
+          }
+        });
+        if (byId.size === 0) return;
+        setMessages((prev) =>
+          prev.map((m) => {
+            const tr = byId.get(m.id);
+            return tr ? { ...m, byLang: { ...m.byLang, [language]: tr } } : m;
+          })
+        );
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, [language, messages]);
+
   const sendLead = async (e: FormEvent) => {
     e.preventDefault();
     if (leadStatus === 'sending') return;
@@ -96,7 +154,10 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
           ...lead,
           name,
           contact,
-          transcript: messages,
+          transcript: messages.map((m) => ({
+            role: m.role,
+            content: textForMessage(m, language, t),
+          })),
           page: window.location.pathname,
         }),
       });
@@ -107,23 +168,29 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
   };
 
   // "Hablar con un asesor": abre el formulario al instante, sin pasar por
-  // el asistente. Deja el pedido y la respuesta en la conversación para
-  // que el correo al equipo los incluya.
+  // el asistente. Usa preset para cambiar al instante entre ES y EN.
   const openAdvisor = () => {
     if (showLead || loading) return;
     setMessages([
       ...messages,
-      { role: 'user', content: t.chatWidget.advisor.ask },
-      { role: 'assistant', content: t.chatWidget.advisor.reply },
+      { id: makeId(), role: 'user', content: t.chatWidget.advisor.ask, preset: 'advisor-ask' },
+      { id: makeId(), role: 'assistant', content: t.chatWidget.advisor.reply, preset: 'advisor-reply' },
     ]);
     setShowLead(true);
   };
 
-  const send = async (text: string) => {
+  const send = async (text: string, knownByLang?: Partial<Record<Language, string>>) => {
     const content = text.trim();
     if (!content || loading) return;
 
-    const conversation: Message[] = [...messages, { role: 'user', content }];
+    const reqLang = language;
+    const userMsg: Message = {
+      id: makeId(),
+      role: 'user',
+      content,
+      byLang: knownByLang ?? { [reqLang]: content },
+    };
+    const conversation: Message[] = [...messages, userMsg];
     setMessages(conversation);
     setInput('');
     setLoading(true);
@@ -134,14 +201,24 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: conversation,
+          messages: conversation.map((m) => ({
+            role: m.role,
+            content: textForMessage(m, reqLang, translations[reqLang]),
+          })),
           page: window.location.pathname,
+          lang: reqLang,
         }),
       });
       const data = await res.json();
 
       if (res.ok) {
-        setMessages([...conversation, { role: 'assistant', content: data.reply }]);
+        const assistantMsg: Message = {
+          id: makeId(),
+          role: 'assistant',
+          content: data.reply,
+          byLang: { [reqLang]: data.reply },
+        };
+        setMessages([...conversation, assistantMsg]);
         if (data.askContact) setShowLead(true);
       } else {
         setFailed(true);
@@ -153,6 +230,17 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const sendQuickOption = (index: number) => {
+    const opt = quickOptions[index];
+    if ('advisor' in opt) {
+      openAdvisor();
+      return;
+    }
+    const esOpts = mype ? translations.es.chatWidget.mypeQuickOptions : translations.es.chatWidget.quickOptions;
+    const enOpts = mype ? translations.en.chatWidget.mypeQuickOptions : translations.en.chatWidget.quickOptions;
+    send(opt.prompt, { es: esOpts[index].prompt, en: enOpts[index].prompt });
   };
 
   return (
@@ -197,9 +285,9 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
 
           <div className="chat-thread" ref={threadRef}>
             <div className="chat-msg in">{welcomeText}</div>
-            {messages.map((m, i) => (
-              <div key={i} className={`chat-msg ${m.role === 'user' ? 'out' : 'in'}`}>
-                {withLinks(m.content)}
+            {messages.map((m) => (
+              <div key={m.id} className={`chat-msg ${m.role === 'user' ? 'out' : 'in'}`}>
+                {withLinks(textForMessage(m, language, t))}
               </div>
             ))}
             {loading && (
@@ -211,12 +299,12 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
             )}
             {!loading && messages.length === 0 && (
               <div className="chat-quick-options">
-                {quickOptions.map((opt) => (
+                {quickOptions.map((opt, index) => (
                   <button
                     key={opt.label}
                     type="button"
                     className={`chat-quick-option ${'advisor' in opt ? 'chat-quick-option-advisor' : ''}`}
-                    onClick={() => ('advisor' in opt ? openAdvisor() : send(opt.prompt))}
+                    onClick={() => sendQuickOption(index)}
                   >
                     {opt.label}
                   </button>

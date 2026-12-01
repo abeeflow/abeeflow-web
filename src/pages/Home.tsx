@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
+import { useLanguage } from '../i18n/LanguageContext';
 import { WHATSAPP_URL } from '../lib/links';
 import { scrollToSection } from '../lib/motion';
 import { HERO_TICK_MS, useHeroTick } from '../hooks/useHeroTick';
@@ -12,28 +13,14 @@ import '../components/Faq.css';
 import './DraftPage.css';
 
 // Página principal: pensada para dueños de negocio que quieren ahorrar
-// horas sin enredos técnicos. La versión anterior queda en /backup.
+// horas sin enredos técnicos (disponible en español e inglés).
+// La versión corporativa anterior queda en /backup.
 
 const arrow = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M12 5l7 7-7 7"/>
   </svg>
 );
-
-const honeycombLabels = {
-  nw: 'CUENTAS',
-  ne: 'MENSAJES',
-  w: 'VENTAS',
-  e: 'AGENDA',
-  sw: 'PEDIDOS',
-  se: 'CLIENTES',
-};
-
-const facts = [
-  '30 minutos gratis, sin compromiso',
-  'Precio y fecha fijos por escrito',
-  'Sin frenar tu negocio mientras lo armamos',
-];
 
 // Iconos de trazo, del mismo estilo que los del panal (24x24).
 const painIcons: ReactNode[] = [
@@ -51,107 +38,13 @@ const painIcons: ReactNode[] = [
   <g key="agenda"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /></g>,
 ];
 
-// Lo que le pasa a un dueño de negocio y cómo queda resuelto, sin jerga.
-// Mismo orden que painIcons.
-const pains = [
-  {
-    pain: 'Respondes las mismas preguntas por WhatsApp todo el día.',
-    fix: 'Un asistente contesta al instante a cualquier hora, pide los datos y te avisa cuando alguien ya quiere comprar.',
-  },
-  {
-    pain: 'Revisar pagos y cuadrar el banco te toma horas cada día.',
-    fix: 'Tus movimientos se revisan solos y ves al toque si falta algo. Un negocio pasó de tardar 8 horas al día a tenerlo listo en 30 minutos.',
-  },
-  {
-    pain: 'Copias los mismos datos a mano del WhatsApp o correo al Excel.',
-    fix: 'Los datos pasan solos y quedan ordenados en las hojas o programas que ya usas, sin errores de tipeo.',
-  },
-  {
-    pain: 'Armar cada cotización te quita tiempo y el cliente se enfría esperando.',
-    fix: 'Con lo que pide el cliente, tu cotización sale lista en minutos con tus precios para enviarla por WhatsApp o correo.',
-  },
-  {
-    pain: 'Buscar una factura, boleta o contrato antiguo te toma horas.',
-    fix: 'Dejamos tus documentos ordenados para que encuentres cualquiera en segundos desde tu celular o computadora.',
-  },
-  {
-    pain: 'Anotas citas, pedidos o inventario en cuadernos y hojas sueltas.',
-    fix: 'Te hacemos una herramienta simple, solo con lo que tu negocio usa, para llevar el control desde el celular o la compu.',
-  },
-];
-
-// Los tres pasos del cierre, contados de forma directa y cotidiana.
-const steps = [
-  {
-    number: '01',
-    title: 'Conversamos 30 minutos',
-    description: 'Gratis, por llamada o videollamada. Nos cuentas qué tareas te quitan más tiempo y vemos juntos cuál te conviene resolver primero.',
-  },
-  {
-    number: '02',
-    title: 'Te damos un precio fijo',
-    description: 'Te enviamos por escrito qué vamos a hacer, cuánto cuesta y qué día queda listo. Sin letra chica; tú decides con calma si avanzamos.',
-  },
-  {
-    number: '03',
-    title: 'Lo dejamos funcionando',
-    description: 'Empezamos por lo más urgente para que lo estés usando pronto y sin frenar tu negocio. Te enseñamos a manejarlo y seguimos atentos por WhatsApp.',
-  },
-];
-
-const results = [
-  {
-    area: 'Ventas por WhatsApp',
-    headline: 'Atención día y noche',
-    story: 'Antes los interesados esperaban horas por respuesta. Ahora les contestan al instante, también de noche y domingos, y el vendedor recibe solo a quienes ya quieren comprar.',
-  },
-  {
-    area: 'Cuentas y pagos',
-    headline: 'De 8 horas a 30 minutos',
-    story: 'Antes revisaban los movimientos del banco a mano todos los días. Ahora las cuentas se cuadran solas cada mañana y sin errores.',
-  },
-  {
-    area: 'Facturas y contratos',
-    headline: 'Aparecen en segundos',
-    story: 'Antes tenían todo en papel o carpetas sueltas y tardaban horas en hallar un comprobante. Hoy escriben un nombre y sale al instante.',
-  },
-];
-
-const clientRubros = [
-  'Inversiones (SFA Inversiones)',
-  'Arquitectura (LOZARQ Estudio)',
-  'Educación (Jardín San José)',
-  'Clínicas veterinarias (VetSuite)',
-  'Selección de personal (HRS Consulting)',
-];
-
-const faq = [
-  {
-    q: '¿Necesito saber de computación o tecnología?',
-    a: 'Para nada. Tú nos muestras cómo trabajas hoy (así uses cuaderno, notas de voz, WhatsApp o Excel) y nosotros dejamos todo armado y fácil de usar. Además, te enseñamos paso a paso.',
-  },
-  {
-    q: '¿Es solo para empresas grandes?',
-    a: 'No, al contrario. Trabajamos con negocios pequeños, tiendas, clínicas, estudios, talleres y empresas familiares, incluso si llevas el negocio tú solo o con pocas personas.',
-  },
-  {
-    q: '¿Cuánto cuesta y cuánto demora en estar listo?',
-    a: 'Ambos dependen de qué quieras resolver, pero no necesitas un gran presupuesto ni esperar meses: empezamos por una tarea puntual para que lo tengas funcionando rápido, mientras tu negocio sigue atendiendo normal. En la conversación gratuita te damos el precio fijo y la fecha de entrega por escrito antes de empezar.',
-  },
-  {
-    q: '¿Qué pasa si después tengo dudas o algo falla?',
-    a: 'Nos escribes directo por WhatsApp y te ayudamos en menos de 24 horas. No te dejamos solo después de entregar.',
-  },
-  {
-    q: '¿Quedo amarrado a pagar alquiler o mensualidades obligatorias?',
-    a: 'No. Pagas por lo que armamos para tu negocio y queda para ti, sin licencias ni alquileres por usarlo. Solo si tú quieres que nos encarguemos de cuidarlo y hacerle mejoras mes a mes, tenemos un plan opcional.',
-  },
-];
-
 // Debajo de este ancho las tarjetas van en una sola columna.
 const STACKED_QUERY = '(max-width: 640px)';
 
 const Home = () => {
+  const { t } = useLanguage();
+  const h = t.simpleHome;
+
   const heroRef = useRef<HTMLElement>(null);
   const { tick, animate } = useHeroTick(heroRef);
   const reduceMotion = useReducedMotion() ?? false;
@@ -174,6 +67,7 @@ const Home = () => {
   const [autoPain, setAutoPain] = useState(0);
   const [hoveredPain, setHoveredPain] = useState<number | null>(null);
   const [stacked, setStacked] = useState(() => window.matchMedia(STACKED_QUERY).matches);
+  const painCount = h.pains.items.length;
 
   useEffect(() => {
     const query = window.matchMedia(STACKED_QUERY);
@@ -184,9 +78,9 @@ const Home = () => {
 
   useEffect(() => {
     if (stacked || reduceMotion || !painsInView || hoveredPain !== null) return;
-    const id = setInterval(() => setAutoPain((n) => (n + 1) % pains.length), HERO_TICK_MS);
+    const id = setInterval(() => setAutoPain((n) => (n + 1) % painCount), HERO_TICK_MS);
     return () => clearInterval(id);
-  }, [stacked, reduceMotion, painsInView, hoveredPain]);
+  }, [stacked, reduceMotion, painsInView, hoveredPain, painCount]);
 
   useEffect(() => {
     const listEl = painsRef.current;
@@ -214,32 +108,28 @@ const Home = () => {
           <div className="hero-inner">
             <div className="hero-content">
               <h1>
-                <span className="draft-h1-lead">Menos Excel y WhatsApp a mano.</span>
-                <span className="hero-title-rest">Más tiempo para hacer crecer tu negocio.</span>
+                <span className="draft-h1-lead">{h.hero.lead}</span>
+                <span className="hero-title-rest">{h.hero.rest}</span>
               </h1>
-              <p>
-                Nos encargamos de las tareas repetitivas que hoy te quitan horas: responder mensajes,
-                armar cotizaciones, cuadrar pagos del banco y pasar datos de un lado a otro.
-                Sin programas complicados ni saber de tecnología.
-              </p>
+              <p>{h.hero.description}</p>
               <div className="hero-buttons">
                 <SectionLink href="#contacto" className="btn-primary">
-                  Agendar conversación gratis
+                  {h.hero.cta}
                   {arrow}
                 </SectionLink>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-link-arrow">
-                  Escríbenos por WhatsApp
+                  {h.hero.whatsapp}
                   {arrow}
                 </a>
               </div>
               <ul className="draft-facts">
-                {facts.map((fact) => (
+                {h.hero.facts.map((fact) => (
                   <li key={fact}>{fact}</li>
                 ))}
               </ul>
             </div>
             <div className="hero-visual">
-              <HeroHoneycomb tick={tick} animate={animate} labels={honeycombLabels} />
+              <HeroHoneycomb tick={tick} animate={animate} labels={h.hero.cells} />
             </div>
           </div>
         </div>
@@ -248,13 +138,13 @@ const Home = () => {
       <section id="servicios" className="draft-section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">¿Te suena familiar?</h2>
-            <p className="section-subtitle">Tareas del día a día que te quitan horas, y cómo quedan resueltas.</p>
+            <h2 className="section-title">{h.pains.title}</h2>
+            <p className="section-subtitle">{h.pains.subtitle}</p>
           </div>
           <ul ref={painsRef} className="draft-pains">
-            {pains.map((pain, index) => (
+            {h.pains.items.map((pain, index) => (
               <li
-                key={pain.pain}
+                key={index}
                 className={activePain === index ? 'draft-pain is-active' : 'draft-pain'}
                 onPointerEnter={(event) => {
                   if (event.pointerType === 'mouse') setHoveredPain(index);
@@ -273,12 +163,12 @@ const Home = () => {
                 {/* Hoy / Con abeeFlow: el problema real arriba y cómo queda abajo. */}
                 <dl className="draft-pain-compare">
                   <div className="draft-pain-now">
-                    <dt>Hoy</dt>
+                    <dt>{h.pains.now}</dt>
                     {/* En la tarjeta activa, el problema se tacha. */}
                     <dd><span className="draft-pain-text">{pain.pain}</span></dd>
                   </div>
                   <div className="draft-pain-fix">
-                    <dt>Con abeeFlow</dt>
+                    <dt>{h.pains.fix}</dt>
                     <dd>{pain.fix}</dd>
                   </div>
                 </dl>
@@ -286,9 +176,9 @@ const Home = () => {
             ))}
           </ul>
           <div className="draft-note">
-            <p>¿Hay otra tarea que te quita tiempo? Cuéntanos cómo la haces hoy y te decimos si se puede simplificar.</p>
+            <p>{h.pains.note}</p>
             <SectionLink href="#contacto" className="btn-link-arrow">
-              Contar mi caso
+              {h.pains.noteCta}
               {arrow}
             </SectionLink>
           </div>
@@ -298,12 +188,12 @@ const Home = () => {
       <section id="casos" className="draft-section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">Negocios que ya trabajan así</h2>
-            <p className="section-subtitle">Ejemplos reales de lo que antes hacían a mano y cómo funciona ahora.</p>
+            <h2 className="section-title">{h.results.title}</h2>
+            <p className="section-subtitle">{h.results.subtitle}</p>
           </div>
           <ul className="draft-results">
-            {results.map((result) => (
-              <li key={result.area} className="draft-result">
+            {h.results.items.map((result, index) => (
+              <li key={index} className="draft-result">
                 <span className="draft-result-area">{result.area}</span>
                 <strong className="draft-result-headline">{result.headline}</strong>
                 <p className="draft-result-story">{result.story}</p>
@@ -311,7 +201,7 @@ const Home = () => {
             ))}
           </ul>
           <p className="draft-clients">
-            <span>Rubros que ya confían en nosotros:</span> {clientRubros.join(' · ')}
+            <span>{h.results.clientsLabel}</span> {h.results.clientRubros.join(' · ')}
           </p>
         </div>
       </section>
@@ -319,11 +209,11 @@ const Home = () => {
       <section id="faq" className="faq-section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">Preguntas frecuentes</h2>
+            <h2 className="section-title">{h.faq.title}</h2>
           </div>
           <div className="faq-list">
-            {faq.map((item) => (
-              <details key={item.q} className="faq-item">
+            {h.faq.items.map((item, index) => (
+              <details key={index} className="faq-item">
                 <summary className="faq-question">{item.q}</summary>
                 <p className="faq-answer">{item.a}</p>
               </details>
@@ -332,7 +222,7 @@ const Home = () => {
         </div>
       </section>
 
-      <Contact full mype steps={steps} />
+      <Contact full mype steps={h.steps} />
     </>
   );
 };

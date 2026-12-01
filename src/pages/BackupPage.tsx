@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { scrollToSection } from '../lib/motion';
 import Hero from '../components/Hero';
 import Metrics from '../components/Metrics';
@@ -11,6 +12,8 @@ import './DraftPage.css';
 // Respaldo de la versión anterior del inicio (/backup), conservada íntegra
 // y marcada fuera de buscadores para no duplicar la página principal.
 const BackupPage = () => {
+  const { t } = useLanguage();
+  const badge = t.simpleHome.backupBadge;
   useEffect(() => {
     const { hash } = window.location;
     if (!hash) return;
@@ -43,9 +46,9 @@ const BackupPage = () => {
       <Faq />
       <Contact full />
 
-      <a href="/" className="draft-badge" aria-label="Backup: volver a la página principal">
+      <a href="/" className="draft-badge" aria-label={badge.aria}>
         <span className="draft-badge-tag">Backup</span>
-        <span className="draft-badge-text">Ir a la versión principal</span>
+        <span className="draft-badge-text">{badge.text}</span>
       </a>
     </>
   );
