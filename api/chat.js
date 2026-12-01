@@ -59,8 +59,11 @@ QUÉ RESOLVEMOS Y EJEMPLOS REALES ENTREGADOS:
 DATOS CLAVE:
 - Primera conversación / diagnóstico: 30 minutos gratis, por llamada o
   videollamada, sin compromiso.
-- Tiempo de entrega típico: funcionando en menos de 2 semanas, sin frenar
-  el negocio.
+- Tiempo de entrega: depende de lo que el cliente necesite resolver, pero
+  siempre empezamos por algo puntual para que lo tenga funcionando rápido y
+  sin frenar su negocio. La fecha exacta de entrega queda por escrito antes
+  de empezar. NUNCA prometas plazos fijos (como "2 semanas" o un número de
+  días).
 - Precio: fijo y por escrito antes de empezar, sin alquileres ni licencias
   obligatorias. Se define tras la conversación gratuita según la tarea.
 - Soporte: respuesta en menos de 24 horas.

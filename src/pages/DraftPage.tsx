@@ -32,8 +32,8 @@ const honeycombLabels = {
 
 const facts = [
   '30 minutos gratis, sin compromiso',
-  'Funcionando en menos de 2 semanas',
-  'Precio fijo por escrito antes de empezar',
+  'Precio y fecha fijos por escrito',
+  'Sin frenar tu negocio mientras lo armamos',
 ];
 
 // Iconos de trazo, del mismo estilo que los del panal (24x24).
@@ -96,7 +96,7 @@ const steps = [
   {
     number: '03',
     title: 'Lo dejamos funcionando',
-    description: 'En menos de 2 semanas ya lo estás usando sin frenar tu negocio. Te enseñamos a manejarlo y seguimos atentos por WhatsApp.',
+    description: 'Empezamos por lo más urgente para que lo estés usando pronto y sin frenar tu negocio. Te enseñamos a manejarlo y seguimos atentos por WhatsApp.',
   },
 ];
 
@@ -141,7 +141,7 @@ const faq = [
   },
   {
     q: '¿Cuánto tiempo demora en estar listo?',
-    a: 'Por lo general queda funcionando en menos de 2 semanas. Mientras nosotros lo preparamos, tu negocio sigue atendiendo con total normalidad.',
+    a: 'Depende de lo que necesites resolver, pero siempre empezamos por algo puntual para que lo tengas funcionando rápido y sientas el alivio desde el inicio. Antes de arrancar te dejamos la fecha de entrega por escrito, y mientras tanto tu negocio sigue atendiendo normal.',
   },
   {
     q: '¿Qué pasa si después tengo dudas o algo falla?',

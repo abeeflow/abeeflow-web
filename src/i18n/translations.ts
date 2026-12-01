@@ -153,7 +153,7 @@ export const translations = {
       title: 'Preguntas frecuentes',
       items: [
         { q: '¿Tengo que cambiar los sistemas que ya uso?', a: 'No. Los robots trabajan sobre tus sistemas actuales (ERP, Excel, portales bancarios, correo) igual que lo haría una persona.' },
-        { q: '¿Cuánto tarda un piloto?', a: 'Un proceso suele estar listo en menos de 2 semanas. El plazo y el precio quedan por escrito antes de empezar.' },
+        { q: '¿Cuánto tarda un piloto?', a: 'Depende de lo que necesites automatizar, pero empezamos por un proceso puntual para que lo tengas funcionando rápido. La fecha exacta y el precio quedan por escrito antes de empezar.' },
         { q: '¿El código es mío?', a: 'Sí. Te entregamos el código y la documentación. No dependes de nosotros ni de un proveedor de licencias.' },
         { q: '¿Qué pasa si cambia un portal o un sistema?', a: 'Con el soporte mensual monitoreamos los robots y los ajustamos cuando algo cambia. Respondemos en menos de 24 horas.' },
         { q: '¿Trabajan solo en Perú?', a: 'Estamos en Lima, pero trabajamos de forma remota con empresas de cualquier país.' }
@@ -194,7 +194,6 @@ export const translations = {
         brandDesc: 'Nos encargamos de lo que hoy haces a mano en WhatsApp, Excel o cuadernos, para que tengas más tiempo para tu negocio.',
         pagina: 'En esta página',
         hablemos: 'Hablemos',
-        tagline: 'Hecho en Lima, Perú',
         links: {
           problemas: 'Qué resolvemos',
           resultados: 'Ejemplos reales',
@@ -402,7 +401,7 @@ export const translations = {
       title: 'Frequently asked questions',
       items: [
         { q: 'Do I have to change the systems I already use?', a: 'No. The robots work on top of your current systems (ERP, Excel, bank portals, email) just like a person would.' },
-        { q: 'How long does a pilot take?', a: 'One process is usually ready in under 2 weeks. Timeline and price are agreed in writing before we start.' },
+        { q: 'How long does a pilot take?', a: 'It depends on what you need to automate, though we start with one focused process so you have it running quickly. Exact timeline and price are agreed in writing before we start.' },
         { q: 'Do I own the code?', a: 'Yes. We hand over the code and documentation. You do not depend on us or on a license vendor.' },
         { q: 'What if a portal or system changes?', a: 'With monthly support we monitor the robots and adjust them when something changes. We reply in under 24 hours.' },
         { q: 'Do you only work in Peru?', a: 'We are based in Lima, but we work remotely with companies in any country.' }
@@ -442,7 +441,6 @@ export const translations = {
         brandDesc: 'We handle what you do by hand today in WhatsApp, Excel, or notebooks, so you have more time for your business.',
         pagina: 'On this page',
         hablemos: 'Talk to us',
-        tagline: 'Made in Lima, Peru',
         links: {
           problemas: 'What we solve',
           resultados: 'Real examples',

@@ -85,7 +85,7 @@ const Footer = ({ mype = false }: FooterProps) => {
 
         <div className="footer-bottom">
           <p>&copy; {t.footer.copyright}</p>
-          <p className="footer-tagline">{mype ? m.tagline : t.footer.tagline}</p>
+          <p className="footer-tagline">{t.footer.tagline}</p>
         </div>
       </div>
     </footer>
