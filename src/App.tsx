@@ -9,14 +9,14 @@ import ChatWidget from './components/ChatWidget';
 import Home from './pages/Home';
 import VetSuitePage from './pages/VetSuitePage';
 import DevPage from './pages/DevPage';
-import DraftPage from './pages/DraftPage';
+import BackupPage from './pages/BackupPage';
 
-// Páginas internas. Cualquier otra ruta muestra el inicio.
+// Páginas internas. Cualquier otra ruta muestra el inicio principal (/).
 const pages: Record<string, ComponentType> = {
   '/vetsuite': VetSuitePage,
   '/desarrollo-web': DevPage,
-  // Borrador del inicio para mypes, para comparar antes de publicarlo.
-  '/vdraft': DraftPage,
+  // Respaldo de la versión anterior del inicio, sin borrarla.
+  '/backup': BackupPage,
 };
 
 const SkipLink = () => {
@@ -32,21 +32,25 @@ function App() {
   useLenis();
   // Todas las páginas: el contenido aparece al hacer scroll.
   useScrollReveal();
-  // En minúsculas: /vDraft y /vdraft llevan a la misma página.
-  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-  const isDraft = path === '/vdraft';
+  const rawPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  // Enlaces viejos a /vdraft caen limpio en el nuevo inicio principal (/).
+  if (rawPath === '/vdraft') {
+    window.history.replaceState(null, '', `/${window.location.search}${window.location.hash}`);
+  }
+  const path = rawPath === '/vdraft' ? '' : rawPath;
   const Page = pages[path] ?? Home;
+  const isMainHome = Page === Home;
 
   return (
-    <LanguageProvider forcedLanguage={isDraft ? 'es' : undefined}>
+    <LanguageProvider forcedLanguage={isMainHome ? 'es' : undefined}>
       <HoneycombBackground />
       <SkipLink />
-      <Header mype={isDraft} />
+      <Header mype={isMainHome} />
       <main id="main" tabIndex={-1}>
         <Page />
       </main>
-      <Footer mype={isDraft} />
-      <ChatWidget mype={isDraft} />
+      <Footer mype={isMainHome} />
+      <ChatWidget mype={isMainHome} />
     </LanguageProvider>
   );
 }

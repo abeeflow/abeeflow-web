@@ -101,12 +101,12 @@ REGLAS DE CONVERSACIÓN:
   una oración a cómo ahorrarle tiempo en su negocio.
 `.trim();
 
-const DRAFT_EXTRA = `
-CONTEXTO DE PÁGINA (/vdraft):
-El visitante está viendo la versión para dueños de pequeños negocios. Asume
-cero conocimiento técnico: usa solo ejemplos cotidianos (WhatsApp, armar
-cotizaciones, cuadrar pagos del banco, buscar facturas, cuadernos o Excel) y
-llama a la reunión inicial "conversación gratuita de 30 minutos".
+const SIMPLE_HOME_EXTRA = `
+CONTEXTO DE PÁGINA (inicio principal):
+El visitante está en la página principal pensada para dueños de negocio.
+Asume cero conocimiento técnico: usa solo ejemplos cotidianos (WhatsApp,
+armar cotizaciones, cuadrar pagos del banco, buscar facturas, cuadernos o
+Excel) y llama a la reunión inicial "conversación gratuita de 30 minutos".
 `.trim();
 
 // Pide una respuesta a un modelo. Lanza un error si no hay texto útil.
@@ -131,7 +131,7 @@ export default async function handler(req, res) {
 
   const messages = req.body?.messages;
   const page = typeof req.body?.page === 'string' ? req.body.page : '';
-  const isDraft = /^\/vdraft(\/|$)/i.test(page);
+  const isSimpleHome = page === '' || page === '/' || /^\/vdraft(\/|$)/i.test(page);
 
   const valid =
     Array.isArray(messages) &&
@@ -144,7 +144,7 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Too many messages', suggestWhatsapp: true });
   }
 
-  const systemContent = isDraft ? `${SYSTEM_PROMPT}\n\n${DRAFT_EXTRA}` : SYSTEM_PROMPT;
+  const systemContent = isSimpleHome ? `${SYSTEM_PROMPT}\n\n${SIMPLE_HOME_EXTRA}` : SYSTEM_PROMPT;
 
   const conversation = [
     { role: 'system', content: systemContent },

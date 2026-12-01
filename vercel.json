@@ -3,10 +3,30 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
-    { "source": "/vetsuite", "destination": "/index.html" },
-    { "source": "/desarrollo-web", "destination": "/index.html" },
-    { "source": "/vdraft", "destination": "/index.html" },
-    { "source": "/vDraft", "destination": "/index.html" }
+    {
+      "source": "/vetsuite",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/desarrollo-web",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/backup",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/Backup",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/vdraft",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/vDraft",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
