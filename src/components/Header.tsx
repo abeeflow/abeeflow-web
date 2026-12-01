@@ -9,7 +9,12 @@ import './Header.css';
 
 const sections = ['servicios', 'casos', 'faq', 'contacto'] as const;
 
-const Header = () => {
+interface HeaderProps {
+  // En /vdraft la página es solo en español: se oculta el cambio de idioma.
+  mype?: boolean;
+}
+
+const Header = ({ mype = false }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
@@ -23,11 +28,12 @@ const Header = () => {
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
   const toggleLang = () => setLanguage(language === 'es' ? 'en' : 'es');
+  const navLabels = mype ? t.nav.mype : t.nav;
 
   // El mismo menú se muestra en escritorio y dentro del menú móvil.
   const navItems = sections.map((id) => (
     <li key={id}>
-      <SectionLink href={`#${id}`} onNavigate={closeMobileMenu}>{t.nav[id]}</SectionLink>
+      <SectionLink href={`#${id}`} onNavigate={closeMobileMenu}>{navLabels[id]}</SectionLink>
     </li>
   ));
 
@@ -61,9 +67,11 @@ const Header = () => {
 
         <div className="header-toggles">
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
-          <button className="lang-toggle" onClick={toggleLang} aria-label="Cambiar idioma">
-            {langLabels}
-          </button>
+          {!mype && (
+            <button className="lang-toggle" onClick={toggleLang} aria-label="Cambiar idioma">
+              {langLabels}
+            </button>
+          )}
         </div>
 
         <button
@@ -85,9 +93,11 @@ const Header = () => {
           {navItems}
           <li className="mobile-toggles">
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <button className="lang-toggle-mobile" onClick={toggleLang}>
-              {langLabels}
-            </button>
+            {!mype && (
+              <button className="lang-toggle-mobile" onClick={toggleLang}>
+                {langLabels}
+              </button>
+            )}
           </li>
         </ul>
       </nav>

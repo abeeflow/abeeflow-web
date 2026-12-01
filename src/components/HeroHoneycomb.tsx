@@ -88,14 +88,16 @@ interface HeroHoneycombProps {
   tick: number;
   // false con "reducir movimiento": el panal queda quieto.
   animate: boolean;
+  // Etiquetas propias cuando la página habla en palabras más simples (/vdraft).
+  labels?: Partial<Record<OuterCell['id'] | 'center', string>>;
 }
 
 // Panal del hero. Al cargar, las celdas se arman desde el centro hacia
 // afuera. Luego, al mismo ritmo que el verbo del titular, se enciende
 // una celda y un pulso viaja de ella al centro: el "flow" de abeeFlow.
-const HeroHoneycomb = ({ tick, animate }: HeroHoneycombProps) => {
+const HeroHoneycomb = ({ tick, animate, labels }: HeroHoneycombProps) => {
   const { t } = useLanguage();
-  const cells = t.hero.cells;
+  const cells = { ...t.hero.cells, ...labels };
   const activeId = animate ? RING[tick % RING.length] : null;
   const activeCell = outerCells.find((cell) => cell.id === activeId);
   const from = activeCell ? cellCenter(activeCell) : null;

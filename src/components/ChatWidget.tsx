@@ -22,9 +22,16 @@ const withLinks = (text: string) =>
     )
   );
 
+interface ChatWidgetProps {
+  // En /vdraft saluda y sugiere temas con palabras del día a día, sin jerga.
+  mype?: boolean;
+}
+
 // Botón flotante que abre el chat con el asistente (api/chat.js).
-const ChatWidget = () => {
+const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
   const { t } = useLanguage();
+  const welcomeText = mype ? t.chatWidget.mypeWelcome : t.chatWidget.welcome;
+  const quickOptions = mype ? t.chatWidget.mypeQuickOptions : t.chatWidget.quickOptions;
 
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -126,7 +133,10 @@ const ChatWidget = () => {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: conversation }),
+        body: JSON.stringify({
+          messages: conversation,
+          page: window.location.pathname,
+        }),
       });
       const data = await res.json();
 
@@ -186,7 +196,7 @@ const ChatWidget = () => {
           </div>
 
           <div className="chat-thread" ref={threadRef}>
-            <div className="chat-msg in">{t.chatWidget.welcome}</div>
+            <div className="chat-msg in">{welcomeText}</div>
             {messages.map((m, i) => (
               <div key={i} className={`chat-msg ${m.role === 'user' ? 'out' : 'in'}`}>
                 {withLinks(m.content)}
@@ -201,7 +211,7 @@ const ChatWidget = () => {
             )}
             {!loading && messages.length === 0 && (
               <div className="chat-quick-options">
-                {t.chatWidget.quickOptions.map((opt) => (
+                {quickOptions.map((opt) => (
                   <button
                     key={opt.label}
                     type="button"

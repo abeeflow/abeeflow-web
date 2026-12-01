@@ -5,7 +5,13 @@ export const translations = {
       casos: 'Casos reales',
       faq: 'Preguntas',
       contacto: 'Contacto',
-      skip: 'Saltar al contenido'
+      skip: 'Saltar al contenido',
+      mype: {
+        servicios: 'Qué resolvemos',
+        casos: 'Ejemplos reales',
+        faq: 'Preguntas',
+        contacto: 'Contacto'
+      }
     },
     hero: {
       // El verbo cambia cada pocos segundos; el primero es el que leen
@@ -107,9 +113,14 @@ export const translations = {
     about: {
       teamTitle: 'Nuestro equipo',
       team: [
-        { name: 'Maria Flores', role: 'Head, Product & Strategy' },
-        { name: 'Christiam Mendoza', role: 'Ingeniero de Software & Automatización' },
+        { name: 'Maria Flores', role: 'Directora de Producto y Estrategia' },
+        { name: 'Christiam Mendoza', role: 'Ingeniero de Software y Automatización' },
         { name: 'Esaú Pretell', role: 'Ingeniero de Automatización' }
+      ],
+      mypeTeam: [
+        { name: 'Maria Flores', role: 'Producto y atención a negocios' },
+        { name: 'Christiam Mendoza', role: 'Sistemas y automatización' },
+        { name: 'Esaú Pretell', role: 'Automatización de tareas' }
       ]
     },
     cases: {
@@ -153,7 +164,14 @@ export const translations = {
       subtitle: 'Analizamos tus procesos para identificar oportunidades.',
       features: ['30 min', 'Google Meet', 'Sin compromiso'],
       bookBtn: 'Agendar diagnóstico gratuito',
-      whatsapp: 'O escríbenos directo por WhatsApp'
+      whatsapp: 'O escríbenos directo por WhatsApp',
+      mype: {
+        title: 'Conversemos 30 minutos sobre tu negocio',
+        subtitle: 'Nos cuentas qué haces a mano hoy y te decimos con sinceridad cómo simplificarlo y cuánto tiempo te ahorraría.',
+        features: ['30 min gratis', 'Llamada o videollamada', 'Sin compromiso'],
+        bookBtn: 'Elegir horario gratis',
+        whatsapp: 'O escríbenos directo por WhatsApp'
+      }
     },
     footer: {
       brandDesc: 'Robots de software, agentes de IA y sistemas a medida para empresas que quieren dejar el trabajo manual.',
@@ -171,17 +189,18 @@ export const translations = {
         faq: 'Preguntas frecuentes',
         contacto: 'Contacto'
       },
-      // Footer de la versión para mypes (/vdraft).
+      // Footer de la versión simple (/vdraft).
       mype: {
-        brandDesc: 'Automatizamos lo que hoy haces a mano en Excel y WhatsApp, para que tengas más tiempo para tu negocio.',
+        brandDesc: 'Nos encargamos de lo que hoy haces a mano en WhatsApp, Excel o cuadernos, para que tengas más tiempo para tu negocio.',
         pagina: 'En esta página',
         hablemos: 'Hablemos',
+        tagline: 'Hecho en Lima, Perú',
         links: {
-          problemas: '¿Te suena familiar?',
-          resultados: 'Resultados',
+          problemas: 'Qué resolvemos',
+          resultados: 'Ejemplos reales',
           faq: 'Preguntas frecuentes',
           equipo: 'Nuestro equipo',
-          diagnostico: 'Diagnóstico gratuito'
+          diagnostico: 'Conversación gratis'
         }
       }
     },
@@ -190,7 +209,8 @@ export const translations = {
       ariaButton: 'Abrir chat de abeeFlow',
       dismiss: 'Cerrar chat',
       status: 'En línea',
-      welcome: '¡Hola! Soy el asistente de abeeFlow. ¿Te ayudo a explorar qué automatizar en tu negocio?',
+      welcome: '¡Hola! Soy el asistente de abeeFlow. ¿Te ayudo a ver qué tareas repetitivas puedes automatizar en tu negocio?',
+      mypeWelcome: '¡Hola! Cuéntame qué tarea te quita más tiempo hoy (WhatsApp, cotizaciones, cuentas o documentos) y vemos cómo simplificarla.',
       placeholder: 'Escribe tu mensaje...',
       send: 'Enviar mensaje',
       cta: 'Continúa por WhatsApp',
@@ -212,16 +232,22 @@ export const translations = {
       },
       quickOptions: [
         { label: 'Automatizar mi negocio', prompt: '¿Qué procesos suelen automatizar y por dónde empiezo?' },
-        { label: 'Ver soluciones', prompt: '¿Qué servicios ofrecen y para qué industrias?' },
+        { label: 'Ventas y WhatsApp', prompt: 'Quiero responder más rápido por WhatsApp, enviar cotizaciones y no perder ventas.' },
         { label: 'Casos reales', prompt: '¿Pueden contarme un caso de éxito reciente?' },
         // Este abre el formulario al instante, sin esperar al asistente.
         { label: 'Hablar con un asesor', prompt: 'Quiero hablar con un asesor.', advisor: true }
+      ],
+      mypeQuickOptions: [
+        { label: 'Atender WhatsApp y vender', prompt: 'Quiero responder más rápido por WhatsApp y no perder clientes.' },
+        { label: 'Armar cotizaciones rápido', prompt: 'Pierdo mucho tiempo armando cotizaciones a mano.' },
+        { label: 'Ejemplos en otros negocios', prompt: 'Cuéntame ejemplos concretos de cómo ayudaron a otros negocios.' },
+        { label: 'Hablar con una persona', prompt: 'Quiero hablar con un asesor.', advisor: true }
       ],
       // Botón para pedir un asesor en cualquier momento de la conversación.
       advisor: {
         button: 'Hablar con un asesor',
         ask: 'Quiero hablar con un asesor.',
-        reply: 'Perfecto. Déjanos tus datos y un asesor del equipo te escribe en breve. También puedes elegir un horario.'
+        reply: 'Perfecto. Déjanos tus datos y una persona del equipo te escribe en breve. También puedes elegir un horario.'
       }
     }
   },
@@ -231,7 +257,13 @@ export const translations = {
       casos: 'Real Cases',
       faq: 'FAQ',
       contacto: 'Contact',
-      skip: 'Skip to content'
+      skip: 'Skip to content',
+      mype: {
+        servicios: 'What we solve',
+        casos: 'Real examples',
+        faq: 'FAQ',
+        contacto: 'Contact'
+      }
     },
     hero: {
       words: ['We automate', 'We integrate', 'We optimize', 'We digitize', 'We transform'],
@@ -333,6 +365,11 @@ export const translations = {
         { name: 'Maria Flores', role: 'Head, Product & Strategy' },
         { name: 'Christiam Mendoza', role: 'Software & Automation Engineer' },
         { name: 'Esaú Pretell', role: 'Automation Engineer' }
+      ],
+      mypeTeam: [
+        { name: 'Maria Flores', role: 'Product & Business' },
+        { name: 'Christiam Mendoza', role: 'Systems & Automation' },
+        { name: 'Esaú Pretell', role: 'Task Automation' }
       ]
     },
     cases: {
@@ -376,7 +413,14 @@ export const translations = {
       subtitle: 'We analyze your processes to identify opportunities.',
       features: ['30 min', 'Google Meet', 'No commitment'],
       bookBtn: 'Book a free diagnosis',
-      whatsapp: 'Or message us directly on WhatsApp'
+      whatsapp: 'Or message us directly on WhatsApp',
+      mype: {
+        title: 'Let\'s talk 30 minutes about your business',
+        subtitle: 'Tell us what you do by hand today and we\'ll tell you honestly how to simplify it and how much time it saves.',
+        features: ['30 min free', 'Phone or video call', 'No commitment'],
+        bookBtn: 'Pick a free time',
+        whatsapp: 'Or message us directly on WhatsApp'
+      }
     },
     footer: {
       brandDesc: 'Software robots, AI agents, and custom systems for companies ready to leave manual work behind.',
@@ -395,15 +439,16 @@ export const translations = {
         contacto: 'Contact'
       },
       mype: {
-        brandDesc: 'We automate what you do by hand today in Excel and WhatsApp, so you have more time for your business.',
+        brandDesc: 'We handle what you do by hand today in WhatsApp, Excel, or notebooks, so you have more time for your business.',
         pagina: 'On this page',
         hablemos: 'Talk to us',
+        tagline: 'Made in Lima, Peru',
         links: {
-          problemas: 'Sound familiar?',
-          resultados: 'Results',
+          problemas: 'What we solve',
+          resultados: 'Real examples',
           faq: 'FAQ',
           equipo: 'Our team',
-          diagnostico: 'Free diagnostic'
+          diagnostico: 'Free call'
         }
       }
     },
@@ -413,6 +458,7 @@ export const translations = {
       dismiss: 'Close chat',
       status: 'Online',
       welcome: 'Hi! I\'m the abeeFlow assistant. Can I help you explore what to automate in your business?',
+      mypeWelcome: 'Hi! Tell me what takes the most time in your business today (WhatsApp, quotes, accounts, or documents) and let\'s see how to simplify it.',
       placeholder: 'Type your message...',
       send: 'Send message',
       cta: 'Continue on WhatsApp',
@@ -433,14 +479,20 @@ export const translations = {
       },
       quickOptions: [
         { label: 'Automate my business', prompt: 'What processes do you usually automate and where should I start?' },
-        { label: 'See solutions', prompt: 'What services do you offer and for which industries?' },
+        { label: 'Sales & WhatsApp', prompt: 'I want to reply faster on WhatsApp, send quotes, and stop losing sales.' },
         { label: 'Real cases', prompt: 'Can you share a recent success case?' },
         { label: 'Talk to an advisor', prompt: 'I want to talk to an advisor.', advisor: true }
+      ],
+      mypeQuickOptions: [
+        { label: 'Reply on WhatsApp & sell', prompt: 'I want to reply faster on WhatsApp and not lose customers.' },
+        { label: 'Build quotes faster', prompt: 'I spend too much time building quotes by hand.' },
+        { label: 'Examples in other businesses', prompt: 'Tell me concrete examples of how you helped other businesses.' },
+        { label: 'Talk to a person', prompt: 'I want to talk to an advisor.', advisor: true }
       ],
       advisor: {
         button: 'Talk to an advisor',
         ask: 'I want to talk to an advisor.',
-        reply: 'Great. Leave your details and an advisor from our team will get back to you shortly. You can also pick a time.'
+        reply: 'Great. Leave your details and someone from our team will get back to you shortly. You can also pick a time.'
       }
     }
   }

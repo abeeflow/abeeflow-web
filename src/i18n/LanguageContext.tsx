@@ -10,10 +10,18 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
+export const LanguageProvider = ({
+  children,
+  forcedLanguage,
+}: {
+  children: ReactNode;
+  forcedLanguage?: Language;
+}) => {
   const [language, setLanguageState] = useState<Language>(() =>
     loadSetting('abeeflow-lang') === 'en' ? 'en' : 'es'
   );
+
+  const activeLanguage = forcedLanguage ?? language;
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
@@ -21,11 +29,11 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
+    document.documentElement.lang = activeLanguage;
+  }, [activeLanguage]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t: translations[language] }}>
+    <LanguageContext.Provider value={{ language: activeLanguage, setLanguage, t: translations[activeLanguage] }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -34,18 +34,19 @@ function App() {
   useScrollReveal();
   // En minúsculas: /vDraft y /vdraft llevan a la misma página.
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const isDraft = path === '/vdraft';
   const Page = pages[path] ?? Home;
 
   return (
-    <LanguageProvider>
+    <LanguageProvider forcedLanguage={isDraft ? 'es' : undefined}>
       <HoneycombBackground />
       <SkipLink />
-      <Header />
+      <Header mype={isDraft} />
       <main id="main" tabIndex={-1}>
         <Page />
       </main>
-      <Footer mype={path === '/vdraft'} />
-      <ChatWidget />
+      <Footer mype={isDraft} />
+      <ChatWidget mype={isDraft} />
     </LanguageProvider>
   );
 }

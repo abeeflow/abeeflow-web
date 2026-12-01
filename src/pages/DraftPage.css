@@ -177,38 +177,45 @@
     color: var(--text-secondary);
 }
 
-/* Resultados: tres cifras grandes y los clientes en una línea. */
+/* Resultados: tres ejemplos contados en palabras simples, sin siglas ni símbolos. */
 .draft-results {
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-6);
+    gap: var(--space-8);
     padding: var(--space-8) 0;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
 }
 
-/* La cifra va arriba a la vista; en el código, la etiqueta primero. */
 .draft-result {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
     gap: var(--space-2);
 }
 
-.draft-result dd {
-    font-family: var(--font-display);
-    font-size: clamp(var(--text-3xl), 3.4vw, 48px);
-    line-height: 1;
-    letter-spacing: -0.02em;
+.draft-result-area {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
     color: var(--yellow-hover);
-    white-space: nowrap;
+    letter-spacing: 0.02em;
 }
 
-.draft-result dt {
+.draft-result-headline {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 2.6vw, 36px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+.draft-result-story {
     font-family: var(--font-sans);
     font-size: var(--text-base);
-    line-height: 1.5;
+    line-height: 1.6;
     color: var(--text-secondary);
-    max-width: 280px;
 }
 
 .draft-clients {
@@ -224,26 +231,37 @@
     font-weight: 600;
 }
 
-/* Marca de borrador: abajo a la izquierda, lejos del botón del chat. */
+/* Marca de borrador: abajo a la izquierda, como pastilla chica para no
+   tapar textos ni tarjetas; al pasar el mouse muestra "Ver versión actual". */
 .draft-badge {
     position: fixed;
-    left: 24px;
-    bottom: 24px;
+    left: 14px;
+    bottom: 16px;
     z-index: 90;
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    min-height: 44px;
-    padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+    gap: 0;
+    min-height: 36px;
+    padding: 3px;
     border-radius: var(--radius-pill);
     background: var(--ink);
     color: var(--bg);
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     text-decoration: none;
     box-shadow: var(--shadow-lg);
-    transition: transform 160ms var(--ease-out);
+    opacity: 0.78;
+    transition:
+        opacity 180ms ease,
+        padding-right 200ms var(--ease-out),
+        transform 160ms var(--ease-out);
+}
+
+.draft-badge:hover,
+.draft-badge:focus-visible {
+    opacity: 1;
+    padding-right: 12px;
 }
 
 .draft-badge:active {
@@ -251,11 +269,30 @@
 }
 
 .draft-badge-tag {
-    padding: var(--space-2) var(--space-3);
+    padding: 6px 10px;
     border-radius: var(--radius-pill);
     background: var(--yellow);
     color: #15110D;
     font-weight: 600;
+    line-height: 1;
+}
+
+.draft-badge-text {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+        max-width 220ms var(--ease-out),
+        margin-left 220ms var(--ease-out),
+        opacity 180ms ease;
+}
+
+.draft-badge:hover .draft-badge-text,
+.draft-badge:focus-visible .draft-badge-text {
+    max-width: 140px;
+    margin-left: 8px;
+    opacity: 1;
 }
 
 @media (max-width: 1024px) {

@@ -10,10 +10,10 @@ import '../components/Hero.css';
 import '../components/Faq.css';
 import './DraftPage.css';
 
-// vDraft: versión del inicio pensada para mypes, para comparar con la
-// actual antes de reemplazarla. Solo en español y fuera de buscadores.
-// Cada dato viene de lo que ya dice el sitio (casos, preguntas, proceso);
-// no hay cifras ni servicios nuevos.
+// vDraft: versión del inicio pensada para dueños de negocio que no viven
+// metidos en tecnología, para comparar con la actual antes de reemplazarla.
+// Solo en español y fuera de buscadores. Cada ejemplo viene de proyectos
+// reales del sitio, contado en palabras del día a día.
 
 const arrow = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -21,7 +21,20 @@ const arrow = (
   </svg>
 );
 
-const facts = ['Diagnóstico gratis de 30 min', 'Primera tarea lista en menos de 2 semanas', 'Precio cerrado antes de empezar'];
+const honeycombLabels = {
+  nw: 'CUENTAS',
+  ne: 'MENSAJES',
+  w: 'VENTAS',
+  e: 'AGENDA',
+  sw: 'PEDIDOS',
+  se: 'CLIENTES',
+};
+
+const facts = [
+  '30 minutos gratis, sin compromiso',
+  'Funcionando en menos de 2 semanas',
+  'Precio fijo por escrito antes de empezar',
+];
 
 // Iconos de trazo, del mismo estilo que los del panal (24x24).
 const painIcons: ReactNode[] = [
@@ -31,77 +44,113 @@ const painIcons: ReactNode[] = [
   <g key="bank"><path d="M3 22h18" /><path d="M6 18v-7" /><path d="M10 18v-7" /><path d="M14 18v-7" /><path d="M18 18v-7" /><polygon points="12 2 20 7 4 7" /></g>,
   // Datos de un lado a otro
   <g key="transfer"><path d="m16 3 4 4-4 4" /><path d="M20 7H4" /><path d="m8 21-4-4 4-4" /><path d="M4 17h16" /></g>,
-  // Reportes
-  <g key="report"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></g>,
+  // Cotizaciones
+  <g key="quotes"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M8 10h8" /><path d="M8 14h5" /></g>,
   // Documentos
   <g key="docs"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></g>,
   // Agenda
   <g key="agenda"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /></g>,
 ];
 
-// Lo que le pasa a una mype y cómo lo resolvemos, en sus palabras.
+// Lo que le pasa a un dueño de negocio y cómo queda resuelto, sin jerga.
 // Mismo orden que painIcons.
 const pains = [
   {
     pain: 'Respondes las mismas preguntas por WhatsApp todo el día.',
-    fix: 'Un asistente contesta por ti a cualquier hora, anota los datos del cliente y te pasa solo a los que están listos para comprar.',
+    fix: 'Un asistente contesta al instante a cualquier hora, pide los datos y te avisa cuando alguien ya quiere comprar.',
   },
   {
-    pain: 'Cuadrar las cuentas del banco te toma horas cada día.',
-    fix: 'Lo dejamos automático. A un equipo de finanzas le tomaba 8 horas; ahora se hace solo en 30 minutos.',
+    pain: 'Revisar pagos y cuadrar el banco te toma horas cada día.',
+    fix: 'Tus movimientos se revisan solos y ves al toque si falta algo. Un negocio pasó de tardar 8 horas al día a tenerlo listo en 30 minutos.',
   },
   {
-    pain: 'Pasas datos a mano: del correo al Excel y del Excel al sistema.',
-    fix: 'Un robot de software los copia y los revisa por ti, en los mismos programas que ya usas, igual que lo haría una persona.',
+    pain: 'Copias los mismos datos a mano del WhatsApp o correo al Excel.',
+    fix: 'Los datos pasan solos y quedan ordenados en las hojas o programas que ya usas, sin errores de tipeo.',
   },
   {
-    pain: 'El reporte del mes lo armas a mano y siempre llega tarde.',
-    fix: 'Juntamos tus datos en un solo lugar y los reportes se actualizan solos.',
+    pain: 'Armar cada cotización te quita tiempo y el cliente se enfría esperando.',
+    fix: 'Con lo que pide el cliente, tu cotización sale lista en minutos con tus precios para enviarla por WhatsApp o correo.',
   },
   {
-    pain: 'Encontrar un documento o una factura antigua te toma horas.',
-    fix: 'Pasamos tus papeles a la nube con buscador: cualquier documento aparece en menos de 30 segundos.',
+    pain: 'Buscar una factura, boleta o contrato antiguo te toma horas.',
+    fix: 'Dejamos tus documentos ordenados para que encuentres cualquiera en segundos desde tu celular o computadora.',
   },
   {
-    pain: 'Llevas la agenda o el inventario en cuadernos y hojas sueltas.',
-    fix: 'Te hacemos un sistema simple a tu medida, como VetSuite, el que ya usan clínicas veterinarias.',
+    pain: 'Anotas citas, pedidos o inventario en cuadernos y hojas sueltas.',
+    fix: 'Te hacemos una herramienta simple, solo con lo que tu negocio usa, para llevar el control desde el celular o la compu.',
   },
 ];
 
-// Los tres pasos del cierre, sin palabras como "piloto".
+// Los tres pasos del cierre, contados de forma directa y cotidiana.
 const steps = [
   {
     number: '01',
     title: 'Conversamos 30 minutos',
-    description: 'Gratis, por videollamada. Nos cuentas qué tareas te quitan más tiempo y te decimos cuáles conviene automatizar y cuánto ahorrarías.',
+    description: 'Gratis, por llamada o videollamada. Nos cuentas qué tareas te quitan más tiempo y vemos juntos cuál te conviene resolver primero.',
   },
   {
     number: '02',
-    title: 'Te hacemos una propuesta',
-    description: 'Con la solución para tu problema, el precio cerrado y el plazo, todo por escrito. Tú decides si avanzamos.',
+    title: 'Te damos un precio fijo',
+    description: 'Te enviamos por escrito qué vamos a hacer, cuánto cuesta y qué día queda listo. Sin letra chica; tú decides con calma si avanzamos.',
   },
   {
     number: '03',
-    title: 'Lo ponemos en marcha',
-    description: 'La primera tarea suele estar lista en menos de 2 semanas, y nos encargamos de que siga funcionando. Si algo cambia, respondemos en menos de 24 horas.',
+    title: 'Lo dejamos funcionando',
+    description: 'En menos de 2 semanas ya lo estás usando sin frenar tu negocio. Te enseñamos a manejarlo y seguimos atentos por WhatsApp.',
   },
 ];
 
 const results = [
-  { value: '8 h → 30 min', label: 'para cuadrar el banco cada día' },
-  { value: '24/7', label: 'atención por WhatsApp, también de noche y fines de semana' },
-  { value: '< 30 s', label: 'para encontrar cualquier documento' },
+  {
+    area: 'Ventas por WhatsApp',
+    headline: 'Atención día y noche',
+    story: 'Antes los interesados esperaban horas por respuesta. Ahora les contestan al instante, también de noche y domingos, y el vendedor recibe solo a quienes ya quieren comprar.',
+  },
+  {
+    area: 'Cuentas y pagos',
+    headline: 'De 8 horas a 30 minutos',
+    story: 'Antes revisaban los movimientos del banco a mano todos los días. Ahora las cuentas se cuadran solas cada mañana y sin errores.',
+  },
+  {
+    area: 'Facturas y contratos',
+    headline: 'Aparecen en segundos',
+    story: 'Antes tenían todo en papel o carpetas sueltas y tardaban horas en hallar un comprobante. Hoy escriben un nombre y sale al instante.',
+  },
 ];
 
-const clients = ['Mynos.ai', 'SFA Inversiones', 'RecruitAI Systems', 'HRS Consulting', 'LOZARQ Estudio', 'Jardín San José'];
+const clientRubros = [
+  'Inversiones (SFA Inversiones)',
+  'Arquitectura (LOZARQ Estudio)',
+  'Educación (Jardín San José)',
+  'Clínicas veterinarias (VetSuite)',
+  'Selección de personal (HRS Consulting)',
+];
 
 const faq = [
-  { q: '¿Necesito saber de tecnología?', a: 'No. Nosotros lo armamos, lo dejamos funcionando sobre lo que ya usas (Excel, correo, el portal de tu banco) y lo cuidamos después.' },
-  { q: '¿Es solo para empresas grandes?', a: 'No. Trabajamos con startups, pymes y empresas más grandes.' },
-  { q: '¿Cuánto cuesta?', a: 'Depende de la tarea. En el diagnóstico gratuito te decimos cuánto costaría y cuánto ahorrarías, y el precio queda por escrito antes de empezar.' },
-  { q: '¿Cuánto demora?', a: 'La primera tarea suele estar lista en menos de 2 semanas.' },
-  { q: '¿Y si algo deja de funcionar?', a: 'Con el soporte mensual lo monitoreamos y lo ajustamos cuando algo cambia. Respondemos en menos de 24 horas.' },
-  { q: '¿El sistema es mío?', a: 'Sí. Te entregamos el código y la documentación. No dependes de nosotros.' },
+  {
+    q: '¿Necesito saber de computación o tecnología?',
+    a: 'Para nada. Tú nos muestras cómo trabajas hoy (así uses cuaderno, notas de voz, WhatsApp o Excel) y nosotros dejamos todo armado y fácil de usar. Además, te enseñamos paso a paso.',
+  },
+  {
+    q: '¿Es solo para empresas grandes?',
+    a: 'No, al contrario. Trabajamos con negocios pequeños, tiendas, clínicas, estudios, talleres y empresas familiares, incluso si llevas el negocio tú solo o con pocas personas.',
+  },
+  {
+    q: '¿Cuánto cuesta?',
+    a: 'Depende de qué tarea quieras resolver, pero no necesitas un gran presupuesto: puedes empezar por una sola cosa puntual. En la primera conversación gratis te decimos cuánto cuesta y cuánto tiempo te ahorra, con precio fijo por escrito antes de empezar.',
+  },
+  {
+    q: '¿Cuánto tiempo demora en estar listo?',
+    a: 'Por lo general queda funcionando en menos de 2 semanas. Mientras nosotros lo preparamos, tu negocio sigue atendiendo con total normalidad.',
+  },
+  {
+    q: '¿Qué pasa si después tengo dudas o algo falla?',
+    a: 'Nos escribes directo por WhatsApp y te ayudamos en menos de 24 horas. No te dejamos solo después de entregar.',
+  },
+  {
+    q: '¿Quedo amarrado a pagar alquiler o mensualidades obligatorias?',
+    a: 'No. Pagas por lo que armamos para tu negocio y queda para ti, sin licencias ni alquileres por usarlo. Solo si tú quieres que nos encarguemos de cuidarlo y hacerle mejoras mes a mes, tenemos un plan opcional.',
+  },
 ];
 
 // Debajo de este ancho las tarjetas van en una sola columna.
@@ -185,12 +234,13 @@ const DraftPage = () => {
                 <span className="hero-title-rest">Más tiempo para hacer crecer tu negocio.</span>
               </h1>
               <p>
-                Automatizamos las tareas que hoy te quitan horas: responder mensajes, cuadrar el banco,
-                armar reportes y pasar datos de un lado a otro. Para mypes que no tienen un área de sistemas.
+                Nos encargamos de las tareas repetitivas que hoy te quitan horas: responder mensajes,
+                armar cotizaciones, cuadrar pagos del banco y pasar datos de un lado a otro.
+                Sin programas complicados ni saber de tecnología.
               </p>
               <div className="hero-buttons">
                 <SectionLink href="#contacto" className="btn-primary">
-                  Agendar diagnóstico gratis
+                  Agendar conversación gratis
                   {arrow}
                 </SectionLink>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-link-arrow">
@@ -205,7 +255,7 @@ const DraftPage = () => {
               </ul>
             </div>
             <div className="hero-visual">
-              <HeroHoneycomb tick={tick} animate={animate} />
+              <HeroHoneycomb tick={tick} animate={animate} labels={honeycombLabels} />
             </div>
           </div>
         </div>
@@ -215,44 +265,44 @@ const DraftPage = () => {
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">¿Te suena familiar?</h2>
-            <p className="section-subtitle">Lo que más tiempo le quita a una mype, y cómo lo resolvemos.</p>
+            <p className="section-subtitle">Tareas del día a día que te quitan horas, y cómo quedan resueltas.</p>
           </div>
           <ul ref={painsRef} className="draft-pains">
-              {pains.map((pain, index) => (
-                <li
-                  key={pain.pain}
-                  className={activePain === index ? 'draft-pain is-active' : 'draft-pain'}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType === 'mouse') setHoveredPain(index);
-                  }}
-                  onPointerLeave={() => {
-                    // El ciclo sigue desde la tarjeta que se dejó.
-                    if (hoveredPain !== null) setAutoPain(hoveredPain);
-                    setHoveredPain(null);
-                  }}
-                >
-                  <span className="draft-pain-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      {painIcons[index]}
-                    </svg>
-                  </span>
-                  {/* Hoy / Con abeeFlow: el mismo antes y después de los casos. */}
-                  <dl className="draft-pain-compare">
-                    <div className="draft-pain-now">
-                      <dt>Hoy</dt>
-                      {/* En la tarjeta activa, el problema se tacha. */}
-                      <dd><span className="draft-pain-text">{pain.pain}</span></dd>
-                    </div>
-                    <div className="draft-pain-fix">
-                      <dt>Con abeeFlow</dt>
-                      <dd>{pain.fix}</dd>
-                    </div>
-                  </dl>
-                </li>
-              ))}
+            {pains.map((pain, index) => (
+              <li
+                key={pain.pain}
+                className={activePain === index ? 'draft-pain is-active' : 'draft-pain'}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse') setHoveredPain(index);
+                }}
+                onPointerLeave={() => {
+                  // El ciclo sigue desde la tarjeta que se dejó.
+                  if (hoveredPain !== null) setAutoPain(hoveredPain);
+                  setHoveredPain(null);
+                }}
+              >
+                <span className="draft-pain-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    {painIcons[index]}
+                  </svg>
+                </span>
+                {/* Hoy / Con abeeFlow: el problema real arriba y cómo queda abajo. */}
+                <dl className="draft-pain-compare">
+                  <div className="draft-pain-now">
+                    <dt>Hoy</dt>
+                    {/* En la tarjeta activa, el problema se tacha. */}
+                    <dd><span className="draft-pain-text">{pain.pain}</span></dd>
+                  </div>
+                  <div className="draft-pain-fix">
+                    <dt>Con abeeFlow</dt>
+                    <dd>{pain.fix}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
           </ul>
           <div className="draft-note">
-            <p>¿Tu caso no está aquí? Cuéntanoslo en el diagnóstico y te decimos si se puede automatizar.</p>
+            <p>¿Hay otra tarea que te quita tiempo? Cuéntanos cómo la haces hoy y te decimos si se puede simplificar.</p>
             <SectionLink href="#contacto" className="btn-link-arrow">
               Contar mi caso
               {arrow}
@@ -265,17 +315,19 @@ const DraftPage = () => {
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">Negocios que ya trabajan así</h2>
+            <p className="section-subtitle">Ejemplos reales de lo que antes hacían a mano y cómo funciona ahora.</p>
           </div>
-          <dl className="draft-results">
+          <ul className="draft-results">
             {results.map((result) => (
-              <div key={result.value} className="draft-result">
-                <dt>{result.label}</dt>
-                <dd>{result.value}</dd>
-              </div>
+              <li key={result.area} className="draft-result">
+                <span className="draft-result-area">{result.area}</span>
+                <strong className="draft-result-headline">{result.headline}</strong>
+                <p className="draft-result-story">{result.story}</p>
+              </li>
             ))}
-          </dl>
+          </ul>
           <p className="draft-clients">
-            <span>Confían en nosotros:</span> {clients.join(' · ')}
+            <span>Rubros que ya confían en nosotros:</span> {clientRubros.join(' · ')}
           </p>
         </div>
       </section>
@@ -296,12 +348,12 @@ const DraftPage = () => {
         </div>
       </section>
 
-      <Contact full steps={steps} />
+      <Contact full mype steps={steps} />
 
-      {/* Marca de borrador, para no confundirla con la versión publicada. */}
-      <a href="/" className="draft-badge" aria-label="vDraft: versión para mypes. Ver la versión actual">
+      {/* Marca de borrador, compacta para no tapar las tarjetas al bajar. */}
+      <a href="/" className="draft-badge" aria-label="vDraft: ver la versión actual del sitio">
         <span className="draft-badge-tag">vDraft</span>
-        <span className="draft-badge-text">Versión para mypes · ver la actual</span>
+        <span className="draft-badge-text">Ver versión actual</span>
       </a>
     </>
   );
