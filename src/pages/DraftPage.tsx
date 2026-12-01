@@ -136,12 +136,8 @@ const faq = [
     a: 'No, al contrario. Trabajamos con negocios pequeños, tiendas, clínicas, estudios, talleres y empresas familiares, incluso si llevas el negocio tú solo o con pocas personas.',
   },
   {
-    q: '¿Cuánto cuesta?',
-    a: 'Depende de qué tarea quieras resolver, pero no necesitas un gran presupuesto: puedes empezar por una sola cosa puntual. En la primera conversación gratis te decimos cuánto cuesta y cuánto tiempo te ahorra, con precio fijo por escrito antes de empezar.',
-  },
-  {
-    q: '¿Cuánto tiempo demora en estar listo?',
-    a: 'Depende de lo que necesites resolver, pero siempre empezamos por algo puntual para que lo tengas funcionando rápido y sientas el alivio desde el inicio. Antes de arrancar te dejamos la fecha de entrega por escrito, y mientras tanto tu negocio sigue atendiendo normal.',
+    q: '¿Cuánto cuesta y cuánto demora en estar listo?',
+    a: 'Ambos dependen de qué quieras resolver, pero no necesitas un gran presupuesto ni esperar meses: empezamos por una tarea puntual para que lo tengas funcionando rápido, mientras tu negocio sigue atendiendo normal. En la conversación gratuita te damos el precio fijo y la fecha de entrega por escrito antes de empezar.',
   },
   {
     q: '¿Qué pasa si después tengo dudas o algo falla?',
