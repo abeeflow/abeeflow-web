@@ -167,7 +167,7 @@ export const translations = {
       whatsapp: 'O escríbenos directo por WhatsApp',
       mype: {
         title: 'Conversemos 30 minutos sobre tu negocio',
-        subtitle: 'Nos cuentas qué haces a mano hoy y te decimos con sinceridad cómo simplificarlo y cuánto tiempo te ahorraría.',
+        subtitle: 'Nos cuentas qué haces a mano hoy y te decimos, con sinceridad, cómo simplificarlo y cuánto tiempo te ahorraría.',
         features: ['30 min gratis', 'Llamada o videollamada', 'Sin compromiso'],
         bookBtn: 'Elegir horario gratis',
         whatsapp: 'O escríbenos directo por WhatsApp'
@@ -253,7 +253,7 @@ export const translations = {
       hero: {
         lead: 'Menos Excel y WhatsApp a mano.',
         rest: 'Más tiempo para hacer crecer tu negocio.',
-        description: 'Nos encargamos de las tareas repetitivas que hoy te quitan horas: responder mensajes, armar cotizaciones, cuadrar pagos del banco y pasar datos de un lado a otro. Sin programas complicados ni saber de tecnología.',
+        description: 'Nos encargamos de las tareas repetitivas que hoy te quitan horas: responder mensajes, armar cotizaciones, cuadrar pagos del banco y pasar datos de un lado a otro. Todo queda funcionando sobre las herramientas que ya usas, sin instalaciones raras ni cambiar tu forma de trabajar.',
         cta: 'Agendar conversación gratis',
         whatsapp: 'Escríbenos por WhatsApp',
         facts: [
@@ -278,7 +278,7 @@ export const translations = {
         items: [
           {
             pain: 'Respondes las mismas preguntas por WhatsApp todo el día.',
-            fix: 'Un asistente contesta al instante a cualquier hora, pide los datos y te avisa cuando alguien ya quiere comprar.'
+            fix: 'Un asistente contesta al instante, a cualquier hora, pide los datos y te avisa cuando alguien ya quiere comprar.'
           },
           {
             pain: 'Revisar pagos y cuadrar el banco te toma horas cada día.',
@@ -290,11 +290,11 @@ export const translations = {
           },
           {
             pain: 'Armar cada cotización te quita tiempo y el cliente se enfría esperando.',
-            fix: 'Con lo que pide el cliente, tu cotización sale lista en minutos con tus precios para enviarla por WhatsApp o correo.'
+            fix: 'Con lo que pide el cliente, tu cotización sale lista en minutos, con tus precios, para enviarla por WhatsApp o correo.'
           },
           {
             pain: 'Buscar una factura, boleta o contrato antiguo te toma horas.',
-            fix: 'Dejamos tus documentos ordenados para que encuentres cualquiera en segundos desde tu celular o computadora.'
+            fix: 'Dejamos tus documentos ordenados para que encuentres cualquiera en segundos, desde tu celular o computadora.'
           },
           {
             pain: 'Anotas citas, pedidos o inventario en cuadernos y hojas sueltas.',
@@ -337,8 +337,8 @@ export const translations = {
         title: 'Preguntas frecuentes',
         items: [
           {
-            q: '¿Necesito saber de computación o tecnología?',
-            a: 'Para nada. Tú nos muestras cómo trabajas hoy (así uses cuaderno, notas de voz, WhatsApp o Excel) y nosotros dejamos todo armado y fácil de usar. Además, te enseñamos paso a paso.'
+            q: '¿Tengo que cambiar mi forma de trabajar o aprender programas nuevos?',
+            a: 'No. Nos adaptamos a lo que ya usas hoy, ya sea WhatsApp, correo, Excel o tus propios apuntes, y dejamos todo listo y sencillo de manejar. Además, te acompañamos paso a paso al empezar.'
           },
           {
             q: '¿Es solo para empresas grandes?',
@@ -346,7 +346,7 @@ export const translations = {
           },
           {
             q: '¿Cuánto cuesta y cuánto demora en estar listo?',
-            a: 'Ambos dependen de qué quieras resolver, pero no necesitas un gran presupuesto ni esperar meses: empezamos por una tarea puntual para que lo tengas funcionando rápido, mientras tu negocio sigue atendiendo normal. En la conversación gratuita te damos el precio fijo y la fecha de entrega por escrito antes de empezar.'
+            a: 'Ambos dependen de qué quieras resolver, pero no necesitas un gran presupuesto ni esperar meses: empezamos por una tarea puntual para que lo tengas funcionando rápido, mientras tu negocio sigue atendiendo normal. En la conversación gratuita, te damos el precio fijo y la fecha de entrega por escrito antes de empezar.'
           },
           {
             q: '¿Qué pasa si después tengo dudas o algo falla?',
@@ -372,7 +372,7 @@ export const translations = {
         {
           number: '03',
           title: 'Lo dejamos funcionando',
-          description: 'Empezamos por lo más urgente para que lo estés usando pronto y sin frenar tu negocio. Te enseñamos a manejarlo y seguimos atentos por WhatsApp.'
+          description: 'Empezamos por lo más urgente para que lo estés usando pronto, sin frenar tu negocio. Te acompañamos al arrancar y seguimos atentos por WhatsApp.'
         }
       ],
       backupBadge: {
@@ -628,7 +628,7 @@ export const translations = {
       hero: {
         lead: 'Less manual Excel and WhatsApp.',
         rest: 'More time to grow your business.',
-        description: 'We handle the repetitive tasks eating up your hours today: replying to messages, putting quotes together, matching bank payments, and moving info from one place to another. No complicated software or tech skills needed.',
+        description: 'We handle the repetitive tasks eating up your hours today: replying to messages, putting quotes together, matching bank payments, and moving info from one place to another. Everything runs on the tools you already use, with no complicated setups or changes to how you work.',
         cta: 'Book a free call',
         whatsapp: 'Message us on WhatsApp',
         facts: [
@@ -712,8 +712,8 @@ export const translations = {
         title: 'Frequently asked questions',
         items: [
           {
-            q: 'Do I need to know about computers or technology?',
-            a: 'Not at all. You show us how you work today (whether in a notebook, voice notes, WhatsApp, or Excel) and we set everything up so it\'s easy to use. Plus, we walk you through it step by step.'
+            q: 'Do I have to change how I work or learn new software?',
+            a: 'No. We adapt to what you already use today, whether that\'s WhatsApp, email, Excel, or your own notes, and leave everything ready and straightforward to run. Plus, we walk you through it step by step.'
           },
           {
             q: 'Is this only for big companies?',
