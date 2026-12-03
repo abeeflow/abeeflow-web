@@ -94,12 +94,16 @@ export const translations = {
           { title: 'Inventarios y abastecimiento', description: 'Controla las existencias por almacén, los lotes, el kárdex y las órdenes de compra.' },
           { title: 'Administración de la clínica', description: 'Administra las operaciones de tu clínica desde un solo lugar, con reportes y configuración para el administrador.' }
         ],
-        cta: 'Prueba VetSuite'
+        cta: 'Prueba VetSuite',
+        metaTitle: 'VetSuite | Sistema de gestión para clínicas veterinarias | Abeeflow',
+        metaDescription: 'Gestiona las citas, historias clínicas, ventas e inventarios de tu clínica veterinaria desde una sola plataforma. Prueba la demostración de VetSuite.'
       },
       dev: {
         title: 'Desarrollo de software a medida y sitios web',
         subtitle: 'Sistemas empresariales, plataformas de software como servicio (SaaS) y sitios web profesionales que hemos desarrollado para nuestros clientes.',
-        cta: 'Solicita una asesoría gratuita'
+        cta: 'Solicita una asesoría gratuita',
+        metaTitle: 'Desarrollo de software a medida y sitios web | Abeeflow',
+        metaDescription: 'Desarrollo de sistemas empresariales, plataformas de software como servicio (SaaS) y sitios web profesionales en Perú. Conoce nuestro portafolio.'
       }
     },
     projects: {
@@ -518,12 +522,16 @@ export const translations = {
           { title: 'Inventory and purchasing', description: 'Track stock by warehouse, batches, the inventory ledger (kardex), and purchase orders.' },
           { title: 'Clinic management', description: 'Run your clinic’s operations from one place, with reports and settings for the administrator.' }
         ],
-        cta: 'Try VetSuite'
+        cta: 'Try VetSuite',
+        metaTitle: 'VetSuite | Veterinary clinic management system | Abeeflow',
+        metaDescription: 'Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a single platform. Try the VetSuite demo.'
       },
       dev: {
         title: 'Custom software and website development',
         subtitle: 'Business systems, software as a service (SaaS) platforms, and professional websites we have built for our clients.',
-        cta: 'Request a free consultation'
+        cta: 'Request a free consultation',
+        metaTitle: 'Custom software and website development | Abeeflow',
+        metaDescription: 'Business systems, software as a service (SaaS) platforms, and professional websites built in Peru. See our portfolio.'
       }
     },
     projects: {

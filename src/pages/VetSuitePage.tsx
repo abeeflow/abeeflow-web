@@ -2,10 +2,12 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { VETSUITE_DEMO_URL } from '../lib/links';
 import PageIntro from '../components/PageIntro';
 import Contact from '../components/Contact';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const VetSuitePage = () => {
   const { t } = useLanguage();
   const page = t.pages.vetsuite;
+  usePageMeta(page.metaTitle, page.metaDescription);
 
   return (
     <>
