@@ -128,7 +128,7 @@
 }
 
 .case-step-after dt {
-    color: var(--yellow-hover);
+    color: var(--yellow-text);
 }
 
 .case-step dd {

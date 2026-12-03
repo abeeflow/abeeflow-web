@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
-import { WHATSAPP_URL } from '../lib/links';
+import { VETSUITE_DEMO_URL } from '../lib/links';
 import { scrollToSection } from '../lib/motion';
 import { HERO_TICK_MS, useHeroTick } from '../hooks/useHeroTick';
 import SectionLink from '../components/SectionLink';
@@ -107,26 +107,25 @@ const Home = () => {
         <div className="container">
           <div className="hero-inner">
             <div className="hero-content">
+              {/* Orden de lectura: a quién va, qué hacemos, cómo te ayuda,
+                  qué nos diferencia y qué hacer ahora. */}
+              <p className="draft-kicker">{h.hero.kicker}</p>
               <h1>
                 <span className="draft-h1-lead">{h.hero.lead}</span>
                 <span className="hero-title-rest">{h.hero.rest}</span>
               </h1>
               <p>{h.hero.description}</p>
+              <p className="draft-complement">{h.hero.complement}</p>
               <div className="hero-buttons">
                 <SectionLink href="#contacto" className="btn-primary">
                   {h.hero.cta}
                   {arrow}
                 </SectionLink>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-link-arrow">
-                  {h.hero.whatsapp}
+                <SectionLink href="#servicios" className="btn-link-arrow">
+                  {h.hero.secondary}
                   {arrow}
-                </a>
+                </SectionLink>
               </div>
-              <ul className="draft-facts">
-                {h.hero.facts.map((fact) => (
-                  <li key={fact}>{fact}</li>
-                ))}
-              </ul>
             </div>
             <div className="hero-visual">
               <HeroHoneycomb tick={tick} animate={animate} labels={h.hero.cells} />
@@ -135,7 +134,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section id="servicios" className="draft-section">
+      <section id="problemas" className="draft-section">
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">{h.pains.title}</h2>
@@ -185,6 +184,47 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Soluciones: todo lo que hacemos, del proceso más simple al
+          sistema completo, con enlaces a portafolio y VetSuite. */}
+      <section id="servicios" className="draft-section">
+        <div className="container">
+          <div className="section-header">
+            <h2 className="section-title">{h.solutions.title}</h2>
+            <p className="section-subtitle">{h.solutions.subtitle}</p>
+          </div>
+          <ul className="draft-solutions">
+            {h.solutions.items.map((item) => (
+              <li key={item.title} className="draft-solution">
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="draft-product">
+            <div>
+              <h3 className="draft-product-title">{h.solutions.product.title}</h3>
+              <p>{h.solutions.product.desc}</p>
+            </div>
+            <div className="draft-product-actions">
+              <a href={VETSUITE_DEMO_URL} target="_blank" rel="noopener noreferrer" className="btn-link-arrow">
+                {h.solutions.product.demo}
+                {arrow}
+              </a>
+              <a href="/vetsuite" className="btn-link-arrow">
+                {h.solutions.product.more}
+                {arrow}
+              </a>
+            </div>
+          </div>
+          <div className="draft-note">
+            <a href="/desarrollo-web" className="btn-link-arrow">
+              {h.solutions.portfolio}
+              {arrow}
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="casos" className="draft-section">
         <div className="container">
           <div className="section-header">
@@ -201,7 +241,7 @@ const Home = () => {
             ))}
           </ul>
           <p className="draft-clients">
-            <span>{h.results.clientsLabel}</span> {h.results.clientRubros.join(' · ')}
+            <span>{h.results.clientsLabel}</span> {h.results.clients.join(' · ')}
           </p>
         </div>
       </section>
