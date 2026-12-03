@@ -2,13 +2,13 @@ export const translations = {
   es: {
     nav: {
       servicios: 'Servicios',
-      casos: 'Casos reales',
+      casos: 'Casos',
       faq: 'Preguntas',
       contacto: 'Contacto',
       skip: 'Saltar al contenido',
       mype: {
-        servicios: 'Qué resolvemos',
-        casos: 'Ejemplos reales',
+        servicios: 'Soluciones',
+        casos: 'Casos',
         faq: 'Preguntas',
         contacto: 'Contacto'
       }
@@ -18,10 +18,10 @@ export const translations = {
       // los lectores de pantalla y quien prefiere menos movimiento.
       words: ['Automatizamos', 'Integramos', 'Optimizamos', 'Digitalizamos', 'Transformamos'],
       title: 'los procesos repetitivos de tu empresa.',
-      highlight: 'Código propio, sin licencias.',
-      description: 'Construimos robots de software (RPA), agentes de IA y sistemas a medida para que tu equipo deje de perder horas en tareas manuales o pagando licencias caras.',
-      cta: 'Agendar diagnóstico gratuito (30 min)',
-      whatsapp: 'Escribir por WhatsApp',
+      highlight: 'Código propio, sin licencias RPA.',
+      description: 'Dedica más tiempo a hacer crecer tu negocio. Nosotros automatizamos tus procesos mediante soluciones tecnológicas a medida.',
+      cta: 'Solicita una asesoría gratuita',
+      whatsapp: 'Escríbenos por WhatsApp',
       cells: {
         nw: 'DATOS',
         ne: 'MENSAJES',
@@ -34,80 +34,84 @@ export const translations = {
     },
     metrics: {
       items: [
-        { value: '+15K', label: 'Horas de trabajo manual ahorradas al año' },
-        { value: '12', label: 'Robots migrados a código propio' },
-        { value: '$0', label: 'En licencias anuales' },
-        { value: '<24h', label: 'Respuesta de soporte' }
+        { value: '+15 000', label: 'Horas de trabajo optimizadas al año' },
+        { value: '12', label: 'Automatizaciones migradas a código propio' },
+        { value: 'USD 0', label: 'En licencias RPA' },
+        { value: '< 24 h', label: 'Tiempo de respuesta de soporte' }
       ]
     },
     featured: {
-      title: 'Conciliación bancaria automática',
-      desc: 'Un equipo de finanzas conciliaba sus bancos a mano todos los días. Automatizamos el proceso completo y dejaron de pagar licencias de RPA.',
-      before: { label: 'Antes', value: '8 horas' },
-      after: { label: 'Ahora', value: '30 min' },
-      // −94%: 30 minutos de 8 horas es el 6% del tiempo.
+      title: 'Automatización de conciliaciones bancarias',
+      desc: 'Transformamos un proceso financiero manual en una solución automatizada, reduciendo significativamente los tiempos de ejecución y los costos operativos.',
+      before: { label: 'Tiempo inicial', value: '8 horas' },
+      after: { label: 'Tiempo optimizado', value: '30 minutos' },
+      // −94 %: 30 minutos de 8 horas es el 6,25 % del tiempo (93,75 % menos).
       stats: [
-        { value: '−94%', label: 'de tiempo por día' },
-        { value: '99.7%', label: 'de precisión en errores' },
-        { value: '$0', label: 'en licencias de RPA' }
+        { value: '−94 %', label: 'de tiempo por día' },
+        { value: '99,7 %', label: 'de precisión en las validaciones' },
+        { value: 'USD 0', label: 'en licencias RPA' }
       ]
     },
     proof: {
       aria: 'Resultados y clientes',
-      clients: 'Empresas que confían en nosotros'
+      clients: 'Nuestros clientes'
     },
     services: {
       title: 'Servicios',
       main: {
-        title: 'Automatización con robots de software (RPA) + IA',
-        desc: 'Robots de software para el trabajo de rutina, e inteligencia artificial para lo que necesita leer o decidir.',
+        title: 'Automatización de procesos con inteligencia artificial',
+        desc: 'Automatizamos actividades operativas mediante tecnología inteligente, mejorando la productividad y reduciendo la intervención manual. Combinamos la automatización robótica de procesos (RPA) con inteligencia artificial (IA).',
         benefits: [
-          { title: 'Tareas repetitivas', desc: 'Conciliaciones, reportes, cargas de datos y validaciones que hoy hace una persona a mano.' },
-          { title: 'Documentos y atención', desc: 'IA que lee documentos, responde consultas por WhatsApp, lee y actualiza tu CRM y deriva a una persona solo lo que no puede resolver.' },
-          { title: 'Robots sin licencias', desc: '¿Ya pagas UiPath, Blue Prism o Automation Anywhere? Pasamos tus robots a código propio en Python y dejas de pagar la licencia anual.' }
+          { title: 'Optimización de procesos repetitivos', desc: 'Reduce el tiempo invertido en conciliaciones, reportes, procesamiento de datos y otras actividades recurrentes.' },
+          { title: 'Procesamiento inteligente de documentos y consultas', desc: 'Automatizamos la gestión documental y la atención al cliente, incluso por WhatsApp, manteniendo la intervención humana cuando sea necesaria.' },
+          { title: 'Migración de automatizaciones a código propio', desc: '¿Tu empresa usa UiPath, Blue Prism o Automation Anywhere? Modernizamos tus robots existentes para optimizar los costos asociados al licenciamiento.' }
         ]
       },
-      alsoTitle: 'También desarrollamos',
-      pageLinks: { dev: 'Ver proyectos de software y web' },
+      alsoTitle: 'Soluciones que complementan tu transformación digital',
+      pageLinks: { dev: 'Conoce nuestro portafolio' },
       items: [
-        { title: 'SaaS a medida', shortDesc: 'Sistemas de gestión en una sola plataforma para varias empresas o sedes, con paneles admin y APIs.' },
-        { title: 'Migración de datos', shortDesc: 'Digitalización documental de papel a la nube e integraciones en tiempo real entre sistemas.' },
-        { title: 'Consultoría de procesos', shortDesc: 'Diagnóstico de cuellos de botella, KPIs, tableros y plan de optimización.' },
-        { title: 'Desarrollo web', shortDesc: 'Sitios corporativos y landing pages rápidas, adaptadas a móviles y listas para buscadores.' }
+        { title: 'Sistemas y plataformas empresariales', shortDesc: 'Desarrollamos sistemas de gestión y plataformas de software como servicio (SaaS) seguros y escalables, accesibles desde diferentes dispositivos. Su arquitectura multicliente permite administrar varias empresas o sedes desde un mismo sistema.' },
+        { title: 'Migración y digitalización de datos', shortDesc: 'Transformamos tu información física y digital en datos organizados, accesibles y seguros, con gestión documental centralizada en la nube e integraciones entre sistemas.' },
+        { title: 'Consultoría y acompañamiento tecnológico', shortDesc: 'Evaluamos tus procesos, medimos los resultados con indicadores clave de desempeño (KPI) y definimos contigo una hoja de ruta para la mejora continua.' },
+        { title: 'Diseño y desarrollo de sitios web', shortDesc: 'Creamos sitios web empresariales y páginas comerciales que fortalecen tu marca y facilitan la conexión con tus clientes: rápidos, adaptados a celulares y preparados para buscadores.' }
       ]
     },
     product: {
       title: 'VetSuite',
-      desc: 'Nuestro propio sistema para clínicas veterinarias. Entra a una clínica de ejemplo y recórrela con el rol que quieras.',
-      demo: 'Probar la demo',
-      more: 'Ver más'
+      desc: 'Tecnología desarrollada por abeeFlow. Gestiona las citas, historias clínicas, ventas e inventarios de tu clínica veterinaria desde una sola plataforma.',
+      demo: 'Prueba VetSuite',
+      more: 'Conoce VetSuite'
     },
     pages: {
       back: 'Volver al inicio',
       vetsuite: {
         title: 'VetSuite',
-        subtitle: 'El sistema para gestionar tu clínica veterinaria: agenda, historias clínicas, ventas e inventario. Pruébalo ahora con una clínica de ejemplo.',
+        subtitle: 'Gestiona las citas, historias clínicas, ventas e inventarios de tu clínica veterinaria desde una sola plataforma. Pruébalo ahora con una clínica de demostración.',
         features: [
-          { title: 'Agenda y citas', description: 'Citas, sala de espera y la agenda del día de cada veterinario.' },
-          { title: 'Historias clínicas', description: 'Consultas, vacunas, recetas y cirugías en el historial de cada paciente.' },
-          { title: 'Ventas y cobros', description: 'Cotizaciones, ventas y cobros desde recepción.' },
-          { title: 'Inventario', description: 'Stock por almacén, lotes, movimientos de inventario (kardex) y órdenes de compra.' },
-          { title: 'Reportes', description: 'Reportes y configuración de toda la clínica para el administrador.' }
+          { title: 'Agenda y citas', description: 'Organiza las citas, la sala de espera y la agenda diaria de cada veterinario.' },
+          { title: 'Historias clínicas', description: 'Registra consultas, vacunas, recetas y cirugías en el historial de cada paciente.' },
+          { title: 'Ventas y cobros', description: 'Emite cotizaciones, registra ventas y gestiona los cobros desde recepción.' },
+          { title: 'Inventarios y abastecimiento', description: 'Controla las existencias por almacén, los lotes, el kárdex y las órdenes de compra.' },
+          { title: 'Administración de la clínica', description: 'Administra las operaciones de tu clínica desde un solo lugar, con reportes y configuración para el administrador.' }
         ],
-        cta: 'Probar la demo'
+        cta: 'Prueba VetSuite',
+        metaTitle: 'VetSuite | Sistema de gestión para clínicas veterinarias | Abeeflow',
+        metaDescription: 'Gestiona las citas, historias clínicas, ventas e inventarios de tu clínica veterinaria desde una sola plataforma. Prueba la demostración de VetSuite.'
       },
       dev: {
-        title: 'Software a medida y desarrollo web',
-        subtitle: 'Sistemas de gestión, plataformas SaaS y sitios profesionales que hemos desarrollado.',
-        cta: 'Solicitar cotización'
+        title: 'Desarrollo de software a medida y sitios web',
+        subtitle: 'Sistemas empresariales, plataformas de software como servicio (SaaS) y sitios web profesionales que hemos desarrollado para nuestros clientes.',
+        cta: 'Solicita una asesoría gratuita',
+        metaTitle: 'Desarrollo de software a medida y sitios web | Abeeflow',
+        metaDescription: 'Desarrollo de sistemas empresariales, plataformas de software como servicio (SaaS) y sitios web profesionales en Perú. Conoce nuestro portafolio.'
       }
     },
     projects: {
       visitSite: 'Visitar sitio',
       items: [
-        { category: 'Software a medida', name: 'Sistema de gestión de flotas', description: 'Control de vehículos, rutas, mantenimientos, conductores y reportes operativos. Desarrollo a medida para el cliente.' },
-        { category: 'Desarrollo web', name: 'LOZARQ Estudio', description: 'Sitio web profesional para estudio de arquitectura y diseño interior. Portafolio de proyectos y servicios.' },
-        { category: 'Desarrollo web', name: 'Guardería Jardín San José', description: 'Sitio web institucional para guardería bilingüe. Programas, eventos e información para padres.' }
+        { category: 'Software a medida', name: 'Sistema de gestión de flotas', description: 'Control de vehículos, rutas, mantenimientos, conductores y reportes operativos, desarrollado a medida para el cliente.' },
+        { category: 'Desarrollo web', name: 'LOZARQ Estudio', description: 'Sitio web profesional para un estudio de arquitectura y diseño interior, con su portafolio de proyectos y servicios.' },
+        { category: 'Desarrollo web', name: 'Guardería Jardín San José', description: 'Sitio web institucional para una guardería bilingüe, con sus programas, eventos e información para padres.' }
       ]
     },
     about: {
@@ -116,90 +120,87 @@ export const translations = {
         { name: 'Maria Flores', role: 'Directora de Producto y Estrategia' },
         { name: 'Christiam Mendoza', role: 'Ingeniero de Software y Automatización' },
         { name: 'Esaú Pretell', role: 'Ingeniero de Automatización' }
-      ],
-      mypeTeam: [
-        { name: 'Maria Flores', role: 'Producto y atención a negocios' },
-        { name: 'Christiam Mendoza', role: 'Sistemas y automatización' },
-        { name: 'Esaú Pretell', role: 'Automatización de tareas' }
       ]
     },
     cases: {
-      title: 'Casos reales',
-      subtitle: 'Proyectos entregados: qué hacían a mano y qué hace ahora el sistema.',
+      title: 'Soluciones aplicadas a negocios reales',
+      subtitle: 'Descubre cómo aplicamos la tecnología para resolver desafíos empresariales reales: cómo se trabajaba antes y cómo funciona ahora.',
       before: 'Antes',
       after: 'Después',
       showAll: 'Ver los 8 proyectos',
       showLess: 'Ver menos',
       items: [
-        { who: 'Sector: Finanzas', title: 'Conciliación bancaria automática', before: 'El equipo conciliaba bancos a mano todos los días durante 8 horas y pagaba licencias de RPA.', after: 'El proceso corre solo en 30 minutos, con 99.7% de precisión y $0 en licencias.' },
-        { who: 'Sector: Finanzas', title: 'Migración de robots UiPath a Python', before: 'Pagaban entre $15K y $80K al año en licencias propietarias y dependían de terceros para cada cambio.', after: 'Los mismos procesos corren en código propio en Python, sin intervención humana y sin costo anual de licencia.' },
-        { who: 'Cliente: SFA Inversiones', title: 'Chatbot de ventas por WhatsApp', before: 'Los prospectos esperaban horas por respuesta y el equipo comercial filtraba consultas a mano.', after: 'Atención 24/7 por WhatsApp que prioriza a los clientes con más probabilidad de compra, lee y actualiza el CRM y pasa al vendedor los casos listos para cerrar.' },
-        { who: 'Cliente: RecruitAI Systems', title: 'Entrevistas de selección con IA', before: 'Cada entrevista inicial tomaba 30 minutos del equipo de selección y los criterios variaban según el entrevistador.', after: 'Videoentrevistas automatizadas de 5 minutos con evaluación uniforme, permitiendo evaluar más candidatos con el mismo equipo.' },
-        { who: 'Cliente: HRS Consulting', title: 'Redacción y publicación automática de ofertas de empleo', before: 'Cada oferta se redactaba a mano y se publicaba portal por portal, con un tono distinto en cada una.', after: 'A partir de un brief, la IA redacta la oferta y la publica sola en varios portales de empleo, con el mismo tono en todas.' },
-        { who: 'Sector: Integración de datos / ERP', title: 'Portal centralizado de datos y reportes empresariales', before: 'La información estaba repartida entre el ERP, APIs, hojas de cálculo y archivos, y los reportes se armaban copiando datos a mano.', after: 'Un solo portal reúne todas las fuentes y genera reportes que se actualizan solos, con acceso según el usuario y el área.' },
-        { who: 'Sector: Marketing', title: 'Análisis de redes sociales y generación de contenido con IA', before: 'El equipo revisaba las redes a mano para entender qué opinaba la audiencia y pensar nuevas publicaciones.', after: 'La IA mide el tono y las tendencias en tiempo real y propone ideas y textos basados en lo que dice la audiencia.' },
-        { who: 'Sector: Gestión documental', title: 'Digitalización y gestión documental en la nube', before: 'Los documentos estaban en papel y encontrar uno podía tomar horas.', after: 'Todo está clasificado en la nube con búsqueda indexada: cualquier documento aparece en menos de 30 segundos, con respaldo diario.' }
+        { who: 'Sector: Finanzas', title: 'Automatización de conciliaciones bancarias', before: 'El equipo conciliaba los bancos de forma manual durante 8 horas al día y pagaba licencias RPA.', after: 'El proceso se ejecuta en 30 minutos, con una precisión del 99,7 % en las validaciones y sin costos de licencias RPA.' },
+        { who: 'Sector: Finanzas', title: 'Modernización de robots de UiPath a Python', before: 'Pagaban entre USD 15 000 y USD 80 000 al año en licencias y dependían de terceros para cada cambio.', after: 'Los mismos procesos se ejecutan con código propio en Python, sin intervención manual y sin costo anual de licencias.' },
+        { who: 'Cliente: SFA Inversiones', title: 'Automatización inteligente de ventas y atención al cliente', before: 'Los interesados esperaban horas por una respuesta y el equipo comercial filtraba las consultas de forma manual.', after: 'Un asistente virtual atiende por WhatsApp las 24 horas, prioriza a los clientes potenciales con más probabilidad de compra, actualiza el sistema de gestión de clientes (CRM) y deriva al vendedor los casos listos para cerrar.' },
+        { who: 'Cliente: RecruitAI Systems', title: 'Automatización inteligente de procesos de reclutamiento', before: 'Cada entrevista inicial tomaba 30 minutos del equipo de selección y los criterios variaban según el entrevistador.', after: 'Videoentrevistas iniciales automatizadas de 5 minutos, con criterios de evaluación estandarizados, como apoyo a la evaluación que realiza el equipo de selección.' },
+        { who: 'Cliente: HRS Consulting', title: 'Creación automatizada de publicaciones de empleo', before: 'Cada oferta se redactaba de forma manual y se publicaba portal por portal, con un tono distinto en cada una.', after: 'A partir del documento de requerimientos del puesto, la IA redacta la oferta y la publica en varios portales de empleo con un tono uniforme.' },
+        { who: 'Sector: Integración de datos', title: 'Integración y gestión centralizada de datos', before: 'La información estaba repartida entre el sistema de gestión empresarial (ERP), servicios web, hojas de cálculo y archivos, y los reportes se armaban copiando datos de forma manual.', after: 'Un único entorno centraliza la información de las diferentes plataformas, con reportes que se actualizan automáticamente y acceso según el usuario y el área.' },
+        { who: 'Sector: Marketing', title: 'Inteligencia artificial aplicada al marketing digital', before: 'El equipo revisaba las redes sociales de forma manual para entender la opinión de su audiencia y proponer nuevas publicaciones.', after: 'La IA analiza en tiempo real el tono y las tendencias de las conversaciones, y propone ideas y textos publicitarios basados en lo que dice la audiencia.' },
+        { who: 'Sector: Gestión documental', title: 'Digitalización y gestión documental en la nube', before: 'Los documentos estaban en papel y encontrar uno podía tomar horas.', after: 'Los documentos físicos se transformaron en información digital organizada: cualquiera se encuentra en menos de 30 segundos y la información cuenta con una copia de seguridad diaria.' }
       ]
     },
     process: {
-      title: 'Cómo trabajamos',
+      title: 'Así trabajamos contigo',
       steps: [
-        { number: '01', title: 'Diagnóstico', description: 'Una reunión de 30 minutos para ver qué procesos conviene automatizar y cuánto ahorrarías.' },
-        { number: '02', title: 'Piloto', description: 'Automatizamos un proceso a precio fijo. Lo comparas con el actual antes de decidir si seguimos.' },
-        { number: '03', title: 'Implementación y soporte', description: 'Automatizamos el resto y nos encargamos del monitoreo y las correcciones.' }
+        { number: '01', title: 'Evaluación de necesidades', description: 'En una asesoría gratuita de 30 minutos, conocemos las necesidades de tu empresa y evaluamos cómo la tecnología puede mejorar tus operaciones.' },
+        { number: '02', title: 'Prueba de concepto', description: 'Validamos la solución en un proceso de tu empresa, con un costo definido previamente, antes de avanzar con una implementación de mayor alcance.' },
+        { number: '03', title: 'Implementación y soporte', description: 'Extendemos la solución a los procesos definidos y te acompañamos durante su implementación y operación, con soporte y monitoreo según el servicio contratado.' }
       ]
     },
     faq: {
       title: 'Preguntas frecuentes',
       items: [
-        { q: '¿Tengo que cambiar los sistemas que ya uso?', a: 'No. Los robots trabajan sobre tus sistemas actuales (ERP, Excel, portales bancarios, correo) igual que lo haría una persona.' },
-        { q: '¿Cuánto tarda un piloto?', a: 'Depende de lo que necesites automatizar, pero empezamos por un proceso puntual para que lo tengas funcionando rápido. La fecha exacta y el precio quedan por escrito antes de empezar.' },
-        { q: '¿El código es mío?', a: 'Sí. Te entregamos el código y la documentación. No dependes de nosotros ni de un proveedor de licencias.' },
-        { q: '¿Qué pasa si cambia un portal o un sistema?', a: 'Con el soporte mensual monitoreamos los robots y los ajustamos cuando algo cambia. Respondemos en menos de 24 horas.' },
-        { q: '¿Trabajan solo en Perú?', a: 'Estamos en Lima, pero trabajamos de forma remota con empresas de cualquier país.' }
+        { q: '¿La automatización es compatible con mis sistemas actuales?', a: 'Sí, previa evaluación técnica. Diseñamos automatizaciones que se adaptan a tus herramientas actuales, como sistemas de gestión, Excel, portales bancarios o correo, y evitamos cambios innecesarios en tu operación.' },
+        { q: '¿Qué sucede si mi empresa ya cuenta con robots de software?', a: 'Analizamos tus robots existentes y, cuando resulta técnicamente viable, los migramos a código propio para reducir la dependencia de plataformas comerciales y sus costos de licenciamiento.' },
+        { q: '¿Cuánto tarda una prueba de concepto?', a: 'Definimos el plazo y el costo de la prueba de concepto después de evaluar las características del proceso. Ambos quedan por escrito antes de empezar.' },
+        { q: '¿El código es de mi empresa?', a: 'Sí. Entregamos el código fuente y la documentación de la solución según las condiciones acordadas en el proyecto, para que tu empresa pueda mantener su continuidad.' },
+        { q: '¿Qué pasa si cambia un portal o un sistema?', a: 'Con el servicio de soporte y mantenimiento, monitoreamos tus automatizaciones y realizamos los ajustes contemplados en el servicio contratado. Respondemos tus solicitudes en menos de 24 horas; el tiempo de solución depende de cada caso.' },
+        { q: '¿Trabajan solo en Perú?', a: 'No. Tenemos sede en Lima, Perú, y atendemos a empresas dentro y fuera del país mediante servicios tecnológicos remotos.' }
       ]
     },
     contact: {
-      title: 'Empieza con un diagnóstico gratuito',
-      subtitle: 'Analizamos tus procesos para identificar oportunidades.',
-      features: ['30 min', 'Google Meet', 'Sin compromiso'],
-      bookBtn: 'Agendar diagnóstico gratuito',
-      whatsapp: 'O escríbenos directo por WhatsApp',
+      title: 'Impulsemos juntos tu negocio',
+      subtitle: 'Cuéntanos qué necesita tu empresa y exploremos cómo nuestras soluciones tecnológicas pueden ayudarte.',
+      features: ['30 minutos', 'Google Meet', 'Sin compromiso'],
+      bookBtn: 'Reserva tu asesoría gratuita',
+      whatsapp: 'O escríbenos directamente por WhatsApp',
       mype: {
-        title: 'Conversemos 30 minutos sobre tu negocio',
-        subtitle: 'Nos cuentas qué haces a mano hoy y te decimos, con sinceridad, cómo simplificarlo y cuánto tiempo te ahorraría.',
-        features: ['30 min gratis', 'Llamada o videollamada', 'Sin compromiso'],
-        bookBtn: 'Elegir horario gratis',
-        whatsapp: 'O escríbenos directo por WhatsApp'
+        title: 'Impulsemos juntos tu negocio',
+        subtitle: 'Cuéntanos qué necesita tu empresa y exploremos cómo nuestras soluciones tecnológicas pueden ayudarte. La asesoría es gratuita y sin compromiso.',
+        features: ['30 minutos', 'Llamada o videollamada', 'Sin compromiso'],
+        bookBtn: 'Reserva tu asesoría gratuita',
+        whatsapp: 'O escríbenos directamente por WhatsApp'
       }
     },
     footer: {
-      brandDesc: 'Robots de software, agentes de IA y sistemas a medida para empresas que quieren dejar el trabajo manual.',
+      brandDesc: 'Soluciones tecnológicas que simplifican procesos y generan valor para tu empresa: automatización, inteligencia artificial y desarrollo de software a medida.',
       servicios: 'Servicios',
       empresa: 'Empresa',
       contacto: 'Contacto',
       copyright: '2026 abeeFlow. Todos los derechos reservados.',
       tagline: 'Hecho con miel y código en Lima, Perú',
       links: {
-        automatizacion: 'Automatización',
+        automatizacion: 'Automatización de procesos',
         web: 'Desarrollo web',
-        vetsuite: 'Producto: VetSuite',
+        vetsuite: 'VetSuite',
         nosotros: 'Nosotros',
-        casos: 'Casos reales',
+        casos: 'Casos',
         faq: 'Preguntas frecuentes',
         contacto: 'Contacto'
       },
-      // Footer de la versión simple (/vdraft).
+      // Footer de la página principal.
       mype: {
-        brandDesc: 'Nos encargamos de lo que hoy haces a mano en WhatsApp, Excel o cuadernos, para que tengas más tiempo para tu negocio.',
+        brandDesc: 'Soluciones tecnológicas que simplifican procesos y generan valor para tu empresa: automatización, inteligencia artificial y desarrollo de software a medida.',
         pagina: 'En esta página',
         hablemos: 'Hablemos',
         links: {
           problemas: 'Qué resolvemos',
-          resultados: 'Ejemplos reales',
+          servicios: 'Soluciones',
+          resultados: 'Casos',
           faq: 'Preguntas frecuentes',
           equipo: 'Nuestro equipo',
-          diagnostico: 'Conversación gratis'
+          diagnostico: 'Asesoría gratuita'
         }
       }
     },
@@ -238,9 +239,9 @@ export const translations = {
       ],
       mypeQuickOptions: [
         { label: 'Atender WhatsApp y vender', prompt: 'Quiero responder más rápido por WhatsApp y no perder clientes.' },
-        { label: 'Armar cotizaciones rápido', prompt: 'Pierdo mucho tiempo armando cotizaciones a mano.' },
+        { label: 'Preparar cotizaciones más rápido', prompt: 'Pierdo mucho tiempo preparando cotizaciones de forma manual.' },
         { label: 'Ejemplos en otros negocios', prompt: 'Cuéntame ejemplos concretos de cómo ayudaron a otros negocios.' },
-        { label: 'Hablar con una persona', prompt: 'Quiero hablar con un asesor.', advisor: true }
+        { label: 'Hablar con un asesor', prompt: 'Quiero hablar con un asesor.', advisor: true }
       ],
       // Botón para pedir un asesor en cualquier momento de la conversación.
       advisor: {
@@ -251,16 +252,13 @@ export const translations = {
     },
     simpleHome: {
       hero: {
-        lead: 'Menos Excel y WhatsApp a mano.',
-        rest: 'Más tiempo para hacer crecer tu negocio.',
-        description: 'Nos encargamos de las tareas repetitivas que hoy te quitan horas: responder mensajes, armar cotizaciones, cuadrar pagos del banco y pasar datos de un lado a otro. Todo queda funcionando sobre las herramientas que ya usas, sin instalaciones raras ni cambiar tu forma de trabajar.',
-        cta: 'Agendar conversación gratis',
-        whatsapp: 'Escríbenos por WhatsApp',
-        facts: [
-          '30 minutos gratis, sin compromiso',
-          'Precio y fecha fijos por escrito',
-          'Sin frenar tu negocio mientras lo armamos'
-        ],
+        kicker: 'Tecnología diseñada para tu negocio',
+        lead: 'Simplificamos tus operaciones',
+        rest: 'con tecnología inteligente.',
+        description: 'Optimiza tus procesos, reduce la carga operativa y mejora la productividad de tu empresa con soluciones de automatización, inteligencia artificial y desarrollo de software a medida.',
+        complement: 'Tecnología propia que reduce tu dependencia de licencias de terceros.',
+        cta: 'Solicita una asesoría gratuita',
+        secondary: 'Descubre nuestras soluciones',
         cells: {
           nw: 'CUENTAS',
           ne: 'MENSAJES',
@@ -272,107 +270,158 @@ export const translations = {
       },
       pains: {
         title: '¿Te suena familiar?',
-        subtitle: 'Tareas del día a día que te quitan horas, y cómo quedan resueltas.',
+        subtitle: 'Tareas del día a día que consumen el tiempo de tu equipo, y cómo las resolvemos.',
         now: 'Hoy',
         fix: 'Con abeeFlow',
         items: [
           {
-            pain: 'Respondes las mismas preguntas por WhatsApp todo el día.',
-            fix: 'Un asistente contesta al instante, a cualquier hora, pide los datos y te avisa cuando alguien ya quiere comprar.'
+            pain: 'Respondes las mismas preguntas por WhatsApp durante todo el día.',
+            fix: 'Un asistente virtual responde al instante y a cualquier hora, registra los datos del cliente y te avisa cuando alguien está listo para comprar.'
           },
           {
-            pain: 'Revisar pagos y cuadrar el banco te toma horas cada día.',
-            fix: 'Tus movimientos se revisan solos y ves al toque si falta algo. Un negocio pasó de tardar 8 horas al día a tenerlo listo en 30 minutos.'
+            pain: 'Revisar los pagos y conciliar el banco te toma horas cada día.',
+            fix: 'Los movimientos se concilian automáticamente y ves al instante si falta algo. En uno de nuestros proyectos, el proceso pasó de 8 horas a 30 minutos al día.'
           },
           {
-            pain: 'Copias los mismos datos a mano del WhatsApp o correo al Excel.',
-            fix: 'Los datos pasan solos y quedan ordenados en las hojas o programas que ya usas, sin errores de tipeo.'
+            pain: 'Copias de forma manual los mismos datos del WhatsApp o del correo al Excel.',
+            fix: 'Los datos se registran automáticamente y quedan ordenados en las hojas de cálculo o los programas que ya usas, con menos errores de digitación.'
           },
           {
-            pain: 'Armar cada cotización te quita tiempo y el cliente se enfría esperando.',
-            fix: 'Con lo que pide el cliente, tu cotización sale lista en minutos, con tus precios, para enviarla por WhatsApp o correo.'
+            pain: 'Preparar cada cotización te quita tiempo y el cliente pierde interés mientras espera.',
+            fix: 'Con los datos del pedido, tu cotización queda lista en minutos, con tus precios, para enviarla por WhatsApp o correo.'
           },
           {
-            pain: 'Buscar una factura, boleta o contrato antiguo te toma horas.',
-            fix: 'Dejamos tus documentos ordenados para que encuentres cualquiera en segundos, desde tu celular o computadora.'
+            pain: 'Encontrar una factura, una boleta o un contrato antiguo te toma horas.',
+            fix: 'Organizamos tus documentos en la nube para que encuentres cualquiera en segundos, desde tu celular o tu computadora.'
           },
           {
-            pain: 'Anotas citas, pedidos o inventario en cuadernos y hojas sueltas.',
-            fix: 'Te hacemos una herramienta simple, solo con lo que tu negocio usa, para llevar el control desde el celular o la compu.'
+            pain: 'Registras citas, pedidos o inventarios en cuadernos y hojas sueltas.',
+            fix: 'Desarrollamos un sistema a tu medida, solo con lo que tu negocio necesita, para que lleves el control desde el celular o la computadora.'
           }
         ],
-        note: '¿Hay otra tarea que te quita tiempo? Cuéntanos cómo la haces hoy y te decimos si se puede simplificar.',
-        noteCta: 'Contar mi caso'
+        note: '¿Hay otra tarea que consume tu tiempo? Cuéntanos cómo la realizas hoy y te diremos si se puede automatizar.',
+        noteCta: 'Cuéntanos tu caso'
+      },
+      solutions: {
+        title: 'Nuestras soluciones',
+        subtitle: 'Desde automatizar un solo proceso hasta desarrollar un sistema completo para tu empresa.',
+        items: [
+          {
+            title: 'Automatización de procesos',
+            desc: 'Automatizamos tareas repetitivas como conciliaciones, reportes y registro de datos mediante automatización robótica de procesos (RPA). Si ya usas robots de otras plataformas, los migramos a código propio.'
+          },
+          {
+            title: 'Inteligencia artificial para tu negocio',
+            desc: 'Aplicamos inteligencia artificial (IA) para atender consultas, procesar documentos y clasificar información, manteniendo la intervención humana cuando es necesaria.'
+          },
+          {
+            title: 'Software a medida',
+            desc: 'Desarrollamos sistemas de gestión y plataformas de software como servicio (SaaS) adaptados a tu forma de trabajar y accesibles desde cualquier dispositivo.'
+          },
+          {
+            title: 'Integración y digitalización de datos',
+            desc: 'Conectamos tus sistemas mediante interfaces de programación de aplicaciones (API) y transformamos tus documentos físicos en información digital organizada.'
+          },
+          {
+            title: 'Consultoría y acompañamiento',
+            desc: 'Evaluamos tus procesos, definimos indicadores clave de desempeño (KPI) y construimos contigo una hoja de ruta para la mejora continua.'
+          },
+          {
+            title: 'Diseño y desarrollo web',
+            desc: 'Creamos sitios web y páginas comerciales que fortalecen tu marca, se adaptan a celulares y están preparados para buscadores.'
+          }
+        ],
+        portfolio: 'Conoce nuestro portafolio',
+        product: {
+          title: 'VetSuite',
+          desc: 'Tecnología desarrollada por abeeFlow: gestiona las citas, historias clínicas, ventas e inventarios de tu clínica veterinaria desde una sola plataforma.',
+          demo: 'Prueba VetSuite',
+          more: 'Conoce VetSuite'
+        }
       },
       results: {
-        title: 'Negocios que ya trabajan así',
-        subtitle: 'Ejemplos reales de lo que antes hacían a mano y cómo funciona ahora.',
+        title: 'Soluciones aplicadas a negocios reales',
+        subtitle: 'Descubre cómo aplicamos la tecnología para resolver desafíos empresariales reales.',
         items: [
           {
             area: 'Ventas por WhatsApp',
-            headline: 'Atención día y noche',
-            story: 'Antes los interesados esperaban horas por respuesta. Ahora les contestan al instante, también de noche y domingos, y el vendedor recibe solo a quienes ya quieren comprar.'
+            headline: 'Atención las 24 horas',
+            story: 'Antes, los interesados esperaban horas por una respuesta. Ahora reciben atención inmediata, incluso de noche y los fines de semana, y el equipo comercial recibe solo los casos listos para cerrar.'
           },
           {
-            area: 'Cuentas y pagos',
+            area: 'Conciliaciones bancarias',
             headline: 'De 8 horas a 30 minutos',
-            story: 'Antes revisaban los movimientos del banco a mano todos los días. Ahora las cuentas se cuadran solas cada mañana y sin errores.'
+            story: 'Antes, el equipo de finanzas conciliaba los movimientos bancarios de forma manual cada día. Ahora el proceso se ejecuta automáticamente, con una precisión del 99,7 % en las validaciones.'
           },
           {
-            area: 'Facturas y contratos',
-            headline: 'Aparecen en segundos',
-            story: 'Antes tenían todo en papel o carpetas sueltas y tardaban horas en hallar un comprobante. Hoy escriben un nombre y sale al instante.'
+            area: 'Gestión documental',
+            headline: 'Documentos en segundos',
+            story: 'Antes, los documentos estaban en papel y encontrar uno podía tomar horas. Ahora están organizados en la nube y cualquiera se encuentra en menos de 30 segundos.'
           }
         ],
-        clientsLabel: 'Rubros que ya confían en nosotros:',
-        clientRubros: [
-          'Inversiones (SFA Inversiones)',
-          'Arquitectura (LOZARQ Estudio)',
-          'Educación (Jardín San José)',
-          'Clínicas veterinarias (VetSuite)',
-          'Selección de personal (HRS Consulting)'
-        ]
+        clientsLabel: 'Nuestros clientes:',
+        clients: ['SFA Inversiones', 'HRS Consulting', 'RecruitAI Systems', 'Mynos.ai', 'LOZARQ Estudio', 'Jardín San José']
       },
       faq: {
         title: 'Preguntas frecuentes',
         items: [
           {
-            q: '¿Tengo que cambiar mi forma de trabajar o aprender programas nuevos?',
-            a: 'No. Nos adaptamos a lo que ya usas hoy, ya sea WhatsApp, correo, Excel o tus propios apuntes, y dejamos todo listo y sencillo de manejar. Además, te acompañamos paso a paso al empezar.'
+            q: '¿Trabajan con negocios pequeños?',
+            a: 'Sí. Trabajamos con negocios pequeños, tiendas, clínicas, estudios, talleres y empresas familiares, así como con medianas y grandes empresas. Puedes empezar aunque lleves el negocio con pocas personas.'
           },
           {
-            q: '¿Es solo para empresas grandes?',
-            a: 'No, al contrario. Trabajamos con negocios pequeños, tiendas, clínicas, estudios, talleres y empresas familiares, incluso si llevas el negocio tú solo o con pocas personas.'
+            q: '¿Qué puedo automatizar si trabajo con Excel?',
+            a: 'Por ejemplo, el registro de los datos que hoy copias desde el correo o WhatsApp, la preparación de reportes, la conciliación de pagos y la elaboración de cotizaciones. Podemos trabajar sobre tus hojas de cálculo o, si lo prefieres, convertirlas en un sistema a tu medida.'
           },
           {
-            q: '¿Cuánto cuesta y cuánto demora en estar listo?',
-            a: 'Ambos dependen de qué quieras resolver, pero no necesitas un gran presupuesto ni esperar meses: empezamos por una tarea puntual para que lo tengas funcionando rápido, mientras tu negocio sigue atendiendo normal. En la conversación gratuita, te damos el precio fijo y la fecha de entrega por escrito antes de empezar.'
+            q: '¿Puedo empezar automatizando un solo proceso?',
+            a: 'Sí, y es la forma que recomendamos: validamos la solución en un proceso de tu empresa y, si te conviene, la extendemos a otros.'
           },
           {
-            q: '¿Qué pasa si después tengo dudas o algo falla?',
-            a: 'Nos escribes directo por WhatsApp y te ayudamos en menos de 24 horas. No te dejamos solo después de entregar.'
+            q: '¿Necesito personal especializado en tecnología?',
+            a: 'No. Nos encargamos del desarrollo y la puesta en marcha, dejamos la solución lista para usar y te acompañamos durante los primeros pasos.'
           },
           {
-            q: '¿Quedo amarrado a pagar alquiler o mensualidades obligatorias?',
-            a: 'No. Pagas por lo que armamos para tu negocio y queda para ti, sin licencias ni alquileres por usarlo. Solo si tú quieres que nos encarguemos de cuidarlo y hacerle mejoras mes a mes, tenemos un plan opcional.'
+            q: '¿Cómo se determina el costo de una solución?',
+            a: 'Depende del proceso que quieras resolver y de su complejidad. Después de la asesoría gratuita, te enviamos una propuesta con el alcance, el costo y el plazo por escrito, antes de empezar.'
+          },
+          {
+            q: '¿Puedo integrar mis sistemas actuales?',
+            a: 'Sí, previa evaluación técnica. Trabajamos sobre las herramientas que ya usas, como Excel, el correo, WhatsApp, los portales bancarios o tu sistema de gestión, para evitar cambios innecesarios en tu operación.'
+          },
+          {
+            q: '¿Puedo solicitar un sistema completamente personalizado?',
+            a: 'Sí. Desarrollamos software a medida, desde una herramienta sencilla para llevar citas o inventarios hasta sistemas de gestión y plataformas para varias sedes.'
+          },
+          {
+            q: '¿Qué sucede después de la implementación? ¿Ofrecen soporte?',
+            a: 'Sí. Te acompañamos durante la puesta en marcha y respondemos tus consultas en menos de 24 horas; el tiempo de solución depende de cada caso. Si lo deseas, el servicio opcional de soporte y mantenimiento incluye el monitoreo de la solución y los ajustes acordados.'
+          },
+          {
+            q: '¿La solución y el código son de mi empresa?',
+            a: 'Sí. Entregamos el código fuente y la documentación según las condiciones acordadas en el proyecto, sin licencias ni alquileres por usar la solución.'
+          },
+          {
+            q: '¿Trabajan solo en Perú?',
+            a: 'No. Tenemos sede en Lima, Perú, y atendemos a empresas dentro y fuera del país de forma remota.'
           }
         ]
       },
       steps: [
         {
           number: '01',
-          title: 'Conversamos 30 minutos',
-          description: 'Gratis, por llamada o videollamada. Nos cuentas qué tareas te quitan más tiempo y vemos juntos cuál te conviene resolver primero.'
+          title: 'Evaluación de necesidades',
+          description: 'En una asesoría gratuita de 30 minutos, por llamada o videollamada, conocemos tu negocio y vemos juntos qué conviene resolver primero.'
         },
         {
           number: '02',
-          title: 'Te damos un precio fijo',
-          description: 'Te enviamos por escrito qué vamos a hacer, cuánto cuesta y qué día queda listo. Sin letra chica; tú decides con calma si avanzamos.'
+          title: 'Propuesta por escrito',
+          description: 'Te enviamos el alcance, el costo y el plazo por escrito. Tú decides con calma si avanzamos.'
         },
         {
           number: '03',
-          title: 'Lo dejamos funcionando',
-          description: 'Empezamos por lo más urgente para que lo estés usando pronto, sin frenar tu negocio. Te acompañamos al arrancar y seguimos atentos por WhatsApp.'
+          title: 'Implementación y acompañamiento',
+          description: 'Validamos la solución en un proceso de tu empresa, la extendemos a los procesos definidos y te acompañamos durante su operación.'
         }
       ],
       backupBadge: {
@@ -384,23 +433,23 @@ export const translations = {
   en: {
     nav: {
       servicios: 'Services',
-      casos: 'Real Cases',
+      casos: 'Cases',
       faq: 'FAQ',
       contacto: 'Contact',
       skip: 'Skip to content',
       mype: {
-        servicios: 'What we solve',
-        casos: 'Real examples',
+        servicios: 'Solutions',
+        casos: 'Cases',
         faq: 'FAQ',
         contacto: 'Contact'
       }
     },
     hero: {
       words: ['We automate', 'We integrate', 'We optimize', 'We digitize', 'We transform'],
-      title: 'your company\'s repetitive processes.',
-      highlight: 'Code you own, no licenses.',
-      description: 'We build software robots (RPA), AI agents, and custom systems so your team stops losing hours on manual tasks or paying for expensive licenses.',
-      cta: 'Book a free diagnosis (30 min)',
+      title: 'your company’s repetitive processes.',
+      highlight: 'Your own code, no RPA licenses.',
+      description: 'Spend more time growing your business. We automate your processes with custom technology solutions.',
+      cta: 'Request a free consultation',
       whatsapp: 'Message us on WhatsApp',
       cells: {
         nw: 'DATA',
@@ -414,170 +463,171 @@ export const translations = {
     },
     metrics: {
       items: [
-        { value: '+15K', label: 'Hours of manual work saved per year' },
-        { value: '12', label: 'Robots migrated to code you own' },
-        { value: '$0', label: 'In yearly licenses' },
-        { value: '<24h', label: 'Support response' }
+        { value: '15,000+', label: 'Work hours optimized per year' },
+        { value: '12', label: 'Automations migrated to proprietary code' },
+        { value: 'USD 0', label: 'In RPA licenses' },
+        { value: '< 24 h', label: 'Support response time' }
       ]
     },
     featured: {
       title: 'Automated bank reconciliation',
-      desc: 'A finance team reconciled its banks by hand every day. We automated the whole process and they stopped paying for RPA licenses.',
-      before: { label: 'Before', value: '8 hours' },
-      after: { label: 'Now', value: '30 min' },
+      desc: 'We turned a manual financial process into an automated solution, significantly reducing execution time and operating costs.',
+      before: { label: 'Initial time', value: '8 hours' },
+      after: { label: 'Optimized time', value: '30 minutes' },
       stats: [
-        { value: '−94%', label: 'less time per day' },
-        { value: '99.7%', label: 'accuracy in error detection' },
-        { value: '$0', label: 'in RPA licenses' }
+        { value: '−94%', label: 'time per day' },
+        { value: '99.7%', label: 'accuracy in validations' },
+        { value: 'USD 0', label: 'in RPA licenses' }
       ]
     },
     proof: {
       aria: 'Results and clients',
-      clients: 'Companies that trust us'
+      clients: 'Our clients'
     },
     services: {
       title: 'Services',
       main: {
-        title: 'Automation with software robots (RPA) + AI',
-        desc: 'Software robots for routine work, and artificial intelligence for what needs reading or deciding.',
+        title: 'Process automation with artificial intelligence',
+        desc: 'We automate operational work with intelligent technology, improving productivity and reducing manual effort. We combine robotic process automation (RPA) with artificial intelligence (AI).',
         benefits: [
-          { title: 'Repetitive tasks', desc: 'Reconciliations, reports, data entry, and validations that someone does by hand today.' },
-          { title: 'Documents and support', desc: 'AI that reads documents, answers questions on WhatsApp, reads and updates your CRM, and hands over to a person only what it cannot solve.' },
-          { title: 'Robots without licenses', desc: 'Already paying for UiPath, Blue Prism, or Automation Anywhere? We move your robots to Python code you own and you stop paying the yearly license.' }
+          { title: 'Repetitive process optimization', desc: 'Spend less time on reconciliations, reports, data processing, and other recurring tasks.' },
+          { title: 'Intelligent document and inquiry processing', desc: 'We automate document management and customer service, including WhatsApp, keeping a person involved whenever needed.' },
+          { title: 'Migrating automations to proprietary code', desc: 'Does your company use UiPath, Blue Prism, or Automation Anywhere? We modernize your existing robots to optimize licensing costs.' }
         ]
       },
-      alsoTitle: 'We also develop',
-      pageLinks: { dev: 'See software and web projects' },
+      alsoTitle: 'Solutions that complement your digital transformation',
+      pageLinks: { dev: 'See our portfolio' },
       items: [
-        { title: 'Custom SaaS', shortDesc: 'Management systems on a single platform for several companies or branches, with admin panels and APIs.' },
-        { title: 'Data Migration', shortDesc: 'Document digitization from paper to the cloud and real-time integrations between systems.' },
-        { title: 'Process Consulting', shortDesc: 'Bottleneck diagnosis, KPIs, dashboards, and an optimization plan.' },
-        { title: 'Web Development', shortDesc: 'Fast corporate sites and landing pages, mobile-ready and search-engine friendly.' }
+        { title: 'Business systems and platforms', shortDesc: 'We build secure, scalable management systems and software as a service (SaaS) platforms you can use from any device. Their multi-client architecture lets you manage several companies or branches from a single system.' },
+        { title: 'Data migration and digitization', shortDesc: 'We turn your paper and digital information into organized, accessible, secure data, with centralized cloud document management and integrations between systems.' },
+        { title: 'Technology consulting and support', shortDesc: 'We assess your processes, measure results with key performance indicators (KPIs), and define a roadmap for continuous improvement with you.' },
+        { title: 'Website design and development', shortDesc: 'We build business websites and landing pages that strengthen your brand and connect you with your customers: fast, mobile-friendly, and ready for search engines.' }
       ]
     },
     product: {
       title: 'VetSuite',
-      desc: 'Our own system for veterinary clinics. Step into a sample clinic and explore it with the role you choose.',
-      demo: 'Try the demo',
-      more: 'Learn more'
+      desc: 'Technology built by abeeFlow. Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a single platform.',
+      demo: 'Try VetSuite',
+      more: 'Learn about VetSuite'
     },
     pages: {
       back: 'Back to home',
       vetsuite: {
         title: 'VetSuite',
-        subtitle: 'The system to run your veterinary clinic: schedule, medical records, sales, and inventory. Try it now with a sample clinic.',
+        subtitle: 'Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a single platform. Try it now with a demo clinic.',
         features: [
-          { title: 'Schedule and appointments', description: 'Appointments, waiting room, and each vet\'s schedule for the day.' },
-          { title: 'Medical records', description: 'Visits, vaccines, prescriptions, and surgeries in each patient\'s history.' },
-          { title: 'Sales and payments', description: 'Quotes, sales, and payments from the front desk.' },
-          { title: 'Inventory', description: 'Stock by warehouse, batches, inventory movements (stock ledger), and purchase orders.' },
-          { title: 'Reports', description: 'Reports and settings for the whole clinic, for the administrator.' }
+          { title: 'Schedule and appointments', description: 'Organize appointments, the waiting room, and each veterinarian’s daily schedule.' },
+          { title: 'Medical records', description: 'Record consultations, vaccines, prescriptions, and surgeries in each patient’s history.' },
+          { title: 'Sales and payments', description: 'Issue quotes, record sales, and manage payments from the front desk.' },
+          { title: 'Inventory and purchasing', description: 'Track stock by warehouse, batches, the inventory ledger (kardex), and purchase orders.' },
+          { title: 'Clinic management', description: 'Run your clinic’s operations from one place, with reports and settings for the administrator.' }
         ],
-        cta: 'Try the demo'
+        cta: 'Try VetSuite',
+        metaTitle: 'VetSuite | Veterinary clinic management system | Abeeflow',
+        metaDescription: 'Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a single platform. Try the VetSuite demo.'
       },
       dev: {
-        title: 'Custom software and web development',
-        subtitle: 'Management systems, SaaS platforms, and professional sites we have built.',
-        cta: 'Request a quote'
+        title: 'Custom software and website development',
+        subtitle: 'Business systems, software as a service (SaaS) platforms, and professional websites we have built for our clients.',
+        cta: 'Request a free consultation',
+        metaTitle: 'Custom software and website development | Abeeflow',
+        metaDescription: 'Business systems, software as a service (SaaS) platforms, and professional websites built in Peru. See our portfolio.'
       }
     },
     projects: {
       visitSite: 'Visit site',
       items: [
-        { category: 'Custom Software', name: 'Fleet Management System', description: 'Vehicle control, routes, maintenance, drivers, and operational reports. Custom development for the client.' },
-        { category: 'Web Development', name: 'LOZARQ Estudio', description: 'Professional website for architecture and interior design studio. Project portfolio and services.' },
-        { category: 'Web Development', name: 'Guardería Jardín San José', description: 'Institutional website for bilingual nursery. Programs, events, and information for parents.' }
+        { category: 'Custom Software', name: 'Fleet Management System', description: 'Vehicle, route, maintenance, driver, and operational report management, custom-built for the client.' },
+        { category: 'Web Development', name: 'LOZARQ Estudio', description: 'Professional website for an architecture and interior design studio, with its project portfolio and services.' },
+        { category: 'Web Development', name: 'Jardín San José Daycare', description: 'Institutional website for a bilingual daycare, with its programs, events, and information for parents.' }
       ]
     },
     about: {
-      teamTitle: 'Our Team',
+      teamTitle: 'Our team',
       team: [
-        { name: 'Maria Flores', role: 'Head, Product & Strategy' },
-        { name: 'Christiam Mendoza', role: 'Software & Automation Engineer' },
+        { name: 'Maria Flores', role: 'Head of Product and Strategy' },
+        { name: 'Christiam Mendoza', role: 'Software and Automation Engineer' },
         { name: 'Esaú Pretell', role: 'Automation Engineer' }
-      ],
-      mypeTeam: [
-        { name: 'Maria Flores', role: 'Product & Business' },
-        { name: 'Christiam Mendoza', role: 'Systems & Automation' },
-        { name: 'Esaú Pretell', role: 'Task Automation' }
       ]
     },
     cases: {
-      title: 'Real Cases',
-      subtitle: 'Delivered projects: what they did by hand and what the system does now.',
+      title: 'Solutions applied to real businesses',
+      subtitle: 'See how we apply technology to solve real business challenges: how the work was done before and how it runs now.',
       before: 'Before',
       after: 'After',
       showAll: 'See all 8 projects',
       showLess: 'Show less',
       items: [
-        { who: 'Industry: Finance', title: 'Automated bank reconciliation', before: 'The team reconciled banks by hand for 8 hours every day and paid for RPA licenses.', after: 'The process runs on its own in 30 minutes, with 99.7% accuracy and $0 in licenses.' },
-        { who: 'Industry: Finance', title: 'UiPath robots migrated to Python', before: 'They paid $15K to $80K a year in proprietary licenses and relied on third parties for every change.', after: 'The same processes run on Python code they own, with no human intervention and no yearly license cost.' },
-        { who: 'Client: SFA Inversiones', title: 'WhatsApp sales chatbot', before: 'Prospects waited hours for a reply and the sales team filtered inquiries by hand.', after: '24/7 WhatsApp support that prioritizes the most likely buyers, reads and updates the CRM, and hands the seller the cases ready to close.' },
-        { who: 'Client: RecruitAI Systems', title: 'AI-powered screening interviews', before: 'Each first interview took 30 minutes of the recruiting team and criteria varied by interviewer.', after: 'Automated 5-minute video interviews with uniform evaluation, so the same team can assess more candidates.' },
-        { who: 'Client: HRS Consulting', title: 'Automated job posting writing and publishing', before: 'Each posting was written by hand and published portal by portal, with a different tone each time.', after: 'From a brief, AI writes the posting and publishes it on several job portals, with the same tone in all of them.' },
-        { who: 'Industry: Data integration / ERP', title: 'Centralized business data and reporting portal', before: 'Information was spread across the ERP, APIs, spreadsheets, and files, and reports were built by copying data by hand.', after: 'A single portal brings all sources together and produces self-updating reports, with access by user and area.' },
-        { who: 'Industry: Marketing', title: 'Social media analysis and AI content generation', before: 'The team reviewed social media by hand to understand what the audience thought and come up with new posts.', after: 'AI measures tone and trends in real time and suggests ideas and copy based on what the audience says.' },
-        { who: 'Industry: Document management', title: 'Document digitization and cloud management', before: 'Documents were on paper and finding one could take hours.', after: 'Everything is classified in the cloud with indexed search: any document shows up in under 30 seconds, with daily backup.' }
+        { who: 'Industry: Finance', title: 'Automated bank reconciliation', before: 'The team reconciled bank accounts manually for 8 hours a day and paid for RPA licenses.', after: 'The process runs in 30 minutes, with 99.7% accuracy in validations and no RPA license costs.' },
+        { who: 'Industry: Finance', title: 'Modernizing UiPath robots to Python', before: 'They paid between USD 15,000 and USD 80,000 a year in licenses and relied on third parties for every change.', after: 'The same processes run on proprietary Python code, without manual work and with no annual license cost.' },
+        { who: 'Client: SFA Inversiones', title: 'Intelligent sales and customer service automation', before: 'Prospects waited hours for a reply and the sales team filtered inquiries manually.', after: 'A virtual assistant answers on WhatsApp 24/7, prioritizes the prospects most likely to buy, updates the customer relationship management system (CRM), and hands the sales rep the cases ready to close.' },
+        { who: 'Client: RecruitAI Systems', title: 'Intelligent recruiting process automation', before: 'Each initial interview took 30 minutes of the recruiting team’s time, and criteria varied by interviewer.', after: 'Automated 5-minute initial video interviews with standardized evaluation criteria, supporting the assessment made by the recruiting team.' },
+        { who: 'Client: HRS Consulting', title: 'Automated job posting creation', before: 'Each job posting was written manually and published portal by portal, with a different tone each time.', after: 'From the job requirements document, AI writes the posting and publishes it on several job boards with a consistent tone.' },
+        { who: 'Industry: Data integration', title: 'Integrated, centralized data management', before: 'Information was spread across the enterprise resource planning system (ERP), web services, spreadsheets, and files, and reports were built by copying data manually.', after: 'A single environment centralizes information from every platform, with reports that update automatically and access by user and department.' },
+        { who: 'Industry: Marketing', title: 'Artificial intelligence for digital marketing', before: 'The team reviewed social media manually to understand audience sentiment and plan new posts.', after: 'AI analyzes tone and trends in real time and suggests ideas and ad copy based on what the audience is saying.' },
+        { who: 'Industry: Document management', title: 'Cloud document digitization and management', before: 'Documents were on paper and finding one could take hours.', after: 'Paper documents became organized digital information: any document is found in under 30 seconds, with a daily backup.' }
       ]
     },
     process: {
-      title: 'How We Work',
+      title: 'How we work with you',
       steps: [
-        { number: '01', title: 'Diagnosis', description: 'A 30-minute meeting to see which processes are worth automating and how much you would save.' },
-        { number: '02', title: 'Pilot', description: 'We automate one process at a fixed price. You compare it with the current one before deciding whether to continue.' },
-        { number: '03', title: 'Rollout and support', description: 'We automate the rest and take care of monitoring and fixes.' }
+        { number: '01', title: 'Needs assessment', description: 'In a free 30-minute consultation, we learn about your company’s needs and assess how technology can improve your operations.' },
+        { number: '02', title: 'Proof of concept', description: 'We validate the solution on one of your processes, at a cost agreed in advance, before moving to a larger implementation.' },
+        { number: '03', title: 'Implementation and support', description: 'We extend the solution to the agreed processes and support you through implementation and operation, with support and monitoring under the contracted service.' }
       ]
     },
     faq: {
       title: 'Frequently asked questions',
       items: [
-        { q: 'Do I have to change the systems I already use?', a: 'No. The robots work on top of your current systems (ERP, Excel, bank portals, email) just like a person would.' },
-        { q: 'How long does a pilot take?', a: 'It depends on what you need to automate, though we start with one focused process so you have it running quickly. Exact timeline and price are agreed in writing before we start.' },
-        { q: 'Do I own the code?', a: 'Yes. We hand over the code and documentation. You do not depend on us or on a license vendor.' },
-        { q: 'What if a portal or system changes?', a: 'With monthly support we monitor the robots and adjust them when something changes. We reply in under 24 hours.' },
-        { q: 'Do you only work in Peru?', a: 'We are based in Lima, but we work remotely with companies in any country.' }
+        { q: 'Is automation compatible with my current systems?', a: 'Yes, after a technical assessment. We design automations that fit your current tools, such as management systems, Excel, bank portals, or email, and avoid unnecessary changes to your operation.' },
+        { q: 'What if my company already uses software robots?', a: 'We analyze your existing robots and, when technically feasible, migrate them to proprietary code to reduce your dependence on commercial platforms and their licensing costs.' },
+        { q: 'How long does a proof of concept take?', a: 'We set the timeline and cost of the proof of concept after assessing the process. Both are put in writing before we start.' },
+        { q: 'Does my company own the code?', a: 'Yes. We deliver the source code and documentation under the terms agreed for the project, so your company can keep the solution running.' },
+        { q: 'What if a portal or system changes?', a: 'With the support and maintenance service, we monitor your automations and make the adjustments covered by the contracted service. We respond to requests in under 24 hours; resolution time depends on each case.' },
+        { q: 'Do you only work in Peru?', a: 'No. We are based in Lima, Peru, and serve companies in Peru and abroad through remote technology services.' }
       ]
     },
     contact: {
-      title: 'Start with a free diagnosis',
-      subtitle: 'We analyze your processes to identify opportunities.',
-      features: ['30 min', 'Google Meet', 'No commitment'],
-      bookBtn: 'Book a free diagnosis',
+      title: 'Let’s grow your business together',
+      subtitle: 'Tell us what your company needs and let’s explore how our technology solutions can help.',
+      features: ['30 minutes', 'Google Meet', 'No commitment'],
+      bookBtn: 'Book your free consultation',
       whatsapp: 'Or message us directly on WhatsApp',
       mype: {
-        title: 'Let\'s talk 30 minutes about your business',
-        subtitle: 'Tell us what you do by hand today and we\'ll tell you honestly how to simplify it and how much time it saves.',
-        features: ['30 min free', 'Phone or video call', 'No commitment'],
-        bookBtn: 'Pick a free time',
+        title: 'Let’s grow your business together',
+        subtitle: 'Tell us what your company needs and let’s explore how our technology solutions can help. The consultation is free, with no commitment.',
+        features: ['30 minutes', 'Phone or video call', 'No commitment'],
+        bookBtn: 'Book your free consultation',
         whatsapp: 'Or message us directly on WhatsApp'
       }
     },
     footer: {
-      brandDesc: 'Software robots, AI agents, and custom systems for companies ready to leave manual work behind.',
+      brandDesc: 'Technology solutions that simplify processes and create value for your company: automation, artificial intelligence, and custom software development.',
       servicios: 'Services',
       empresa: 'Company',
       contacto: 'Contact',
       copyright: '2026 abeeFlow. All rights reserved.',
       tagline: 'Made with honey and code in Lima, Peru',
       links: {
-        automatizacion: 'Automation',
-        web: 'Web Development',
-        vetsuite: 'Product: VetSuite',
-        nosotros: 'About Us',
-        casos: 'Real Cases',
+        automatizacion: 'Process automation',
+        web: 'Web development',
+        vetsuite: 'VetSuite',
+        nosotros: 'About us',
+        casos: 'Cases',
         faq: 'FAQ',
         contacto: 'Contact'
       },
       mype: {
-        brandDesc: 'We handle what you do by hand today in WhatsApp, Excel, or notebooks, so you have more time for your business.',
+        brandDesc: 'Technology solutions that simplify processes and create value for your company: automation, artificial intelligence, and custom software development.',
         pagina: 'On this page',
         hablemos: 'Talk to us',
         links: {
           problemas: 'What we solve',
-          resultados: 'Real examples',
+          servicios: 'Solutions',
+          resultados: 'Cases',
           faq: 'FAQ',
           equipo: 'Our team',
-          diagnostico: 'Free call'
+          diagnostico: 'Free consultation'
         }
       }
     },
@@ -616,7 +666,7 @@ export const translations = {
         { label: 'Reply on WhatsApp & sell', prompt: 'I want to reply faster on WhatsApp and not lose customers.' },
         { label: 'Build quotes faster', prompt: 'I spend too much time building quotes by hand.' },
         { label: 'Examples in other businesses', prompt: 'Tell me concrete examples of how you helped other businesses.' },
-        { label: 'Talk to a person', prompt: 'I want to talk to an advisor.', advisor: true }
+        { label: 'Talk to an advisor', prompt: 'I want to talk to an advisor.', advisor: true }
       ],
       advisor: {
         button: 'Talk to an advisor',
@@ -626,16 +676,13 @@ export const translations = {
     },
     simpleHome: {
       hero: {
-        lead: 'Less manual Excel and WhatsApp.',
-        rest: 'More time to grow your business.',
-        description: 'We handle the repetitive tasks eating up your hours today: replying to messages, putting quotes together, matching bank payments, and moving info from one place to another. Everything runs on the tools you already use, with no complicated setups or changes to how you work.',
-        cta: 'Book a free call',
-        whatsapp: 'Message us on WhatsApp',
-        facts: [
-          '30 minutes free, no commitment',
-          'Fixed price and delivery date in writing',
-          'Your business keeps running while we build it'
-        ],
+        kicker: 'Technology designed for your business',
+        lead: 'We simplify your operations',
+        rest: 'with intelligent technology.',
+        description: 'Optimize your processes, reduce your operational workload, and improve your company’s productivity with automation, artificial intelligence, and custom software development.',
+        complement: 'Proprietary technology that reduces your dependence on third-party licenses.',
+        cta: 'Request a free consultation',
+        secondary: 'Explore our solutions',
         cells: {
           nw: 'ACCOUNTS',
           ne: 'MESSAGES',
@@ -647,107 +694,158 @@ export const translations = {
       },
       pains: {
         title: 'Sound familiar?',
-        subtitle: 'Everyday tasks that eat up your hours, and how we get them off your plate.',
+        subtitle: 'Everyday tasks that eat up your team’s time, and how we solve them.',
         now: 'Today',
         fix: 'With abeeFlow',
         items: [
           {
             pain: 'You answer the same questions on WhatsApp all day long.',
-            fix: 'An assistant replies right away at any hour, collects their details, and alerts you when someone is ready to buy.'
+            fix: 'A virtual assistant replies instantly, at any hour, records the customer’s details, and lets you know when someone is ready to buy.'
           },
           {
-            pain: 'Checking payments and matching the bank takes hours every day.',
-            fix: 'Transactions get matched on their own and you spot anything missing right away. One business went from 8 hours a day down to 30 minutes.'
+            pain: 'Checking payments and reconciling the bank takes you hours every day.',
+            fix: 'Transactions are reconciled automatically and you instantly see if anything is missing. In one of our projects, the process went from 8 hours to 30 minutes a day.'
           },
           {
-            pain: 'You copy the same info by hand from WhatsApp or email into Excel.',
-            fix: 'Info moves over on its own and stays organized in the spreadsheets or tools you already use, with zero typos.'
+            pain: 'You manually copy the same data from WhatsApp or email into Excel.',
+            fix: 'Data is recorded automatically and organized in the spreadsheets or programs you already use, with fewer typing errors.'
           },
           {
-            pain: 'Putting each quote together takes too long and buyers cool off waiting.',
-            fix: 'From what the customer asks for, your quote comes out ready in minutes with your prices to send on WhatsApp or email.'
+            pain: 'Preparing each quote takes time, and the customer loses interest while waiting.',
+            fix: 'With the order details, your quote is ready in minutes, with your prices, to send by WhatsApp or email.'
           },
           {
-            pain: 'Tracking down an old invoice, receipt, or contract takes hours.',
-            fix: 'We organize your documents so you can find any file in seconds from your phone or computer.'
+            pain: 'Finding an old invoice, receipt, or contract takes you hours.',
+            fix: 'We organize your documents in the cloud so you can find any of them in seconds, from your phone or computer.'
           },
           {
-            pain: 'You track appointments, orders, or stock in notebooks and loose sheets.',
-            fix: 'We build a simple tool with only what your business uses, so you stay in control from your phone or computer.'
+            pain: 'You track appointments, orders, or inventory in notebooks and loose sheets.',
+            fix: 'We build a custom system with only what your business needs, so you can stay in control from your phone or computer.'
           }
         ],
-        note: 'Have another task eating up your time? Tell us how you do it today and we\'ll tell you if it can be simplified.',
-        noteCta: 'Share my case'
+        note: 'Is another task taking up your time? Tell us how you handle it today and we’ll tell you if it can be automated.',
+        noteCta: 'Tell us about your case'
+      },
+      solutions: {
+        title: 'Our solutions',
+        subtitle: 'From automating a single process to building a complete system for your company.',
+        items: [
+          {
+            title: 'Process automation',
+            desc: 'We automate repetitive tasks such as reconciliations, reports, and data entry using robotic process automation (RPA). If you already use robots from other platforms, we migrate them to proprietary code.'
+          },
+          {
+            title: 'Artificial intelligence for your business',
+            desc: 'We apply artificial intelligence (AI) to answer inquiries, process documents, and classify information, keeping a person involved whenever needed.'
+          },
+          {
+            title: 'Custom software',
+            desc: 'We build management systems and software as a service (SaaS) platforms tailored to the way you work and accessible from any device.'
+          },
+          {
+            title: 'Data integration and digitization',
+            desc: 'We connect your systems through application programming interfaces (APIs) and turn your paper documents into organized digital information.'
+          },
+          {
+            title: 'Consulting and support',
+            desc: 'We assess your processes, define key performance indicators (KPIs), and build a roadmap for continuous improvement with you.'
+          },
+          {
+            title: 'Website design and development',
+            desc: 'We create websites and landing pages that strengthen your brand, work on mobile, and are ready for search engines.'
+          }
+        ],
+        portfolio: 'See our portfolio',
+        product: {
+          title: 'VetSuite',
+          desc: 'Technology built by abeeFlow: manage your veterinary clinic’s appointments, medical records, sales, and inventory from a single platform.',
+          demo: 'Try VetSuite',
+          more: 'Learn about VetSuite'
+        }
       },
       results: {
-        title: 'Businesses already working like this',
-        subtitle: 'Real examples of what they used to do by hand and how it works now.',
+        title: 'Solutions applied to real businesses',
+        subtitle: 'See how we apply technology to solve real business challenges.',
         items: [
           {
             area: 'WhatsApp sales',
-            headline: 'Day and night replies',
-            story: 'Interested buyers used to wait hours for an answer. Now they get an instant reply, including nights and Sundays, and the salesperson only steps in when someone is ready to buy.'
+            headline: 'Service around the clock',
+            story: 'Before, prospects waited hours for a reply. Now they get an immediate answer, even at night and on weekends, and the sales team only receives the cases ready to close.'
           },
           {
-            area: 'Accounts and payments',
+            area: 'Bank reconciliation',
             headline: 'From 8 hours to 30 minutes',
-            story: 'They used to check bank transactions by hand every single day. Now accounts are matched on their own each morning without errors.'
+            story: 'Before, the finance team reconciled bank transactions manually every day. Now the process runs automatically, with 99.7% accuracy in validations.'
           },
           {
-            area: 'Invoices and contracts',
-            headline: 'Found in seconds',
-            story: 'Everything used to sit on paper or scattered folders and finding a receipt took hours. Today they type a name and it comes right up.'
+            area: 'Document management',
+            headline: 'Documents in seconds',
+            story: 'Before, documents were on paper and finding one could take hours. Now they are organized in the cloud and any of them can be found in under 30 seconds.'
           }
         ],
-        clientsLabel: 'Industries that already trust us:',
-        clientRubros: [
-          'Investments (SFA Inversiones)',
-          'Architecture (LOZARQ Estudio)',
-          'Education (Jardín San José)',
-          'Veterinary clinics (VetSuite)',
-          'Recruiting (HRS Consulting)'
-        ]
+        clientsLabel: 'Our clients:',
+        clients: ['SFA Inversiones', 'HRS Consulting', 'RecruitAI Systems', 'Mynos.ai', 'LOZARQ Estudio', 'Jardín San José']
       },
       faq: {
         title: 'Frequently asked questions',
         items: [
           {
-            q: 'Do I have to change how I work or learn new software?',
-            a: 'No. We adapt to what you already use today, whether that\'s WhatsApp, email, Excel, or your own notes, and leave everything ready and straightforward to run. Plus, we walk you through it step by step.'
+            q: 'Do you work with small businesses?',
+            a: 'Yes. We work with small businesses, shops, clinics, studios, workshops, and family companies, as well as with medium-sized and large companies. You can start even if you run your business with just a few people.'
           },
           {
-            q: 'Is this only for big companies?',
-            a: 'No, quite the opposite. We work with small businesses, shops, clinics, studios, workshops, and family businesses, even if you run things on your own or with a few people.'
+            q: 'What can I automate if I work with Excel?',
+            a: 'For example, entering the data you now copy from email or WhatsApp, preparing reports, reconciling payments, and building quotes. We can work on top of your spreadsheets or, if you prefer, turn them into a custom system.'
           },
           {
-            q: 'How much does it cost and how long does it take?',
-            a: 'Both depend on what you want to solve, and you don\'t need a big budget or months of waiting: we start with one focused task so you have it working quickly while your business keeps running as usual. On the free call we give you the fixed price and delivery date in writing before starting.'
+            q: 'Can I start by automating a single process?',
+            a: 'Yes, and that is how we recommend starting: we validate the solution on one of your processes and, if it works for you, extend it to others.'
           },
           {
-            q: 'What if I have questions later or something breaks?',
-            a: 'You message us directly on WhatsApp and we help you in under 24 hours. We don\'t leave you on your own after delivery.'
+            q: 'Do I need technical staff?',
+            a: 'No. We handle the development and launch, leave the solution ready to use, and support you through the first steps.'
           },
           {
-            q: 'Am I locked into paying rent or mandatory monthly fees?',
-            a: 'No. You pay for what we build for your business and it stays yours, with no licenses or rent to use it. Only if you want us to look after it and make improvements month to month, we have an optional plan.'
+            q: 'How is the cost of a solution determined?',
+            a: 'It depends on the process you want to solve and its complexity. After the free consultation, we send you a proposal with the scope, cost, and timeline in writing, before we start.'
+          },
+          {
+            q: 'Can I integrate my current systems?',
+            a: 'Yes, after a technical assessment. We work on top of the tools you already use, such as Excel, email, WhatsApp, bank portals, or your management system, to avoid unnecessary changes to your operation.'
+          },
+          {
+            q: 'Can I request a fully custom system?',
+            a: 'Yes. We build custom software, from a simple tool to manage appointments or inventory to management systems and platforms for several branches.'
+          },
+          {
+            q: 'What happens after implementation? Do you offer support?',
+            a: 'Yes. We support you during the launch and respond to your questions in under 24 hours; resolution time depends on each case. If you wish, the optional support and maintenance service includes monitoring the solution and making the agreed adjustments.'
+          },
+          {
+            q: 'Does my company own the solution and the code?',
+            a: 'Yes. We deliver the source code and documentation under the terms agreed for the project, with no licenses or rental fees to use the solution.'
+          },
+          {
+            q: 'Do you only work in Peru?',
+            a: 'No. We are based in Lima, Peru, and serve companies in Peru and abroad remotely.'
           }
         ]
       },
       steps: [
         {
           number: '01',
-          title: 'We talk for 30 minutes',
-          description: 'Free, by phone or video call. You tell us which tasks eat up your time and together we see which one makes sense to solve first.'
+          title: 'Needs assessment',
+          description: 'In a free 30-minute consultation, by phone or video call, we get to know your business and decide together what to solve first.'
         },
         {
           number: '02',
-          title: 'We give you a fixed price',
-          description: 'We send you in writing what we\'ll do, what it costs, and the day it will be ready. No fine print; you decide calmly if we move forward.'
+          title: 'Written proposal',
+          description: 'We send you the scope, cost, and timeline in writing. You decide calmly whether to move forward.'
         },
         {
           number: '03',
-          title: 'We get it up and running',
-          description: 'We start with what\'s most urgent so you\'re using it soon without slowing down your business. We show you how to use it and stay available on WhatsApp.'
+          title: 'Implementation and support',
+          description: 'We validate the solution on one of your processes, extend it to the agreed processes, and support you while it runs.'
         }
       ],
       backupBadge: {

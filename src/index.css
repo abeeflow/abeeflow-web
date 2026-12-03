@@ -9,6 +9,9 @@
     --yellow: #E0AC36;
     --yellow-light: #FEF3C7;
     --yellow-hover: #B8852A;
+    /* Amarillo para texto pequeño: en el tema claro, más oscuro para
+       llegar al contraste 4.5:1 (WCAG AA) sobre fondos claros. */
+    --yellow-text: #7A5710;
 
     /* Ink scale (text) */
     --ink: #0A0A0A;
@@ -109,6 +112,7 @@
     /* Amarillo más suave para el tema oscuro */
     --yellow: #D9A436;
     --yellow-hover: #E8B441;
+    --yellow-text: #E8B441;
     --yellow-light: rgba(217, 164, 54, 0.14);
 
     /* Sombras: más sutiles en dark, no negras puras */

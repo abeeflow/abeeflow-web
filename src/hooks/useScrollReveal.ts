@@ -26,6 +26,7 @@ const STAGGER = [
   '.faq-list',
   '.draft-pains',
   '.draft-results',
+  '.draft-solutions',
   '.projects-grid',
   '.feature-grid',
   '.footer-grid',
@@ -62,8 +63,10 @@ export const useScrollReveal = () => {
           order += 1;
         }
       },
-      // Aparece cuando ya asomó un poco, no apenas toca el borde.
-      { rootMargin: '0px 0px -8% 0px' },
+      // Aparece cuando ya se ve el 10 % del bloque. Un margen negativo en
+      // la parte de abajo dejaba sin aparecer lo que está al final de la
+      // página (el copyright del footer), que nunca sube más.
+      { threshold: 0.1 },
     );
 
     targets.forEach((el) => {

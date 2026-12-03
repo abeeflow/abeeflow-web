@@ -22,7 +22,7 @@ interface ContactProps {
 const Contact = ({ full = false, mype = false, steps }: ContactProps) => {
   const { t } = useLanguage();
   const copy = mype ? t.contact.mype : t.contact;
-  const team = mype ? t.about.mypeTeam : t.about.team;
+  const team = t.about.team;
 
   const featureIcons = [
     <svg key="clock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>,

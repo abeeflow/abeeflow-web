@@ -41,7 +41,8 @@ const Footer = ({ mype = false }: FooterProps) => {
             <>
               <div className="footer-col">
                 <div className="footer-col-title">{m.pagina}</div>
-                <SectionLink href="#servicios">{m.links.problemas}</SectionLink>
+                <SectionLink href="#problemas">{m.links.problemas}</SectionLink>
+                <SectionLink href="#servicios">{m.links.servicios}</SectionLink>
                 <SectionLink href="#casos">{m.links.resultados}</SectionLink>
                 <SectionLink href="#faq">{m.links.faq}</SectionLink>
                 <SectionLink href="#nosotros">{m.links.equipo}</SectionLink>

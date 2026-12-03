@@ -70,7 +70,7 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 6px;
-    color: var(--yellow-hover);
+    color: var(--yellow-text);
 }
 
 .project-card-name {
@@ -97,7 +97,7 @@
     font-family: var(--font-sans);
     font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--yellow-hover);
+    color: var(--yellow-text);
     text-decoration: none;
     transition: color 200ms ease;
 }

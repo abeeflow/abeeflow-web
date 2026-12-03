@@ -43,6 +43,10 @@
     letter-spacing: 0.06em;
     font-weight: 600;
     line-height: 1.4;
+    /* "Automatizaciones" en mayúsculas no entra en media columna a 320px:
+       se parte con guion o, si el navegador no sabe, donde haga falta. */
+    hyphens: auto;
+    overflow-wrap: anywhere;
 }
 
 @media (max-width: 768px) {
