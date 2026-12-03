@@ -440,3 +440,46 @@
         padding: var(--space-5);
     }
 }
+
+/* Botón con borde: para un enlace que va solo y debe verse clicable a
+   simple vista ("Conoce nuestro portafolio"). Mismo tamaño y forma que
+   el botón principal, sin competir con su relleno amarillo. */
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 48px;
+    padding: 12px 28px;
+    border: 1.5px solid var(--yellow-hover);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+        transform 160ms var(--ease-out),
+        background-color 200ms ease;
+}
+
+.btn-outline svg {
+    transition: transform 200ms var(--ease-out);
+}
+
+.btn-outline:hover {
+    background: var(--yellow-light);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-outline:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-outline:hover svg {
+        transform: translateX(3px);
+    }
+}
+
+.btn-outline:active {
+    transform: scale(0.97);
+}

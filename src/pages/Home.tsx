@@ -217,7 +217,7 @@ const Home = () => {
             </div>
           </div>
           <div className="draft-note">
-            <a href="/desarrollo-web" className="btn-link-arrow">
+            <a href="/desarrollo-web" className="btn-outline">
               {h.solutions.portfolio}
               {arrow}
             </a>
