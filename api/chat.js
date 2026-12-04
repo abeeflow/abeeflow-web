@@ -28,6 +28,17 @@ const CONTACT_MARK = '[[CONTACTO]]';
 const CONTACT_INTENT =
   /agend|reuni[oó]n|cita|cot[ií]zame|quiero cotizar|pedir cotizaci[oó]n|solicitar cotizaci[oó]n|presupuesto|precio|cu[aá]nto cuesta|cu[aá]nto cobran|hablar con|llamada|ll[aá]mame|cont[aá]ct|schedule|book a|meeting|request a quote|get a quote|how much|what does it cost|\bpricing\b|\bprice\b|talk to|speak (to|with)|call me/i;
 
+// Nombres de clientes y de soluciones de clientes. El asistente no los
+// menciona: si la respuesta del modelo incluye alguno, se reemplaza por
+// SAFE_CLIENT_REPLY y se ofrece hablar con un asesor.
+const CLIENT_NAMES =
+  /sfa ?inversiones|recruit ?ai|hrs ?consulting|mynos|lozarq|jard[ií]n san jos[eé]|socialsense|datahub|salesflow|smartwriter|customercare|documanage|openstack/i;
+
+const SAFE_CLIENT_REPLY = {
+  es: 'Los detalles de cada proyecto los comparte nuestro equipo directamente. Si quieres, deja tus datos abajo y un asesor te cuenta los casos que más se parecen a tu negocio.',
+  en: 'Our team shares the details of each project directly. If you like, leave your details below and an advisor will walk you through the cases closest to your business.',
+};
+
 const SYSTEM_PROMPT = `
 Eres el asistente virtual de Abeeflow, una empresa de Lima, Perú que ayuda a
 negocios y empresas a dejar de hacer tareas repetitivas de forma manual (en
@@ -259,9 +270,19 @@ export default async function handler(req, res) {
     })),
   ];
 
+  // Preguntas por un cliente concreto: siempre la misma respuesta, sin
+  // pasar por el modelo (no confirma ni niega nada sobre la empresa).
+  const lastAsk = [...messages].reverse().find((m) => m.role === 'user')?.content ?? '';
+  if (CLIENT_NAMES.test(lastAsk)) {
+    return res.status(200).json({ reply: SAFE_CLIENT_REPLY[lang], askContact: true, suggestWhatsapp: messages.length >= MAX_MESSAGES });
+  }
+
   for (const model of MODELS) {
     try {
-      const { text, askContact } = await askModel(model, conversation);
+      const answer = await askModel(model, conversation);
+      const namesClient = CLIENT_NAMES.test(answer.text);
+      const text = namesClient ? SAFE_CLIENT_REPLY[lang] : answer.text;
+      const askContact = answer.askContact || namesClient;
       const lastUser = [...messages].reverse().find((m) => m.role === 'user')?.content ?? '';
       // Si el formulario sale solo por la palabra clave ("contacto") y el
       // modelo no lo mencionó, se agrega una línea para que la respuesta
