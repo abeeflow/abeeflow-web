@@ -71,15 +71,15 @@ export const translations = {
       main: {
         tag: 'Automatización e inteligencia artificial',
         title: 'Automatización inteligente de procesos',
-        desc: 'Automatizamos las actividades repetitivas de tu empresa mediante robots de software e inteligencia artificial (IA), permitiendo que tu equipo dedique más tiempo a las actividades que generan valor. Esta tecnología se conoce como automatización robótica de procesos (RPA).',
+        desc: 'Automatizamos las actividades repetitivas de tu empresa para que tu equipo dedique más tiempo a las actividades que generan valor. Combinamos la automatización robótica de procesos (RPA) con inteligencia artificial (IA) para resolver diferentes necesidades operativas.',
         benefits: [
           { title: 'Optimización de procesos repetitivos', desc: 'Automatizamos conciliaciones bancarias, reportes, registros, cargas de datos y validaciones que actualmente requieren intervención manual.' },
           { title: 'Procesamiento inteligente de documentos y consultas', desc: 'Implementamos soluciones que procesan documentos, interpretan información y responden consultas, derivando a un especialista los casos que requieren atención humana.' },
-          { title: 'Modernización de automatizaciones', desc: 'Migramos automatizaciones existentes a soluciones de código propio, cuando resulta técnicamente viable, reduciendo la dependencia de plataformas comerciales y optimizando los costos de licenciamiento.' }
+          { title: 'Modernización de automatizaciones', desc: 'Cuando resulta técnicamente viable, migramos tus automatizaciones a código propio para reducir la dependencia de plataformas comerciales y optimizar los costos de licenciamiento.' }
         ],
         cta: 'Descubre qué puedes automatizar'
       },
-      alsoTitle: 'Soluciones que complementan tu transformación digital',
+      alsoTitle: 'Más soluciones para el crecimiento de tu empresa',
       items: [
         {
           title: 'Desarrollo de software a medida',
@@ -411,33 +411,33 @@ export const translations = {
       },
       pains: {
         title: '¿Te suena familiar?',
-        subtitle: 'Tareas del día a día que consumen el tiempo de tu equipo, y cómo las resolvemos.',
+        subtitle: 'Descubre cómo resolvemos las tareas cotidianas que consumen el tiempo de tu equipo.',
         now: 'Hoy',
         fix: 'Con Abeeflow',
         items: [
           {
             pain: 'Respondes las mismas preguntas por WhatsApp durante todo el día.',
-            fix: 'Un asistente virtual responde al instante y a cualquier hora, registra los datos del cliente y te avisa cuando alguien está listo para comprar.'
+            fix: 'Un asistente virtual responde consultas de forma automatizada, registra los datos del cliente y te notifica cuando identifica una oportunidad de venta.'
           },
           {
-            pain: 'Revisar los pagos y conciliar el banco te toma horas cada día.',
-            fix: 'Los movimientos se concilian automáticamente y ves al instante si falta algo. En uno de nuestros proyectos, el proceso pasó de 8 horas a 30 minutos al día.'
+            pain: 'Revisar los pagos y conciliar tus movimientos bancarios te toma horas cada día.',
+            fix: 'Los movimientos se concilian automáticamente y puedes identificar diferencias y operaciones pendientes de revisión. En uno de nuestros proyectos, el proceso pasó de 8 horas a 30 minutos al día.'
           },
           {
-            pain: 'Copias de forma manual los mismos datos del WhatsApp o del correo al Excel.',
-            fix: 'Los datos se registran automáticamente y quedan ordenados en las hojas de cálculo o los programas que ya usas, con menos errores de digitación.'
+            pain: 'Copias manualmente información de WhatsApp o del correo electrónico a tus hojas de cálculo de Excel.',
+            fix: 'Los datos se registran automáticamente en las hojas de cálculo o sistemas que ya utilizas, reduciendo los errores de digitación.'
           },
           {
             pain: 'Preparar cada cotización te quita tiempo y el cliente pierde interés mientras espera.',
-            fix: 'Con los datos del pedido, tu cotización queda lista en minutos, con tus precios, para enviarla por WhatsApp o correo.'
+            fix: 'Generamos cotizaciones con tus precios y condiciones comerciales, listas para enviar por WhatsApp o correo electrónico.'
           },
           {
             pain: 'Encontrar una factura, una boleta o un contrato antiguo te toma horas.',
-            fix: 'Organizamos tus documentos en la nube para que encuentres cualquiera en segundos, desde tu celular o tu computadora.'
+            fix: 'Organizamos tus documentos en la nube para que puedas localizarlos y consultarlos rápidamente desde tu celular o computadora.'
           },
           {
             pain: 'Registras citas, pedidos o inventarios en cuadernos y hojas sueltas.',
-            fix: 'Desarrollamos un sistema a tu medida, solo con lo que tu negocio necesita, para que lleves el control desde el celular o la computadora.'
+            fix: 'Desarrollamos un sistema a medida con las funcionalidades que tu negocio necesita, para que puedas gestionar tus operaciones desde tu celular o computadora.'
           }
         ],
         note: '¿Hay otra tarea que consume tu tiempo? Cuéntanos cómo la realizas hoy y te diremos si se puede automatizar.',
@@ -515,15 +515,15 @@ export const translations = {
       main: {
         tag: 'Automation and artificial intelligence',
         title: 'Intelligent process automation',
-        desc: 'We automate your company’s repetitive tasks with software robots and artificial intelligence (AI), so your team can spend more time on work that creates value. This technology is known as robotic process automation (RPA).',
+        desc: 'We automate your company’s repetitive tasks so your team can spend more time on work that creates value. We combine robotic process automation (RPA) with artificial intelligence (AI) to meet different operational needs.',
         benefits: [
           { title: 'Repetitive process optimization', desc: 'We automate bank reconciliations, reports, records, data uploads, and validations that currently require manual work.' },
           { title: 'Intelligent document and inquiry processing', desc: 'We implement solutions that process documents, interpret information, and answer inquiries, referring cases that need human attention to a specialist.' },
-          { title: 'Automation modernization', desc: 'We migrate existing automations to proprietary code when technically feasible, reducing dependence on commercial platforms and optimizing licensing costs.' }
+          { title: 'Automation modernization', desc: 'When technically feasible, we migrate your automations to proprietary code to reduce dependence on commercial platforms and optimize licensing costs.' }
         ],
         cta: 'Find out what you can automate'
       },
-      alsoTitle: 'Solutions that complement your digital transformation',
+      alsoTitle: 'More solutions to help your company grow',
       items: [
         {
           title: 'Custom software development',
@@ -851,33 +851,33 @@ export const translations = {
       },
       pains: {
         title: 'Sound familiar?',
-        subtitle: 'Everyday tasks that eat up your team’s time, and how we solve them.',
+        subtitle: 'See how we solve the everyday tasks that take up your team’s time.',
         now: 'Today',
         fix: 'With Abeeflow',
         items: [
           {
             pain: 'You answer the same questions on WhatsApp all day long.',
-            fix: 'A virtual assistant replies instantly, at any hour, records the customer’s details, and lets you know when someone is ready to buy.'
+            fix: 'A virtual assistant answers inquiries automatically, records the customer’s details, and notifies you when it spots a sales opportunity.'
           },
           {
-            pain: 'Checking payments and reconciling the bank takes you hours every day.',
-            fix: 'Transactions are reconciled automatically and you instantly see if anything is missing. In one of our projects, the process went from 8 hours to 30 minutes a day.'
+            pain: 'Checking payments and reconciling your bank transactions takes you hours every day.',
+            fix: 'Transactions are reconciled automatically and you can spot differences and items pending review. In one of our projects, the process went from 8 hours to 30 minutes a day.'
           },
           {
-            pain: 'You manually copy the same data from WhatsApp or email into Excel.',
-            fix: 'Data is recorded automatically and organized in the spreadsheets or programs you already use, with fewer typing errors.'
+            pain: 'You manually copy information from WhatsApp or email into your Excel spreadsheets.',
+            fix: 'Data is recorded automatically in the spreadsheets or systems you already use, reducing typing errors.'
           },
           {
             pain: 'Preparing each quote takes time, and the customer loses interest while waiting.',
-            fix: 'With the order details, your quote is ready in minutes, with your prices, to send by WhatsApp or email.'
+            fix: 'We generate quotes with your prices and terms, ready to send by WhatsApp or email.'
           },
           {
             pain: 'Finding an old invoice, receipt, or contract takes you hours.',
-            fix: 'We organize your documents in the cloud so you can find any of them in seconds, from your phone or computer.'
+            fix: 'We organize your documents in the cloud so you can find and review them quickly from your phone or computer.'
           },
           {
             pain: 'You track appointments, orders, or inventory in notebooks and loose sheets.',
-            fix: 'We build a custom system with only what your business needs, so you can stay in control from your phone or computer.'
+            fix: 'We build a custom system with the features your business needs, so you can manage your operations from your phone or computer.'
           }
         ],
         note: 'Is another task taking up your time? Tell us how you handle it today and we’ll tell you if it can be automated.',
