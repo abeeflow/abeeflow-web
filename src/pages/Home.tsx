@@ -1,20 +1,28 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useInView } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext';
-import { VETSUITE_DEMO_URL } from '../lib/links';
 import { scrollToSection } from '../lib/motion';
 import { HERO_TICK_MS, useHeroTick } from '../hooks/useHeroTick';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import SectionLink from '../components/SectionLink';
 import HeroHoneycomb from '../components/HeroHoneycomb';
+import Metrics from '../components/Metrics';
+import Clients from '../components/Clients';
+import FeaturedCase from '../components/FeaturedCase';
+import Services from '../components/Services';
+import ProductSection from '../components/ProductSection';
+import Process from '../components/Process';
+import Cases from '../components/Cases';
+import About from '../components/About';
+import Faq from '../components/Faq';
 import Contact from '../components/Contact';
 import '../components/Hero.css';
-import '../components/Faq.css';
 import './DraftPage.css';
 
-// Página principal: pensada para dueños de negocio que quieren ahorrar
-// horas sin enredos técnicos (disponible en español e inglés).
-// La versión corporativa anterior queda en /backup.
+// Página principal, en español e inglés: qué hacemos, con qué resultados
+// y cómo empezar, en palabras que entiende cualquier empresario.
+// La versión anterior del inicio queda en /backup.
 
 const arrow = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -47,7 +55,7 @@ const Home = () => {
 
   const heroRef = useRef<HTMLElement>(null);
   const { tick, animate } = useHeroTick(heroRef);
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = usePrefersReducedMotion();
 
   // Al llegar desde otra página con '/#contacto', baja a esa sección.
   useEffect(() => {
@@ -66,12 +74,13 @@ const Home = () => {
   const painsInView = useInView(painsRef, { amount: 0.3 });
   const [autoPain, setAutoPain] = useState(0);
   const [hoveredPain, setHoveredPain] = useState<number | null>(null);
-  const [stacked, setStacked] = useState(() => window.matchMedia(STACKED_QUERY).matches);
+  const [stacked, setStacked] = useState(false);
   const painCount = h.pains.items.length;
 
   useEffect(() => {
     const query = window.matchMedia(STACKED_QUERY);
     const update = () => setStacked(query.matches);
+    update();
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
@@ -134,6 +143,15 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Cada <Suspense> es un tramo que React hidrata por separado: el
+          navegador puede responder entre uno y otro en vez de quedar
+          ocupado con toda la página a la vez. No muestran nada extra. */}
+      <Suspense>
+        <Metrics />
+        <Clients />
+        <FeaturedCase />
+      </Suspense>
+
       <section id="problemas" className="draft-section">
         <div className="container">
           <div className="section-header">
@@ -159,7 +177,7 @@ const Home = () => {
                     {painIcons[index]}
                   </svg>
                 </span>
-                {/* Hoy / Con abeeFlow: el problema real arriba y cómo queda abajo. */}
+                {/* Hoy / Con Abeeflow: el problema real arriba y cómo queda abajo. */}
                 <dl className="draft-pain-compare">
                   <div className="draft-pain-now">
                     <dt>{h.pains.now}</dt>
@@ -184,85 +202,23 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Soluciones: todo lo que hacemos, del proceso más simple al
-          sistema completo, con enlaces a portafolio y VetSuite. */}
-      <section id="servicios" className="draft-section">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">{h.solutions.title}</h2>
-            <p className="section-subtitle">{h.solutions.subtitle}</p>
-          </div>
-          <ul className="draft-solutions">
-            {h.solutions.items.map((item) => (
-              <li key={item.title} className="draft-solution">
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="draft-product">
-            <div>
-              <h3 className="draft-product-title">{h.solutions.product.title}</h3>
-              <p>{h.solutions.product.desc}</p>
-            </div>
-            <div className="draft-product-actions">
-              <a href={VETSUITE_DEMO_URL} target="_blank" rel="noopener noreferrer" className="btn-link-arrow">
-                {h.solutions.product.demo}
-                {arrow}
-              </a>
-              <a href="/vetsuite" className="btn-link-arrow">
-                {h.solutions.product.more}
-                {arrow}
-              </a>
-            </div>
-          </div>
-          <div className="draft-note">
-            <a href="/desarrollo-web" className="btn-outline">
-              {h.solutions.portfolio}
-              {arrow}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="casos" className="draft-section">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">{h.results.title}</h2>
-            <p className="section-subtitle">{h.results.subtitle}</p>
-          </div>
-          <ul className="draft-results">
-            {h.results.items.map((result, index) => (
-              <li key={index} className="draft-result">
-                <span className="draft-result-area">{result.area}</span>
-                <strong className="draft-result-headline">{result.headline}</strong>
-                <p className="draft-result-story">{result.story}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="draft-clients">
-            <span>{h.results.clientsLabel}</span> {h.results.clients.join(' · ')}
-          </p>
-        </div>
-      </section>
-
-      <section id="faq" className="faq-section">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">{h.faq.title}</h2>
-          </div>
-          <div className="faq-list">
-            {h.faq.items.map((item, index) => (
-              <details key={index} className="faq-item">
-                <summary className="faq-question">{item.q}</summary>
-                <p className="faq-answer">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Contact full mype steps={h.steps} />
+      <Suspense>
+        <Services />
+      </Suspense>
+      <Suspense>
+        <ProductSection />
+        <Process />
+      </Suspense>
+      <Suspense>
+        <Cases />
+      </Suspense>
+      <Suspense>
+        <About />
+        <Faq />
+      </Suspense>
+      <Suspense>
+        <Contact />
+      </Suspense>
     </>
   );
 };

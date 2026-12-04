@@ -1,5 +1,5 @@
-.featured-case {
-    margin-bottom: var(--space-8);
+.featured-section {
+    padding: var(--space-8) 0 var(--space-4);
 }
 
 /* Misma superficie que el resto de la página: el amarillo va solo en el
@@ -16,7 +16,7 @@
 
 .featured-case-title {
     font-family: var(--font-display);
-    font-size: clamp(var(--text-2xl), 2.8vw, var(--text-4xl)); /* h3: debajo del h2 de la sección */
+    font-size: clamp(var(--text-3xl), 3.2vw, 44px); /* h2 de su sección, menor que el h1 */
     font-weight: 400;
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -52,7 +52,9 @@
     font-family: var(--font-sans);
     font-size: var(--text-sm);
     font-weight: 500;
+    line-height: 1.35;
     color: var(--text-muted);
+    max-width: 14ch;
 }
 
 .featured-case-track {
@@ -144,19 +146,33 @@
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+    /* La etiqueta va arriba y la barra ocupa el ancho que queda. */
     .featured-case-compare {
-        column-gap: var(--space-3);
+        grid-template-columns: 1fr auto;
+        gap: var(--space-2) var(--space-3);
     }
+
+    .featured-case-label {
+        grid-column: 1 / -1;
+        max-width: none;
+    }
+
+    .featured-case-after .featured-case-label {
+        margin-top: var(--space-3);
+    }
+}
+
+@media (max-width: 480px) {
 
     .featured-case-value {
         font-size: var(--text-3xl);
     }
 
-    /* Las tres cifras en una fila, más chicas, en vez de una columna alta. */
+    /* Las dos cifras en una fila, más chicas, en vez de una columna alta. */
     .featured-case-stats {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: var(--space-3);
     }
 

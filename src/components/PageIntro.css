@@ -79,8 +79,13 @@
     color: var(--text-secondary);
 }
 
+.feature-grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
 @media (max-width: 1024px) {
-    .feature-grid {
+    .feature-grid,
+    .feature-grid--4 {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -92,7 +97,8 @@
 }
 
 @media (max-width: 540px) {
-    .feature-grid {
+    .feature-grid,
+    .feature-grid--4 {
         grid-template-columns: 1fr;
     }
 }

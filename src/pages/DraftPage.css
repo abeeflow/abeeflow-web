@@ -1,5 +1,5 @@
-/* vDraft para mypes. Usa los mismos tokens y componentes que el inicio;
-   aquí solo va lo que esta versión tiene de distinto. */
+/* Inicio principal: lo que solo tiene esta página (hero con línea
+   superior y mensaje complementario, y "¿Te suena familiar?"). */
 
 /* Línea sobre el titular: a quién va dirigida la propuesta. */
 .hero .draft-kicker {
@@ -184,60 +184,6 @@
     color: var(--text-secondary);
 }
 
-/* Resultados: tres ejemplos contados en palabras simples, sin siglas ni símbolos. */
-.draft-results {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-8);
-    padding: var(--space-8) 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-
-.draft-result {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-}
-
-.draft-result-area {
-    font-family: var(--font-sans);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--yellow-text);
-    letter-spacing: 0.02em;
-}
-
-.draft-result-headline {
-    font-family: var(--font-display);
-    font-size: clamp(var(--text-2xl), 2.6vw, 36px);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-}
-
-.draft-result-story {
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-.draft-clients {
-    margin-top: var(--space-6);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: 1.7;
-    color: var(--text-secondary);
-}
-
-.draft-clients span {
-    color: var(--ink);
-    font-weight: 600;
-}
-
 /* Marca de borrador: abajo a la izquierda, como pastilla chica para no
    tapar textos ni tarjetas; al pasar el mouse muestra "Ver versión actual". */
 .draft-badge {
@@ -308,14 +254,6 @@
     }
 }
 
-@media (max-width: 900px) {
-    .draft-results {
-        grid-template-columns: 1fr;
-        gap: var(--space-5);
-        padding: var(--space-6) 0;
-    }
-}
-
 @media (max-width: 768px) {
     .draft-section {
         padding: var(--space-10) 0 var(--space-8);
@@ -353,133 +291,4 @@
     .draft-pain-now dd {
         font-size: var(--text-xl);
     }
-}
-
-/* Nuestras soluciones: seis tarjetas con lo que hacemos, una franja para
-   VetSuite y el enlace al portafolio. Mismas superficies que el resto. */
-.draft-solutions {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-5);
-}
-
-.draft-solution {
-    padding: var(--space-6);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-}
-
-.draft-solution h3 {
-    font-family: var(--font-sans);
-    font-size: var(--text-lg);
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--ink);
-    margin-bottom: var(--space-2);
-}
-
-.draft-solution p {
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-.draft-product {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--space-4) var(--space-8);
-    margin-top: var(--space-5);
-    padding: var(--space-6);
-    border-radius: var(--radius-card);
-    background: color-mix(in srgb, var(--yellow) 10%, var(--surface));
-    border: 1px solid color-mix(in srgb, var(--yellow) 30%, var(--surface));
-}
-
-.draft-product-title {
-    font-family: var(--font-display);
-    font-size: var(--text-3xl);
-    font-weight: 400;
-    line-height: 1.1;
-    color: var(--ink);
-}
-
-.draft-product p {
-    max-width: 60ch;
-    margin-top: var(--space-2);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-.draft-product-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
-}
-
-@media (max-width: 1024px) {
-    .draft-solutions {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 640px) {
-    .draft-solutions {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
-    }
-
-    .draft-solution,
-    .draft-product {
-        padding: var(--space-5);
-    }
-}
-
-/* Botón con borde: para un enlace que va solo y debe verse clicable a
-   simple vista ("Conoce nuestro portafolio"). Mismo tamaño y forma que
-   el botón principal, sin competir con su relleno amarillo. */
-.btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 48px;
-    padding: 12px 28px;
-    border: 1.5px solid var(--yellow-hover);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    font-weight: 700;
-    color: var(--ink);
-    text-decoration: none;
-    transition:
-        transform 160ms var(--ease-out),
-        background-color 200ms ease;
-}
-
-.btn-outline svg {
-    transition: transform 200ms var(--ease-out);
-}
-
-.btn-outline:hover {
-    background: var(--yellow-light);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .btn-outline:hover {
-        transform: translateY(-2px);
-    }
-
-    .btn-outline:hover svg {
-        transform: translateX(3px);
-    }
-}
-
-.btn-outline:active {
-    transform: scale(0.97);
 }

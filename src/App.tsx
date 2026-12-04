@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { ComponentType } from 'react';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { useLenis } from './hooks/useLenis';
@@ -10,6 +11,7 @@ import Home from './pages/Home';
 import VetSuitePage from './pages/VetSuitePage';
 import DevPage from './pages/DevPage';
 import BackupPage from './pages/BackupPage';
+import { normalizePath } from './lib/paths';
 
 // Páginas internas. Cualquier otra ruta muestra el inicio principal (/).
 const pages: Record<string, ComponentType> = {
@@ -28,24 +30,35 @@ const SkipLink = () => {
   );
 };
 
-function App() {
+interface AppProps {
+  // Ruta a mostrar. En el navegador sale de la barra de direcciones; al
+  // generar el HTML de cada página en el build se pasa a mano.
+  path?: string;
+}
+
+function App({ path: pathProp }: AppProps) {
   useLenis();
   // Todas las páginas: el contenido aparece al hacer scroll.
   useScrollReveal();
-  const rawPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-  // Enlaces viejos a /vdraft caen limpio en el nuevo inicio principal (/).
-  if (rawPath === '/vdraft') {
-    window.history.replaceState(null, '', `/${window.location.search}${window.location.hash}`);
-  }
+  const rawPath = normalizePath(pathProp ?? window.location.pathname);
   const path = rawPath === '/vdraft' ? '' : rawPath;
   const Page = pages[path] ?? Home;
   const isMainHome = Page === Home;
+
+  // Enlaces viejos a /vdraft caen en el inicio principal (/). En el sitio
+  // publicado lo resuelve una redirección 301 (vercel.json); esto cubre
+  // el servidor local.
+  useEffect(() => {
+    if (normalizePath(window.location.pathname) === '/vdraft') {
+      window.history.replaceState(null, '', `/${window.location.search}${window.location.hash}`);
+    }
+  }, []);
 
   return (
     <LanguageProvider>
       <HoneycombBackground />
       <SkipLink />
-      <Header mype={isMainHome} />
+      <Header />
       <main id="main" tabIndex={-1}>
         <Page />
       </main>

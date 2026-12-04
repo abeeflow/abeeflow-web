@@ -1,53 +1,28 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import './Metrics.css';
 
-interface Client {
-  name: string;
-  url?: string;
-}
-
-const clients: Client[] = [
-  { name: 'Mynos.ai', url: 'https://www.mynos.ai/' },
-  { name: 'SFA Inversiones' },
-  { name: 'RecruitAI Systems' },
-  { name: 'HRS Consulting' },
-  { name: 'LOZARQ Estudio', url: 'https://lozarqestudio.com' },
-  { name: 'Jardín San José', url: 'https://guarderiajardinsanjose.com' },
-];
-
-// Una sola banda de prueba: las cifras y, debajo, quiénes son los clientes.
-// Las cifras se muestran fijas, sin animar el conteo desde 0.
+// Banda de indicadores. Las cifras se muestran fijas, sin animar el
+// conteo desde 0. "Más de" y "Menos de" van en letra más chica sobre la
+// cifra, pero se leen como una sola frase ("Más de 15 000").
 const Metrics = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="metrics" aria-label={t.proof.aria}>
+    <section className="metrics" aria-label={t.metrics.aria}>
       <div className="container">
-        <div className="metrics-grid">
+        <ul className="metrics-grid">
           {t.metrics.items.map((m) => (
-            <div key={m.label} className="metric-item">
-              <div className="metric-value">{m.value}</div>
-              <div className="metric-label">{m.label}</div>
-            </div>
+            <li key={m.label} className="metric-item">
+              <span className="metric-value">
+                {m.prefix && <span className="metric-prefix">{m.prefix} </span>}
+                {m.value}
+                {m.mark && <span className="metric-mark">{m.mark}</span>}
+              </span>
+              <span className="metric-label">{m.label}</span>
+            </li>
           ))}
-        </div>
-
-        <div className="metrics-clients">
-          <p className="metrics-clients-title">{t.proof.clients}</p>
-          <ul className="metrics-clients-list">
-            {clients.map((client) => (
-              <li key={client.name}>
-                {client.url ? (
-                  <a href={client.url} target="_blank" rel="noopener noreferrer" className="metrics-client">
-                    {client.name}
-                  </a>
-                ) : (
-                  <span className="metrics-client">{client.name}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+        </ul>
+        <p className="metrics-footnote">{t.metrics.footnote}</p>
       </div>
     </section>
   );

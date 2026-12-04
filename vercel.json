@@ -2,30 +2,34 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "rewrites": [
-    {
-      "source": "/vetsuite",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/desarrollo-web",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/backup",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/Backup",
-      "destination": "/index.html"
-    },
+  "redirects": [
     {
       "source": "/vdraft",
-      "destination": "/index.html"
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/vDraft",
-      "destination": "/index.html"
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/vetsuite",
+      "destination": "/vetsuite/index.html"
+    },
+    {
+      "source": "/desarrollo-web",
+      "destination": "/desarrollo-web/index.html"
+    },
+    {
+      "source": "/backup",
+      "destination": "/backup/index.html"
+    },
+    {
+      "source": "/Backup",
+      "destination": "/backup/index.html"
     }
   ],
   "headers": [
@@ -39,10 +43,6 @@
         {
           "key": "X-Frame-Options",
           "value": "DENY"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
         },
         {
           "key": "Referrer-Policy",

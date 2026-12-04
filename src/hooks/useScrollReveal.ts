@@ -21,12 +21,13 @@ const CONTAINERS = [
 // Grillas y listas: aparece cada pieza, no la grilla entera.
 const STAGGER = [
   '.metrics-grid',
-  '.service-main-benefits',
+  '.clients-list',
+  '.services-grid',
+  '.process-steps',
   '.cases-grid',
+  '.about-team-list',
   '.faq-list',
   '.draft-pains',
-  '.draft-results',
-  '.draft-solutions',
   '.projects-grid',
   '.feature-grid',
   '.footer-grid',
@@ -50,6 +51,12 @@ export const useScrollReveal = () => {
       }
     });
 
+    // Lo que ya está a la vista al cargar no se esconde: la página llega
+    // con el contenido en el HTML y ocultarlo para mostrarlo de nuevo
+    // sería un parpadeo.
+    const fold = window.innerHeight;
+    const below = targets.filter((el) => el.getBoundingClientRect().top >= fold);
+
     const observer = new IntersectionObserver(
       (entries) => {
         // Las que entran en la misma pasada van en orden, una tras otra.
@@ -69,7 +76,7 @@ export const useScrollReveal = () => {
       { threshold: 0.1 },
     );
 
-    targets.forEach((el) => {
+    below.forEach((el) => {
       el.classList.add('reveal');
       observer.observe(el);
     });

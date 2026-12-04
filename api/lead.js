@@ -4,6 +4,7 @@
 // resumen de ella que escribe el modelo del chat.
 
 import { MODELS, askNvidia } from './_nvidia.js';
+import { allow, clientIp } from './_rateLimit.js';
 
 const RESEND_URL = 'https://api.resend.com/emails';
 
@@ -13,9 +14,13 @@ const DEFAULT_TO = ['contacto@abeeflow.com', 'maria@abeeflow.com'];
 // Remitente. Resend solo envía desde un dominio verificado en la cuenta;
 // sin LEAD_FROM se usa el remitente de prueba de Resend, que solo entrega
 // al correo dueño de la cuenta.
-const DEFAULT_FROM = 'abeeFlow Web <onboarding@resend.dev>';
+const DEFAULT_FROM = 'Abeeflow Web <onboarding@resend.dev>';
 
-const MAX = { name: 80, contact: 120, need: 1000, message: 1000, transcript: 30 };
+const MAX = { name: 80, company: 120, contact: 120, need: 1000, message: 1000, transcript: 30 };
+
+// Una persona deja sus datos una o dos veces; más que eso desde la misma
+// IP en 10 minutos es un envío automatizado.
+const LEAD_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Un teléfono o WhatsApp: entre 7 y 15 dígitos, con espacios, guiones o +.
@@ -36,7 +41,7 @@ const SUMMARY_FIELDS = [
 ];
 
 const SUMMARY_PROMPT = `
-Resume para el equipo comercial de abeeFlow la conversación de un visitante
+Resume para el equipo comercial de Abeeflow la conversación de un visitante
 con el asistente de la web. Responde SOLO con un objeto JSON válido, sin
 texto antes ni después, con estas claves:
 - "tema": de 2 a 5 palabras sobre de qué trata (ej: "Pedidos de bodega").
@@ -96,12 +101,12 @@ async function summarize({ transcript, need, isEmail }) {
 }
 
 // Remitente con el nombre del visitante, para verlo en la bandeja de entrada:
-// "Rosa Quispe vía abeeFlow Web <web@abeeflow.com>". El correo sigue
+// "Rosa Quispe vía Abeeflow Web <web@abeeflow.com>". El correo sigue
 // saliendo de la dirección verificada.
 const fromWithName = (from, name) => {
   const address = from.match(/<([^>]+)>/)?.[1] ?? from.trim();
   const safeName = name.replace(/["<>\\\r\n]/g, '').trim();
-  return safeName ? `"${safeName} vía abeeFlow Web" <${address}>` : from;
+  return safeName ? `"${safeName} vía Abeeflow Web" <${address}>` : from;
 };
 
 const escapeHtml = (text) =>
@@ -121,8 +126,13 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
+  if (!allow(`lead:${clientIp(req)}`, LEAD_LIMIT)) {
+    return res.status(429).json({ error: 'Too many requests' });
+  }
+
   const name = clean(body.name, MAX.name);
   const contact = clean(body.contact, MAX.contact);
+  const company = clean(body.company, MAX.company);
   const need = clean(body.need, MAX.need);
   const isEmail = EMAIL_RE.test(contact);
   const isPhone = PHONE_RE.test(contact) && contact.replace(/\D/g, '').length >= 7;
@@ -174,6 +184,7 @@ export default async function handler(req, res) {
   const contactHtml = `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;margin:0 0 16px;border:1px solid #D9D4CC;border-radius:8px;background:#FAF8F5;border-collapse:separate">
       <tr><td colspan="2" style="padding:14px 16px 6px;font-weight:700;color:#15110D">Datos de contacto</td></tr>
       ${row('Nombre', escapeHtml(name))}
+      ${company ? row('Empresa', escapeHtml(company)) : ''}
       ${row(isEmail ? 'Correo' : 'WhatsApp', `<a href="${contactHref}" style="color:#1A5FB4">${escapeHtml(contact)}</a>`)}
       ${row('Qué necesita', need ? escapeHtml(need) : '<em>No lo escribió</em>')}
       ${page ? row('Página', escapeHtml(page)) : ''}
@@ -197,6 +208,7 @@ export default async function handler(req, res) {
     'Nuevo contacto desde la web',
     '',
     `Nombre: ${name}`,
+    company && `Empresa: ${company}`,
     `${isEmail ? 'Correo' : 'WhatsApp'}: ${contact}${waLink ? ` (${waLink})` : ''}`,
     `Qué necesita: ${need || 'No lo escribió'}`,
     page && `Página: ${page}`,

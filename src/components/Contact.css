@@ -2,6 +2,10 @@
     padding: var(--space-10) 0 var(--space-12);
 }
 
+.contact-box:not(.contact-box-full) {
+    max-width: 760px;
+}
+
 .contact-box {
     text-align: center;
     background: var(--surface);
@@ -46,7 +50,16 @@
     margin-right: auto;
 }
 
+.contact-complement {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: var(--space-4);
+}
+
 .contact-features {
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -74,13 +87,18 @@
 
 .contact-actions {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    gap: var(--space-1);
+    gap: var(--space-3);
 }
 
 .contact-box-full .contact-actions {
-    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.contact-whatsapp-btn {
+    min-height: 56px;
 }
 
 .contact-book-btn {
@@ -115,26 +133,6 @@
 
 .contact-book-btn:active {
     transform: scale(0.97);
-}
-
-/* Enlace secundario bajo el botón principal. */
-.contact-whatsapp {
-    display: block;
-    width: fit-content;
-    /* El padding lleva el área de toque a 44px sin cambiar cómo se ve. */
-    padding: 11px 0;
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--text-secondary);
-    text-decoration: underline;
-    text-decoration-color: var(--yellow);
-    text-underline-offset: 4px;
-    transition: color 0.2s;
-}
-
-.contact-whatsapp:hover {
-    color: var(--ink);
 }
 
 /* Títulos de los pasos y del equipo. */
@@ -252,12 +250,12 @@
         padding: var(--space-6) var(--space-5);
     }
 
-    .contact-actions,
-    .contact-box-full .contact-actions {
+    .contact-actions {
+        flex-direction: column;
         align-items: stretch;
     }
 
-    .contact-whatsapp {
-        margin: 0 auto;
+    .contact-actions > a {
+        justify-content: center;
     }
 }

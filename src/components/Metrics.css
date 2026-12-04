@@ -1,9 +1,10 @@
 .metrics {
     background: #0A0A0A;
-    padding: var(--space-10) 0;
+    padding: var(--space-10) 0 var(--space-8);
 }
 
 .metrics-grid {
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-4);
@@ -20,8 +21,11 @@
 }
 
 .metric-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
     text-align: center;
-    padding: 0;
 }
 
 .metric-value {
@@ -35,10 +39,28 @@
     white-space: nowrap;
 }
 
+/* "Más de" / "Menos de": en la misma línea de lectura, más chico y
+   encima de la cifra para que el número siga siendo lo que se ve. */
+.metric-prefix {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: var(--space-1);
+}
+
+.metric-mark {
+    font-size: 0.6em;
+    vertical-align: super;
+    line-height: 0;
+}
+
 .metric-label {
     font-family: var(--font-sans);
     font-size: var(--text-sm);
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.72);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     font-weight: 600;
@@ -49,9 +71,21 @@
     overflow-wrap: anywhere;
 }
 
+/* Nota del asterisco de "USD 0". */
+.metrics-footnote {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: center;
+}
+
 @media (max-width: 768px) {
     .metrics {
-        padding: var(--space-8) 0;
+        padding: var(--space-8) 0 var(--space-6);
     }
 
     .metrics-grid {
@@ -83,60 +117,17 @@
     .metric-value {
         font-size: clamp(var(--text-xl), 7vw, var(--text-3xl));
     }
-}
 
-/* Clientes, en la misma banda que las cifras. */
-.metrics-clients {
-    margin-top: var(--space-8);
-    padding-top: var(--space-6);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    display: flex;
-    align-items: center;
-    gap: var(--space-6);
-}
-
-.metrics-clients-title {
-    flex-shrink: 0;
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.metrics-clients-list {
-    list-style: none;
-    flex: 1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-2) var(--space-5);
-}
-
-.metrics-client {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: rgba(255, 255, 255, 0.82);
-    text-decoration: none;
-    transition: color 200ms ease;
-}
-
-a.metrics-client:hover {
-    color: var(--yellow);
-}
-
-@media (max-width: 900px) {
-    .metrics-clients {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-3);
+    .metrics-footnote {
+        text-align: left;
     }
 
-    .metrics-clients-list {
-        justify-content: flex-start;
-        column-gap: var(--space-6);
+    /* En dos columnas angostas, las mayúsculas espaciadas partían
+       palabras largas ("AUTOMATIZACIONE-S"): aquí van en minúsculas. */
+    .metric-label {
+        font-size: 13px;
+        text-transform: none;
+        letter-spacing: 0;
+        overflow-wrap: normal;
     }
 }

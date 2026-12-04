@@ -1,0 +1,122 @@
+/* VetSuite: producto propio. A la izquierda qué es y cómo probarlo; a la
+   derecha los cuatro perfiles del sistema. */
+.product-section {
+    padding: var(--space-8) 0 var(--space-10);
+}
+
+.product-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-10);
+    padding: var(--space-10);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--yellow) 10%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--yellow) 30%, var(--surface));
+}
+
+.product-title {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-4xl), 4vw, var(--text-5xl));
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: var(--space-2);
+}
+
+.product-subtitle {
+    font-family: var(--font-sans);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: var(--space-4);
+}
+
+.product-desc {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+    max-width: 52ch;
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin-top: var(--space-5);
+}
+
+.product-profiles-title {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: var(--space-4);
+}
+
+.product-profiles-list {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+}
+
+.product-profile {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+}
+
+.product-profile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius);
+    background: var(--yellow-light);
+    color: var(--yellow-hover);
+}
+
+.product-profile-role {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+}
+
+.product-profile-desc {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+    .product-box {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+        padding: var(--space-6);
+    }
+}
+
+@media (max-width: 540px) {
+    .product-box {
+        padding: var(--space-5);
+    }
+
+    .product-actions > a {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,96 @@
+/* Empresas que confían: nombres en texto, todos con el mismo peso. */
+.clients-section {
+    padding: var(--space-10) 0 var(--space-8);
+}
+
+.clients-section .section-header {
+    margin-bottom: var(--space-6);
+}
+
+.clients-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.clients-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 88px;
+    padding: var(--space-4) var(--space-3);
+    border-left: 1px solid var(--border);
+    text-align: center;
+}
+
+.clients-item:first-child {
+    border-left: none;
+}
+
+.clients-name {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+a.clients-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+
+a.clients-name:hover {
+    color: var(--yellow-text);
+    text-decoration-color: var(--yellow);
+}
+
+@media (max-width: 900px) {
+    .clients-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .clients-item:nth-child(3n + 1) {
+        border-left: none;
+    }
+
+    .clients-item:nth-child(n + 4) {
+        border-top: 1px solid var(--border);
+    }
+}
+
+@media (max-width: 540px) {
+    .clients-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .clients-item:nth-child(3n + 1) {
+        border-left: 1px solid var(--border);
+    }
+
+    .clients-item:nth-child(2n + 1) {
+        border-left: none;
+    }
+
+    .clients-item:nth-child(n + 3) {
+        border-top: 1px solid var(--border);
+    }
+
+    .clients-item {
+        min-height: 72px;
+    }
+
+    .clients-name {
+        font-size: var(--text-sm);
+    }
+}

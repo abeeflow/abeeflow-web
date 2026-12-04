@@ -61,7 +61,7 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
   // Formulario de contacto: aparece cuando el visitante quiere agendar,
   // cotizar o hablar con el equipo. Los datos llegan por correo (api/lead.js).
   const [showLead, setShowLead] = useState(false);
-  const [lead, setLead] = useState({ name: '', contact: '', need: '', website: '' });
+  const [lead, setLead] = useState({ name: '', company: '', contact: '', need: '', website: '' });
   const [leadStatus, setLeadStatus] = useState<LeadStatus>('idle');
   const [leadErrors, setLeadErrors] = useState({ name: false, contact: false });
   const threadRef = useRef<HTMLDivElement>(null);
@@ -255,7 +255,7 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
               </svg>
             </div>
             <div className="chat-meta">
-              <p className="chat-name">abeeFlow</p>
+              <p className="chat-name">Abeeflow</p>
               <p className="chat-status">
                 <span className="chat-dot" aria-hidden="true"></span>
                 {t.chatWidget.status}
@@ -327,7 +327,18 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
                     onChange={(e) => setLead({ ...lead, name: e.target.value })}
                     aria-invalid={leadErrors.name}
                   />
-                  {leadErrors.name && <span className="chat-lead-error">{t.chatWidget.lead.invalidName}</span>}
+                  {leadErrors.name && <span className="chat-lead-error" role="alert">{t.chatWidget.lead.invalidName}</span>}
+                </label>
+                <label className="chat-lead-field">
+                  <span>{t.chatWidget.lead.company}</span>
+                  <input
+                    type="text"
+                    name="company"
+                    autoComplete="organization"
+                    maxLength={120}
+                    value={lead.company}
+                    onChange={(e) => setLead({ ...lead, company: e.target.value })}
+                  />
                 </label>
                 <label className="chat-lead-field">
                   <span>{t.chatWidget.lead.contact}</span>
@@ -341,7 +352,7 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
                     onChange={(e) => setLead({ ...lead, contact: e.target.value })}
                     aria-invalid={leadErrors.contact}
                   />
-                  {leadErrors.contact && <span className="chat-lead-error">{t.chatWidget.lead.invalidContact}</span>}
+                  {leadErrors.contact && <span className="chat-lead-error" role="alert">{t.chatWidget.lead.invalidContact}</span>}
                 </label>
                 <label className="chat-lead-field">
                   <span>{t.chatWidget.lead.need}</span>
@@ -364,7 +375,8 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
                   value={lead.website}
                   onChange={(e) => setLead({ ...lead, website: e.target.value })}
                 />
-                {leadStatus === 'error' && <p className="chat-error">{t.chatWidget.lead.error}</p>}
+                <p className="chat-lead-privacy">{t.chatWidget.lead.privacy}</p>
+                {leadStatus === 'error' && <p className="chat-error" role="alert">{t.chatWidget.lead.error}</p>}
                 <button type="submit" className="chat-cta chat-lead-send" disabled={leadStatus === 'sending'}>
                   {leadStatus === 'sending' ? t.chatWidget.lead.sending : t.chatWidget.lead.send}
                 </button>
@@ -373,7 +385,7 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
 
             {leadStatus === 'sent' && (
               <>
-                <div className="chat-msg in">
+                <div className="chat-msg in" role="status">
                   {t.chatWidget.lead.thanks.replace('{name}', lead.name.trim().split(/\s+/)[0])}
                 </div>
                 <a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="chat-cta">

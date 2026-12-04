@@ -5,6 +5,7 @@
 }
 
 .cases-grid {
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-6);
@@ -13,6 +14,11 @@
 /* Cada tarjeta va dentro de un div: que ocupe toda la celda. */
 .cases-grid > * {
     display: flex;
+}
+
+/* Casos todavía no abiertos con "Ver los 8 casos". */
+.cases-grid > [hidden] {
+    display: none;
 }
 
 .case-card {
@@ -101,45 +107,104 @@
     line-height: 1.3;
 }
 
-/* Antes / Después: la línea amarilla marca el resultado. */
-.case-compare {
-    display: grid;
-    gap: var(--space-4);
-    margin-top: auto;
+/* Qué es, qué beneficios trae y, al pie, para quién se hizo. */
+.case-category {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--yellow-text);
 }
 
-.case-step {
-    padding-left: var(--space-4);
-    border-left: 3px solid var(--border);
+.case-name {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
 }
 
-.case-step-after {
-    border-left-color: var(--yellow);
+.case-desc {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
 }
 
-.case-step dt {
+.case-benefits-label {
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: var(--space-1);
-}
-
-.case-step-after dt {
     color: var(--yellow-text);
+    margin-bottom: var(--space-2);
 }
 
-.case-step dd {
+.case-benefits {
+    list-style: none;
+    display: grid;
+    gap: var(--space-1);
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--yellow);
+    margin-bottom: var(--space-4);
+}
+
+.case-benefits li {
     font-family: var(--font-sans);
     font-size: var(--text-sm);
-    line-height: 1.6;
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.case-who {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
     color: var(--text-secondary);
 }
 
-.case-step-after dd {
-    color: var(--ink);
+/* Cierre de la sección: invitación a revisar los procesos propios. */
+.cases-closing {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-8);
+    margin-top: var(--space-8);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    /* Oscuro en los dos temas, como la banda de indicadores. */
+    background: #0A0A0A;
+    border: 1px solid var(--border);
+    color: #F4F4F5;
+}
+
+.cases-closing-title {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 2.6vw, var(--text-3xl));
+    font-weight: 400;
+    line-height: 1.15;
+    color: #F4F4F5;
+    max-width: 22ch;
+    text-wrap: balance;
+    margin-bottom: var(--space-2);
+}
+
+.cases-closing-desc {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 52ch;
+}
+
+.cases-closing .btn-primary {
+    color: #15110D;
 }
 
 .cases-more {
@@ -179,9 +244,18 @@
     .case-card {
         padding: var(--space-5);
     }
+
+    .cases-closing {
+        padding: var(--space-6) var(--space-5);
+    }
+
+    .cases-closing .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
-/* Al pulsar "Ver los 8 proyectos", las tarjetas nuevas entran una tras
+/* Al pulsar "Ver los 8 casos", las tarjetas nuevas entran una tras
    otra (40ms). Transition + @starting-style: se puede interrumpir. */
 .case-new {
     transition:

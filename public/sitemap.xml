@@ -1,92 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Solo páginas publicadas e indexables. /backup queda fuera (noindex).
+     Las secciones del inicio (#servicios, #casos...) no son páginas aparte. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-                            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-    <!-- Página Principal -->
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
-        <loc>https://abeeflow.com/</loc>
-        <lastmod>2026-01-02</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
-        <xhtml:link rel="alternate" hreflang="es" href="https://abeeflow.com/"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://abeeflow.com/"/>
+        <loc>https://www.abeeflow.com/</loc>
+        <lastmod>2026-12-04</lastmod>
         <image:image>
-            <image:loc>https://abeeflow.com/abeeflow.png</image:loc>
-            <image:title>Abeeflow - Automatización de Procesos con IA</image:title>
-            <image:caption>Logo de Abeeflow, empresa líder en automatización de procesos empresariales</image:caption>
-        </image:image>
-    </url>
-
-    <!-- VetSuite -->
-    <url>
-        <loc>https://abeeflow.com/vetsuite</loc>
-        <lastmod>2026-11-16</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Software a medida y desarrollo web -->
-    <url>
-        <loc>https://abeeflow.com/desarrollo-web</loc>
-        <lastmod>2026-11-16</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-
-    <!-- Sección Servicios -->
-    <url>
-        <loc>https://abeeflow.com/#servicios</loc>
-        <lastmod>2026-01-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Sección Nosotros -->
-    <url>
-        <loc>https://abeeflow.com/#nosotros</loc>
-        <lastmod>2026-01-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-        <image:image>
-            <image:loc>https://abeeflow.com/chris.jpg</image:loc>
-            <image:title>Equipo de Abeeflow</image:title>
+            <image:loc>https://www.abeeflow.com/abeeflow.png</image:loc>
         </image:image>
         <image:image>
-            <image:loc>https://abeeflow.com/esau.jpg</image:loc>
-            <image:title>Equipo de Abeeflow</image:title>
+            <image:loc>https://www.abeeflow.com/maria.jpg</image:loc>
         </image:image>
         <image:image>
-            <image:loc>https://abeeflow.com/maria.jpg</image:loc>
-            <image:title>Equipo de Abeeflow</image:title>
+            <image:loc>https://www.abeeflow.com/chris.jpg</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://www.abeeflow.com/esau.jpg</image:loc>
         </image:image>
     </url>
-
-    <!-- Sección Casos de Éxito -->
     <url>
-        <loc>https://abeeflow.com/#casos</loc>
-        <lastmod>2026-01-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <loc>https://www.abeeflow.com/vetsuite</loc>
+        <lastmod>2026-12-04</lastmod>
     </url>
-
-    <!-- Sección Proceso -->
     <url>
-        <loc>https://abeeflow.com/#proceso</loc>
-        <lastmod>2026-01-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
+        <loc>https://www.abeeflow.com/desarrollo-web</loc>
+        <lastmod>2026-12-04</lastmod>
     </url>
-
-    <!-- Sección Contacto -->
-    <url>
-        <loc>https://abeeflow.com/#contacto</loc>
-        <lastmod>2026-01-02</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
 </urlset>

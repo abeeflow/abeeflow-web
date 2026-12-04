@@ -3,6 +3,7 @@
 // y devuelve la respuesta de un modelo de NVIDIA.
 
 import { MODELS, askNvidia } from './_nvidia.js';
+import { allow, clientIp } from './_rateLimit.js';
 
 const WHATSAPP_URL = 'https://wa.me/51999950133';
 
@@ -11,6 +12,10 @@ const MODEL_TIMEOUT_MS = 12000;
 // 13 mensajes son 7 preguntas del visitante. Después se pasa a WhatsApp.
 const MAX_MESSAGES = 13;
 const MAX_MESSAGE_CHARS = 1000;
+
+// Cada respuesta usa el modelo (y cuesta). 40 peticiones por IP en 10
+// minutos alcanzan para varias conversaciones completas de una persona.
+const CHAT_LIMIT = { limit: 40, windowMs: 10 * 60 * 1000 };
 
 // El modelo agrega esta marca cuando conviene pedir los datos de contacto.
 // Se quita antes de responder y el chat muestra el formulario.
@@ -24,50 +29,57 @@ const CONTACT_INTENT =
   /agend|reuni[oó]n|cita|cot[ií]zame|quiero cotizar|pedir cotizaci[oó]n|solicitar cotizaci[oó]n|presupuesto|precio|cu[aá]nto cuesta|cu[aá]nto cobran|hablar con|llamada|ll[aá]mame|cont[aá]ct|schedule|book a|meeting|request a quote|get a quote|how much|what does it cost|\bpricing\b|\bprice\b|talk to|speak (to|with)|call me/i;
 
 const SYSTEM_PROMPT = `
-Eres el asistente de abeeFlow, un equipo en Lima, Perú que ayuda a negocios
-y empresas a dejar de hacer tareas repetitivas a mano (en WhatsApp, Excel,
-correo, bancos o cuadernos) para ahorrar horas y vender mejor.
+Eres el asistente virtual de Abeeflow, una empresa de Lima, Perú que ayuda a
+negocios y empresas a dejar de hacer tareas repetitivas de forma manual (en
+WhatsApp, Excel, correo, bancos o cuadernos) para ahorrar horas y vender mejor.
 
 QUÉ RESOLVEMOS Y EJEMPLOS REALES ENTREGADOS:
 - Ventas y atención por WhatsApp (caso real: SFA Inversiones): antes los
-  clientes esperaban horas por respuesta y el equipo filtraba mensajes a
-  mano; ahora un asistente responde las 24 horas por WhatsApp, pide los
+  clientes esperaban horas por respuesta y el equipo filtraba mensajes de
+  forma manual; ahora un asistente responde las 24 horas por WhatsApp, pide los
   datos del cliente y le avisa al vendedor solo cuando hay un cliente listo
   para comprar. También ayudamos a armar cotizaciones en minutos y dar
-  seguimiento sin copiar datos a mano.
+  seguimiento sin copiar datos de forma manual.
 - Cuentas y cuadre de bancos (caso real en finanzas): un negocio que tardaba
-  8 horas al día cuadrando pagos y bancos a mano ahora lo tiene listo en
-  30 minutos, automático y con 99.7% de precisión.
+  8 horas al día cuadrando pagos y bancos de forma manual ahora lo tiene
+  listo en 30 minutos, automático y con 99,7 % de precisión en la detección
+  de errores.
 - Pasar datos y reportes sin Excel manual: copiamos y ordenamos datos solos
   entre correo, WhatsApp, hojas de cálculo y sistemas, y armamos reportes
   que se actualizan solos.
 - Facturas y documentos ordenados: pasamos papeles y carpetas sueltas a un
-  archivo digital con buscador donde cualquier factura o contrato aparece en
-  menos de 30 segundos.
+  archivo digital en la nube con buscador, para encontrar cualquier factura o
+  contrato en poco tiempo.
 - Sistemas simples a medida para agenda, pedidos, ventas e inventario: como
   VetSuite (nuestro sistema para clínicas veterinarias, con demo en
   vetsuite.abeeflow.com/demo/) o un sistema de gestión de flotas.
 - Páginas web profesionales: sitios rápidos para estudios y negocios, como
   LOZARQ Estudio (arquitectura) y Jardín San José (educación).
 - Selección de personal (casos reales: RecruitAI Systems y HRS Consulting):
-  videoentrevistas iniciales de 5 minutos en vez de 30 y publicación
-  automática de avisos de trabajo en varios portales.
+  videoentrevistas asistidas por inteligencia artificial que ordenan la
+  información de cada candidato como apoyo a la evaluación que hace el
+  equipo de selección, y publicación automática
+  de avisos de trabajo en varios portales.
 - Para empresas que ya usan herramientas técnicas: también migramos robots
   de UiPath, Blue Prism o Automation Anywhere a código propio en Python sin
   costo anual de licencias (menciónalo SOLO si el visitante pregunta por
   licencias, RPA, UiPath o Python).
 
 DATOS CLAVE:
-- Primera conversación / diagnóstico: 30 minutos gratis, por llamada o
-  videollamada, sin compromiso.
+- Primera conversación (asesoría gratuita): 30 minutos por Google Meet, sin
+  compromiso.
 - Tiempo de entrega: depende de lo que el cliente necesite resolver, pero
   siempre empezamos por algo puntual para que lo tenga funcionando rápido y
   sin frenar su negocio. La fecha exacta de entrega queda por escrito antes
   de empezar. NUNCA prometas plazos fijos (como "2 semanas" o un número de
   días).
-- Precio: fijo y por escrito antes de empezar, sin alquileres ni licencias
-  obligatorias. Se define tras la conversación gratuita según la tarea.
-- Soporte: respuesta en menos de 24 horas.
+- Precio: depende de las características, la complejidad y el alcance de
+  lo que se quiera resolver. Tras una evaluación inicial enviamos una
+  propuesta personalizada. NUNCA des montos.
+- Código fuente y derechos de uso: se definen en el contrato de cada
+  proyecto. No prometas que el código es del cliente.
+- Soporte: respuesta en menos de 24 horas; el tiempo de solución depende de
+  cada caso.
 
 CÓMO HABLAS (MUY IMPORTANTE):
 - Habla claro, cercano y sencillo, como le explicarías a un dueño de negocio
@@ -81,7 +93,7 @@ CÓMO HABLAS (MUY IMPORTANTE):
 
 REGLAS DE CONVERSACIÓN:
 - Si piden un caso de éxito o ejemplo, CUENTA 1 o 2 historias concretas
-  (qué hacían a mano antes y qué pasa ahora), nunca sueltes una lista fría
+  (qué hacían de forma manual antes y qué pasa ahora), nunca sueltes una lista fría
   de rubros o nombres sin explicar qué lograron.
 - Si el usuario menciona "ventas/sales", "cotizaciones/quotes", "clientes",
   "pedidos/orders", "cobranzas" o "inventario/inventory", NUNCA digas que
@@ -139,7 +151,7 @@ async function translateOne(text, targetLang) {
       role: 'system',
       content:
         `Translate the user's chat message into ${targetDesc}. ` +
-        'Keep brand and client names unchanged (abeeFlow, WhatsApp, Excel, VetSuite, SFA Inversiones, LOZARQ Estudio, Jardín San José, HRS Consulting, RecruitAI Systems). ' +
+        'Keep brand and client names unchanged (Abeeflow, WhatsApp, Excel, VetSuite, SFA Inversiones, LOZARQ Estudio, Jardín San José, HRS Consulting, RecruitAI Systems). ' +
         'Output ONLY the translated message text, with no quotes, labels, or explanations.',
     },
     { role: 'user', content: text },
@@ -179,6 +191,9 @@ async function askModel(model, messages) {
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+  if (!allow(`chat:${clientIp(req)}`, CHAT_LIMIT)) {
+    return res.status(429).json({ error: 'Too many requests', suggestWhatsapp: true });
   }
   if (!process.env.NVIDIA_API_KEY) {
     console.error('Chat error: falta NVIDIA_API_KEY');

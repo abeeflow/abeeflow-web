@@ -2,7 +2,7 @@
     padding: var(--space-12) 0 var(--space-10);
 }
 
-/* Cabecera de sección compartida (Servicios, Casos, Preguntas). */
+/* Cabecera de sección compartida (Servicios, Casos, Preguntas...). */
 .section-header {
     text-align: center;
     margin-bottom: var(--space-10);
@@ -22,24 +22,32 @@
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.6;
-    max-width: 560px;
+    max-width: 620px;
     margin: 0 auto;
+    text-wrap: pretty;
 }
 
-/* Aquí el h2 va seguido del título del servicio: menos aire entre ambos. */
-.services-section .section-header {
+/* Servicio principal: automatización e IA, en una caja con sus tres
+   bloques y su botón. */
+.service-main {
+    background: color-mix(in srgb, var(--yellow) 6%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--yellow) 28%, var(--surface));
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+}
+
+.service-main-head {
+    max-width: 680px;
     margin-bottom: var(--space-6);
 }
 
-/* Servicio principal: título y tres tarjetas, sin caja alrededor. */
 .service-main-title {
     font-family: var(--font-display);
-    font-size: clamp(var(--text-2xl), 2.6vw, var(--text-3xl));
+    font-size: clamp(var(--text-2xl), 2.6vw, var(--text-4xl));
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.01em;
     color: var(--ink);
-    text-align: center;
     text-wrap: balance;
     margin-bottom: var(--space-3);
 }
@@ -47,11 +55,8 @@
 .service-main-desc {
     font-family: var(--font-sans);
     font-size: var(--text-base);
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--text-secondary);
-    text-align: center;
-    max-width: 560px;
-    margin: 0 auto var(--space-8);
 }
 
 .service-main-benefits {
@@ -59,6 +64,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-5);
+    margin-bottom: var(--space-6);
 }
 
 .service-main-benefit {
@@ -92,6 +98,7 @@
     font-family: var(--font-sans);
     font-size: var(--text-lg);
     font-weight: 700;
+    line-height: 1.3;
     color: var(--ink);
     margin-bottom: var(--space-2);
 }
@@ -103,100 +110,111 @@
     color: var(--text-secondary);
 }
 
-/* Lo que también hacemos: una fila de texto, sin tarjetas. */
+/* Servicios que complementan: cuatro tarjetas con qué resuelven, qué
+   incluyen y su botón al pie. */
 .services-also {
     margin-top: var(--space-10);
 }
 
 .services-also-title {
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 2.6vw, var(--text-3xl));
+    font-weight: 400;
+    line-height: 1.15;
     color: var(--ink);
-    margin-bottom: var(--space-4);
+    text-align: center;
+    text-wrap: balance;
+    margin-bottom: var(--space-6);
 }
 
-.services-also-list {
+.services-grid {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-6);
-    margin-bottom: var(--space-4);
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
 }
 
-.services-also-item {
+.service-card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--border);
-}
-
-.services-also-name {
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    font-weight: 700;
-    color: var(--ink);
-}
-
-.services-also-desc {
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    color: var(--text-secondary);
-}
-
-/* VetSuite: una franja con su demo. */
-.services-product {
-    margin-top: var(--space-8);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-6);
-    background: var(--bg-warm);
+    padding: var(--space-6);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
-    padding: var(--space-6);
+    transition: border-color 200ms ease;
 }
 
-.services-product-title {
-    font-family: var(--font-display);
-    font-size: var(--text-3xl);
-    font-weight: 400;
-    line-height: 1.1;
+.service-card:hover {
+    border-color: var(--yellow);
+}
+
+.service-card-title {
+    font-family: var(--font-sans);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.3;
     color: var(--ink);
     margin-bottom: var(--space-2);
 }
 
-.services-product-desc {
+.service-card-desc {
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.6;
     color: var(--text-secondary);
-    max-width: 560px;
+    margin-bottom: var(--space-4);
 }
 
-.services-product-actions {
+.service-card-features {
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.service-card-features li {
     display: flex;
-    align-items: center;
-    gap: var(--space-5);
-    flex-shrink: 0;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--ink-soft);
 }
 
-@media (max-width: 1024px) {
-    .services-also-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.service-card-features svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--yellow-hover);
+}
+
+.service-card-note {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--text-secondary);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    margin-bottom: var(--space-4);
+}
+
+/* El botón queda al pie aunque las tarjetas de la fila midan distinto. */
+.service-card-cta {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.services-portfolio {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-8);
 }
 
 @media (max-width: 900px) {
-    .service-main-benefits {
+    .service-main-benefits,
+    .services-grid {
         grid-template-columns: 1fr;
-    }
-
-    .services-product {
-        flex-direction: column;
-        align-items: flex-start;
     }
 }
 
@@ -209,25 +227,12 @@
         margin-bottom: var(--space-8);
     }
 
-    .services-product {
+    .service-main {
         padding: var(--space-5);
     }
 
-    .services-product-actions {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        gap: var(--space-2);
-    }
-
-    .services-product-actions .btn-link-arrow {
-        justify-content: center;
-    }
-}
-
-@media (max-width: 480px) {
-    .services-also-list {
-        grid-template-columns: 1fr;
-        gap: var(--space-4);
+    .service-main-benefit,
+    .service-card {
+        padding: var(--space-5);
     }
 }

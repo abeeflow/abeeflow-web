@@ -10,6 +10,7 @@ const Faq = () => {
       <div className="container">
         <div className="section-header">
           <h2 className="section-title">{t.faq.title}</h2>
+          <p className="section-subtitle">{t.faq.subtitle}</p>
         </div>
         <div className="faq-list">
           {t.faq.items.map((item) => (
