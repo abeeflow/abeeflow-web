@@ -47,6 +47,8 @@ interface ChatWidgetProps {
 }
 
 // Botón flotante que abre el chat con el asistente (api/chat.js).
+// El panel lleva data-lenis-prevent: el scroll suave de la página no toma
+// la rueda del mouse ahí, así la conversación se puede desplazar.
 const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
   const { language, t } = useLanguage();
   const welcomeText = mype ? t.chatWidget.mypeWelcome : t.chatWidget.welcome;
@@ -247,7 +249,7 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
   return (
     <div className={`chat-widget ${tucked && !open ? 'chat-widget-tucked' : ''}`}>
       {open && (
-        <div className="chat-panel" role="dialog" aria-label={t.chatWidget.aria}>
+        <div className="chat-panel" role="dialog" aria-label={t.chatWidget.aria} data-lenis-prevent>
           <div className="chat-panel-header">
             <div className="chat-avatar" aria-hidden="true">
               <svg viewBox="0 0 36 36" width="22" height="22">

@@ -146,6 +146,9 @@
 .chat-thread {
     flex: 1;
     overflow-y: auto;
+    /* Al llegar al final no arrastra la página de fondo. */
+    overscroll-behavior: contain;
+    min-height: 0;
     padding: 16px 14px;
     display: flex;
     flex-direction: column;
