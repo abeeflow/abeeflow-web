@@ -3,6 +3,8 @@ import SectionLink from './SectionLink';
 import './PageIntro.css';
 
 interface PageIntroProps {
+  // Línea corta sobre el título (opcional).
+  kicker?: string;
   title: string;
   subtitle: string;
   cta: string;
@@ -17,7 +19,7 @@ const arrow = (
 );
 
 // Cabecera de las páginas internas (VetSuite, desarrollo web).
-const PageIntro = ({ title, subtitle, cta, ctaHref }: PageIntroProps) => {
+const PageIntro = ({ kicker, title, subtitle, cta, ctaHref }: PageIntroProps) => {
   const { t } = useLanguage();
 
   return (
@@ -29,6 +31,7 @@ const PageIntro = ({ title, subtitle, cta, ctaHref }: PageIntroProps) => {
           </svg>
           {t.pages.back}
         </a>
+        {kicker && <p className="section-kicker">{kicker}</p>}
         <h1 className="page-intro-title">{title}</h1>
         <p className="page-intro-subtitle">{subtitle}</p>
         {ctaHref ? (

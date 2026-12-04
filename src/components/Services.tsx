@@ -12,10 +12,10 @@ const benefitIcons = [
 // Ancla y destino del botón de cada servicio complementario, en el mismo
 // orden que t.services.items. El footer enlaza a estas anclas.
 const serviceLinks = [
-  { id: 'software', href: '/desarrollo-web' },
+  { id: 'software', href: '/desarrollo-web#software' },
   { id: 'datos', href: '#contacto' },
   { id: 'consultoria', href: '#contacto' },
-  { id: 'web', href: '/desarrollo-web' },
+  { id: 'web', href: '/desarrollo-web#sitios-web' },
 ];
 
 const arrow = (

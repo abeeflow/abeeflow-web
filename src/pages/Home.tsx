@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { scrollToSection } from '../lib/motion';
 import { HERO_TICK_MS, useHeroTick } from '../hooks/useHeroTick';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { usePageMeta } from '../hooks/usePageMeta';
 import SectionLink from '../components/SectionLink';
 import HeroHoneycomb from '../components/HeroHoneycomb';
 import Metrics from '../components/Metrics';
@@ -52,6 +53,7 @@ const STACKED_QUERY = '(max-width: 640px)';
 const Home = () => {
   const { t } = useLanguage();
   const h = t.simpleHome;
+  usePageMeta(h.metaTitle, h.metaDescription);
 
   const heroRef = useRef<HTMLElement>(null);
   const { tick, animate } = useHeroTick(heroRef);

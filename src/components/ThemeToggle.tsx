@@ -1,4 +1,5 @@
 import type { Theme } from '../hooks/useTheme';
+import { useLanguage } from '../i18n/LanguageContext';
 import './ThemeToggle.css';
 
 interface ThemeToggleProps {
@@ -7,6 +8,7 @@ interface ThemeToggleProps {
 }
 
 const ThemeToggle = ({ theme, onToggle }: ThemeToggleProps) => {
+  const { t } = useLanguage();
   const isLight = theme === 'light';
 
   return (
@@ -14,7 +16,7 @@ const ThemeToggle = ({ theme, onToggle }: ThemeToggleProps) => {
       type="button"
       className="theme-toggle"
       onClick={onToggle}
-      aria-label={isLight ? 'Activar modo oscuro' : 'Activar modo claro'}
+      aria-label={isLight ? t.nav.toDark : t.nav.toLight}
       aria-pressed={!isLight}
     >
       {isLight ? (

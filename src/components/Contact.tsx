@@ -78,7 +78,7 @@ const Contact = ({ full = false }: ContactProps) => {
                       <img
                         className="team-avatar"
                         src={teamImages[index]}
-                        alt={`${member.name}, ${member.role}`}
+                        alt={t.about.photoAlt.replace('{name}', member.name)}
                         loading="lazy"
                         width="48"
                         height="48"

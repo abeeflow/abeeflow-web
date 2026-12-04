@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { translations, type Language, type Translations } from '../i18n/translations';
 import { CALENDAR_URL, WHATSAPP_URL } from '../lib/links';
+import { privacy } from '../i18n/privacy';
 import './ChatWidget.css';
 
 type Message = {
@@ -375,7 +376,15 @@ const ChatWidget = ({ mype = false }: ChatWidgetProps) => {
                   value={lead.website}
                   onChange={(e) => setLead({ ...lead, website: e.target.value })}
                 />
-                <p className="chat-lead-privacy">{t.chatWidget.lead.privacy}</p>
+                <p className="chat-lead-privacy">
+                  {t.chatWidget.lead.privacy}
+                  {!privacy.es.draft && (
+                    <>
+                      {' '}
+                      <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer">{t.chatWidget.lead.privacyLink}</a>
+                    </>
+                  )}
+                </p>
                 {leadStatus === 'error' && <p className="chat-error" role="alert">{t.chatWidget.lead.error}</p>}
                 <button type="submit" className="chat-cta chat-lead-send" disabled={leadStatus === 'sending'}>
                   {leadStatus === 'sending' ? t.chatWidget.lead.sending : t.chatWidget.lead.send}

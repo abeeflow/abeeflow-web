@@ -11,6 +11,7 @@ import Home from './pages/Home';
 import VetSuitePage from './pages/VetSuitePage';
 import DevPage from './pages/DevPage';
 import BackupPage from './pages/BackupPage';
+import PrivacyPage from './pages/PrivacyPage';
 import { normalizePath } from './lib/paths';
 
 // Páginas internas. Cualquier otra ruta muestra el inicio principal (/).
@@ -19,6 +20,7 @@ const pages: Record<string, ComponentType> = {
   '/desarrollo-web': DevPage,
   // Respaldo de la versión anterior del inicio, sin borrarla.
   '/backup': BackupPage,
+  '/politica-de-privacidad': PrivacyPage,
 };
 
 const SkipLink = () => {

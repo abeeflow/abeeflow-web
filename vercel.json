@@ -30,6 +30,10 @@
     {
       "source": "/Backup",
       "destination": "/backup/index.html"
+    },
+    {
+      "source": "/politica-de-privacidad",
+      "destination": "/politica-de-privacidad/index.html"
     }
   ],
   "headers": [

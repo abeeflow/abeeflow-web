@@ -18,7 +18,9 @@ export const translations = {
       openMenu: 'Abrir menú',
       closeMenu: 'Cerrar menú',
       aria: 'Navegación principal',
-      mobileAria: 'Navegación móvil'
+      mobileAria: 'Navegación móvil',
+      toLight: 'Activar modo claro',
+      toDark: 'Activar modo oscuro'
     },
     // Hero de la versión anterior del inicio (/backup). El verbo cambia
     // cada pocos segundos: cada uno forma una frase completa con el resto.
@@ -89,9 +91,9 @@ export const translations = {
             'Plataformas empresariales escalables.',
             'Aplicaciones web y paneles de administración.',
             'Integraciones con sistemas existentes.',
-            'Arquitectura preparada para gestionar múltiples organizaciones.'
+            'Plataformas que permiten gestionar múltiples empresas desde un mismo sistema.'
           ],
-          note: 'Incluye plataformas de software como servicio (SaaS), que tu equipo usa desde el navegador, sin instalar programas.',
+          note: 'Desarrollamos plataformas de software como servicio (SaaS), accesibles desde el navegador y sin necesidad de instalaciones locales.',
           cta: 'Conoce nuestras soluciones de software'
         },
         {
@@ -140,7 +142,7 @@ export const translations = {
       kicker: 'Tecnología desarrollada por Abeeflow',
       title: 'VetSuite',
       subtitle: 'Gestión veterinaria desde una sola plataforma',
-      desc: 'Gestiona las citas, historias clínicas, ventas e inventarios de tu clínica veterinaria desde una plataforma diseñada para simplificar tus operaciones y mejorar la atención de tus pacientes.',
+      desc: 'Gestiona las citas, historias clínicas, ventas e inventarios de tu clínica veterinaria desde una plataforma diseñada para simplificar tus operaciones, mejorar la gestión clínica y facilitar la atención de tus pacientes.',
       demoNote: 'Explora sus funcionalidades mediante una demostración interactiva.',
       demo: 'Prueba VetSuite',
       more: 'Conoce sus funcionalidades',
@@ -156,7 +158,7 @@ export const translations = {
       back: 'Volver al inicio',
       vetsuite: {
         title: 'VetSuite',
-        subtitle: 'Gestiona las citas, historias clínicas, ventas e inventarios de tu clínica veterinaria desde una plataforma diseñada para simplificar tus operaciones y mejorar la atención de tus pacientes. Explora sus funcionalidades mediante una demostración interactiva.',
+        subtitle: 'Gestiona las citas, historias clínicas, ventas e inventarios de tu clínica veterinaria desde una plataforma diseñada para simplificar tus operaciones, mejorar la gestión clínica y facilitar la atención de tus pacientes. Explora sus funcionalidades mediante una demostración interactiva.',
         featuresTitle: 'Funcionalidades',
         features: [
           { title: 'Agenda y citas', description: 'Organiza las citas, la sala de espera y la agenda diaria de cada veterinario.' },
@@ -173,6 +175,25 @@ export const translations = {
         title: 'Desarrollo de software a medida y sitios web',
         subtitle: 'Sistemas empresariales, plataformas de software como servicio (SaaS) y sitios web profesionales que hemos desarrollado para nuestros clientes.',
         cta: 'Solicita una asesoría gratuita',
+        kicker: 'Portafolio de proyectos',
+        groups: {
+          software: {
+            title: 'Software a medida',
+            desc: 'Sistemas empresariales y plataformas desarrollados según los procesos de cada cliente.',
+            productCategory: 'Producto propio',
+            productDesc: 'Plataforma de gestión para clínicas veterinarias desarrollada por Abeeflow: citas, historias clínicas, ventas e inventarios.',
+            productLink: 'Conoce VetSuite'
+          },
+          web: {
+            title: 'Diseño y desarrollo de sitios web',
+            desc: 'Sitios web profesionales que fortalecen la presencia digital de empresas e instituciones.'
+          },
+          automation: {
+            title: 'Automatización e inteligencia artificial',
+            desc: 'Los proyectos de automatización de procesos e inteligencia artificial se presentan en los casos de éxito del inicio.',
+            link: 'Ver casos de éxito'
+          }
+        },
         metaTitle: 'Desarrollo de software a medida y sitios web | Abeeflow',
         metaDescription: 'Desarrollo de sistemas empresariales, plataformas de software como servicio (SaaS) y sitios web profesionales en Perú. Conoce nuestro portafolio.'
       }
@@ -191,8 +212,8 @@ export const translations = {
       subtitle: 'Te acompañamos desde la identificación de tus necesidades hasta la implementación y operación de la solución tecnológica.',
       steps: [
         { number: '01', title: 'Evaluación de necesidades', description: 'Conocemos los procesos de tu empresa, identificamos oportunidades de mejora y evaluamos cómo la tecnología puede optimizar tus operaciones.' },
-        { number: '02', title: 'Implementación piloto', description: 'Cuando el proyecto lo permite, validamos la solución en un proceso de tu empresa, con un alcance, plazo y costo previamente definidos, antes de avanzar con una implementación de mayor alcance.' },
-        { number: '03', title: 'Implementación y acompañamiento', description: 'Extendemos la solución a los procesos acordados y brindamos acompañamiento técnico, monitoreo y mantenimiento según las condiciones del servicio contratado.' }
+        { number: '02', title: 'Implementación piloto', description: 'Cuando el proyecto lo permite, realizamos una implementación piloto con un alcance, plazo y costo definidos. Así puedes evaluar los resultados antes de ampliar la solución.' },
+        { number: '03', title: 'Implementación y acompañamiento', description: 'Implementamos la solución en los procesos acordados y brindamos acompañamiento técnico, monitoreo y mantenimiento según las condiciones del servicio contratado.' }
       ],
       cta: 'Inicia tu transformación digital'
     },
@@ -279,8 +300,10 @@ export const translations = {
       paragraphs: [
         'Somos una empresa especializada en automatización, inteligencia artificial y desarrollo de software, comprometida con la transformación digital de los negocios.',
         'Acompañamos a empresas de diferentes tamaños y sectores, desde emprendimientos y microempresas hasta grandes organizaciones, desarrollando soluciones adaptadas a sus necesidades operativas y objetivos empresariales.',
-        'Diseñamos soluciones tecnológicas sostenibles, orientadas a generar valor, optimizar recursos y facilitar el crecimiento de nuestros clientes mediante buenas prácticas de ingeniería de software.'
+        'Diseñamos soluciones tecnológicas seguras, escalables y mantenibles, orientadas a optimizar recursos y acompañar el crecimiento de nuestros clientes mediante buenas prácticas de ingeniería de software.'
       ],
+      // Texto alternativo de cada foto. El nombre y el cargo ya se leen al lado.
+      photoAlt: 'Fotografía de {name}',
       teamTitle: 'Nuestro equipo',
       teamSubtitle: 'Profesionales especializados en tecnología, innovación y desarrollo de soluciones empresariales, comprometidos con generar valor en cada proyecto.',
       team: [
@@ -301,7 +324,7 @@ export const translations = {
         { q: '¿Puedo comenzar automatizando un solo proceso?', a: 'Sí. Podemos evaluar un proceso específico y definir una implementación inicial que permita validar sus beneficios antes de ampliar el alcance.' },
         { q: '¿Cuánto cuesta implementar una solución tecnológica?', a: 'El costo depende de las características, complejidad y alcance del proyecto. Realizamos una evaluación inicial para determinar la solución adecuada y elaborar una propuesta personalizada.' },
         { q: '¿Qué sucede si mi empresa ya cuenta con robots de software?', a: 'Evaluamos tus automatizaciones existentes para identificar alternativas que permitan optimizar su funcionamiento y reducir la dependencia de plataformas comerciales.' },
-        { q: '¿Cuánto tiempo demora implementar una solución?', a: 'El plazo depende de la complejidad y el alcance del proyecto. Antes de iniciar, establecemos las actividades y los tiempos correspondientes.' },
+        { q: '¿Cuánto tiempo toma implementar una solución tecnológica?', a: 'El plazo depende de la complejidad y el alcance del proyecto. Antes de iniciar, establecemos las actividades y los tiempos correspondientes.' },
         { q: '¿Mi empresa será propietaria del código fuente?', a: 'La entrega del código fuente, la documentación y los derechos de uso se establecen según las características del proyecto y las condiciones contractuales acordadas.' },
         { q: '¿Cómo protegen la información de mi empresa?', a: 'Definimos medidas de protección de la información según las características y necesidades de cada proyecto, considerando buenas prácticas de seguridad y control de accesos.' },
         { q: '¿Qué sucede después de implementar la solución?', a: 'Podemos brindar acompañamiento técnico, soporte, monitoreo y mantenimiento según las condiciones del servicio contratado.' },
@@ -311,7 +334,7 @@ export const translations = {
     contact: {
       kicker: 'Hablemos de tu proyecto',
       title: 'Impulsemos juntos tu negocio',
-      subtitle: 'Cuéntanos qué necesita tu empresa y exploremos cómo nuestras soluciones tecnológicas pueden ayudarte a optimizar tus procesos, resolver desafíos y alcanzar tus objetivos.',
+      subtitle: 'Cuéntanos qué necesita tu empresa. Juntos identificaremos las soluciones tecnológicas que pueden ayudarte a optimizar tus procesos y alcanzar tus objetivos.',
       complement: 'Agenda una reunión gratuita de 30 minutos, sin compromiso.',
       featuresLabel: 'Información de la reunión',
       features: ['Duración: 30 minutos', 'Modalidad: Google Meet', 'Sin compromiso comercial'],
@@ -341,7 +364,8 @@ export const translations = {
       ],
       // {year} se reemplaza por el año actual.
       copyright: '© {year} Abeeflow. Todos los derechos reservados.',
-      tagline: 'Hecho con miel y código en Lima, Perú.'
+      tagline: 'Hecho con miel y código en Lima, Perú.',
+      privacy: 'Política de privacidad'
     },
     chatWidget: {
       aria: 'Conversación con Abeeflow',
@@ -363,6 +387,7 @@ export const translations = {
         contact: 'Correo electrónico o WhatsApp',
         need: 'Cuéntanos sobre tu proyecto (opcional)',
         privacy: 'Usaremos estos datos solo para responder tu consulta.',
+        privacyLink: 'Política de privacidad',
         send: 'Enviar consulta',
         sending: 'Enviando…',
         invalidName: 'Escribe tu nombre y apellido.',
@@ -392,6 +417,9 @@ export const translations = {
       }
     },
     simpleHome: {
+      // Título y descripción del inicio (el título en español es el aprobado para SEO).
+      metaTitle: 'Abeeflow | Automatización de procesos, IA y software a medida en Perú',
+      metaDescription: 'Optimiza tu negocio con Abeeflow. Automatización de procesos, inteligencia artificial y desarrollo de software a medida en Perú. Solicita una asesoría gratuita.',
       hero: {
         kicker: 'Tecnología diseñada para tu negocio',
         lead: 'Simplificamos tus operaciones',
@@ -465,7 +493,9 @@ export const translations = {
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       aria: 'Main navigation',
-      mobileAria: 'Mobile navigation'
+      mobileAria: 'Mobile navigation',
+      toLight: 'Switch to light mode',
+      toDark: 'Switch to dark mode'
     },
     hero: {
       words: ['We automate', 'We optimize', 'We simplify', 'We digitize'],
@@ -533,9 +563,9 @@ export const translations = {
             'Scalable business platforms.',
             'Web applications and admin panels.',
             'Integrations with existing systems.',
-            'Architecture ready to manage multiple organizations.'
+            'Platforms that let you manage multiple companies from a single system.'
           ],
-          note: 'Includes software as a service (SaaS) platforms your team uses from the browser, with nothing to install.',
+          note: 'We build software as a service (SaaS) platforms, accessible from the browser with no local installation required.',
           cta: 'Explore our software solutions'
         },
         {
@@ -584,7 +614,7 @@ export const translations = {
       kicker: 'Technology built by Abeeflow',
       title: 'VetSuite',
       subtitle: 'Veterinary management from a single platform',
-      desc: 'Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a platform designed to simplify your operations and improve patient care.',
+      desc: 'Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a platform designed to simplify your operations, strengthen clinical management, and make patient care easier.',
       demoNote: 'Explore its features with an interactive demo.',
       demo: 'Try VetSuite',
       more: 'See its features',
@@ -600,7 +630,7 @@ export const translations = {
       back: 'Back to home',
       vetsuite: {
         title: 'VetSuite',
-        subtitle: 'Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a platform designed to simplify your operations and improve patient care. Explore its features with an interactive demo.',
+        subtitle: 'Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a platform designed to simplify your operations, strengthen clinical management, and make patient care easier. Explore its features with an interactive demo.',
         featuresTitle: 'Features',
         features: [
           { title: 'Schedule and appointments', description: 'Organize appointments, the waiting room, and each veterinarian’s daily schedule.' },
@@ -617,6 +647,25 @@ export const translations = {
         title: 'Custom software and website development',
         subtitle: 'Business systems, software as a service (SaaS) platforms, and professional websites we have built for our clients.',
         cta: 'Request a free consultation',
+        kicker: 'Project portfolio',
+        groups: {
+          software: {
+            title: 'Custom software',
+            desc: 'Business systems and platforms built around each client’s processes.',
+            productCategory: 'Own product',
+            productDesc: 'A management platform for veterinary clinics built by Abeeflow: appointments, medical records, sales, and inventory.',
+            productLink: 'Learn about VetSuite'
+          },
+          web: {
+            title: 'Website design and development',
+            desc: 'Professional websites that strengthen the online presence of companies and institutions.'
+          },
+          automation: {
+            title: 'Automation and artificial intelligence',
+            desc: 'Our process automation and artificial intelligence projects are featured in the success stories on the home page.',
+            link: 'See success stories'
+          }
+        },
         metaTitle: 'Custom software and website development | Abeeflow',
         metaDescription: 'Business systems, software as a service (SaaS) platforms, and professional websites built in Peru. See our portfolio.'
       }
@@ -635,8 +684,8 @@ export const translations = {
       subtitle: 'We support you from identifying your needs to implementing and running the technology solution.',
       steps: [
         { number: '01', title: 'Needs assessment', description: 'We learn about your company’s processes, identify improvement opportunities, and assess how technology can optimize your operations.' },
-        { number: '02', title: 'Pilot implementation', description: 'When the project allows it, we validate the solution on one of your processes, with a scope, timeline, and cost agreed in advance, before moving to a larger implementation.' },
-        { number: '03', title: 'Implementation and support', description: 'We extend the solution to the agreed processes and provide technical support, monitoring, and maintenance under the terms of the contracted service.' }
+        { number: '02', title: 'Pilot implementation', description: 'When the project allows it, we run a pilot implementation with a defined scope, timeline, and cost, so you can evaluate the results before expanding the solution.' },
+        { number: '03', title: 'Implementation and support', description: 'We implement the solution in the agreed processes and provide technical support, monitoring, and maintenance under the terms of the contracted service.' }
       ],
       cta: 'Start your digital transformation'
     },
@@ -723,8 +772,9 @@ export const translations = {
       paragraphs: [
         'We are a company specialized in automation, artificial intelligence, and software development, committed to the digital transformation of businesses.',
         'We work with companies of different sizes and industries, from startups and micro-businesses to large organizations, building solutions tailored to their operational needs and business goals.',
-        'We design sustainable technology solutions that create value, optimize resources, and help our clients grow, following good software engineering practices.'
+        'We design secure, scalable, and maintainable technology solutions that optimize resources and support our clients’ growth through sound software engineering practices.'
       ],
+      photoAlt: 'Photo of {name}',
       teamTitle: 'Our team',
       teamSubtitle: 'Professionals specialized in technology, innovation, and business solution development, committed to creating value in every project.',
       team: [
@@ -745,7 +795,7 @@ export const translations = {
         { q: 'Can I start by automating a single process?', a: 'Yes. We can assess a specific process and define an initial implementation to validate its benefits before expanding the scope.' },
         { q: 'How much does it cost to implement a technology solution?', a: 'The cost depends on the project’s characteristics, complexity, and scope. We carry out an initial assessment to define the right solution and prepare a tailored proposal.' },
         { q: 'What if my company already has software robots?', a: 'We assess your existing automations to identify options that optimize how they work and reduce dependence on commercial platforms.' },
-        { q: 'How long does it take to implement a solution?', a: 'The timeline depends on the project’s complexity and scope. Before we start, we set out the activities and their timelines.' },
+        { q: 'How long does it take to implement a technology solution?', a: 'The timeline depends on the project’s complexity and scope. Before we start, we set out the activities and their timelines.' },
         { q: 'Will my company own the source code?', a: 'Delivery of the source code, documentation, and usage rights is defined according to the project’s characteristics and the agreed contract terms.' },
         { q: 'How do you protect my company’s information?', a: 'We define information protection measures according to each project’s characteristics and needs, following good security and access control practices.' },
         { q: 'What happens after the solution is implemented?', a: 'We can provide technical support, help desk, monitoring, and maintenance under the terms of the contracted service.' },
@@ -755,7 +805,7 @@ export const translations = {
     contact: {
       kicker: 'Let’s talk about your project',
       title: 'Let’s grow your business together',
-      subtitle: 'Tell us what your company needs and let’s explore how our technology solutions can help you optimize your processes, solve challenges, and reach your goals.',
+      subtitle: 'Tell us what your company needs. Together, we’ll identify the technology solutions that can help you optimize your processes and reach your goals.',
       complement: 'Book a free 30-minute meeting, with no commitment.',
       featuresLabel: 'Meeting details',
       features: ['Length: 30 minutes', 'Format: Google Meet', 'No sales commitment'],
@@ -784,7 +834,8 @@ export const translations = {
         'Contact'
       ],
       copyright: '© {year} Abeeflow. All rights reserved.',
-      tagline: 'Made with honey and code in Lima, Peru.'
+      tagline: 'Made with honey and code in Lima, Peru.',
+      privacy: 'Privacy policy'
     },
     chatWidget: {
       aria: 'Conversation with Abeeflow',
@@ -805,6 +856,7 @@ export const translations = {
         contact: 'Email or WhatsApp',
         need: 'Tell us about your project (optional)',
         privacy: 'We’ll only use this information to answer your inquiry.',
+        privacyLink: 'Privacy policy',
         send: 'Send inquiry',
         sending: 'Sending…',
         invalidName: 'Enter your full name.',
@@ -832,6 +884,8 @@ export const translations = {
       }
     },
     simpleHome: {
+      metaTitle: 'Abeeflow | Process automation, AI and custom software in Peru',
+      metaDescription: 'Optimize your business with Abeeflow. Process automation, artificial intelligence, and custom software development in Peru. Request a free consultation.',
       hero: {
         kicker: 'Technology designed for your business',
         lead: 'We simplify your operations',

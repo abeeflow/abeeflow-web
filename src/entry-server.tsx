@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
 import { translations } from './i18n/translations';
+import { privacy } from './i18n/privacy';
 
 // Genera en el build el HTML de cada página (scripts/prerender.mjs), para
 // que buscadores y vistas previas lean el mismo contenido que ve una
@@ -16,11 +17,7 @@ export const render = (path: string) =>
 
 const es = translations.es;
 
-const HOME = {
-  title: 'Abeeflow | Automatización de procesos, IA y software a medida en Perú',
-  description:
-    'Optimiza tu negocio con Abeeflow. Automatización de procesos, inteligencia artificial y desarrollo de software a medida en Perú. Solicita una asesoría gratuita.',
-};
+const HOME = { title: es.simpleHome.metaTitle, description: es.simpleHome.metaDescription };
 
 // Título, descripción e indexación de cada página publicada.
 export const pages = [
@@ -29,4 +26,6 @@ export const pages = [
   { path: '/desarrollo-web', title: es.pages.dev.metaTitle, description: es.pages.dev.metaDescription, index: true },
   // Respaldo de la versión anterior: se puede abrir, pero no se indexa.
   { path: '/backup', title: 'Abeeflow | Versión anterior del inicio', description: HOME.description, index: false },
+  // Se indexa cuando deja de ser borrador (privacy.es.draft = false).
+  { path: '/politica-de-privacidad', title: privacy.es.metaTitle, description: privacy.es.metaDescription, index: !privacy.es.draft },
 ];

@@ -2,6 +2,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import BeeLogo from './BeeLogo';
 import SectionLink from './SectionLink';
 import { WHATSAPP_URL } from '../lib/links';
+import { privacy } from '../i18n/privacy';
 import './Footer.css';
 
 interface FooterProps {
@@ -11,8 +12,8 @@ interface FooterProps {
 }
 
 // Anclas de cada enlace, en el mismo orden que los textos.
-const serviceAnchors = ['#automatizacion', '#automatizacion', '#software', '#datos', '#consultoria', '#web'];
-const companyAnchors = ['#nosotros', '#equipo', '#casos', '#proceso', '#contacto'];
+const serviceAnchors = ['/#automatizacion', '/#automatizacion', '/#software', '/#datos', '/#consultoria', '/#web'];
+const companyAnchors = ['/#nosotros', '/#equipo', '/#casos', '/#proceso', '/#contacto'];
 
 const Footer = ({ mype = false }: FooterProps) => {
   const { t } = useLanguage();
@@ -78,6 +79,11 @@ const Footer = ({ mype = false }: FooterProps) => {
           {/* El año sale del reloj de quien visita; el HTML generado en el
               build puede traer otro, por eso no se compara al hidratar. */}
           <p suppressHydrationWarning>{t.footer.copyright.replace('{year}', String(year))}</p>
+          {/* El enlace aparece cuando la política deja de ser borrador
+              (privacy.es.draft = false, tras la validación legal). */}
+          {!privacy.es.draft && (
+            <a href="/politica-de-privacidad" className="footer-legal">{t.footer.privacy}</a>
+          )}
           <p className="footer-tagline">{t.footer.tagline}</p>
         </div>
       </div>

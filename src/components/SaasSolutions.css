@@ -4,7 +4,8 @@
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* Dos proyectos por grupo: dos columnas, sin huecos. */
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-5);
     align-items: stretch;
 }
@@ -128,4 +129,18 @@
     .projects-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* Portafolio por grupos: título y una línea que explica cada grupo. */
+.projects-group-desc {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin: calc(var(--space-3) * -1) 0 var(--space-5);
+}
+
+.projects-section + .projects-section {
+    padding-top: var(--space-4);
 }

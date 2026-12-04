@@ -49,7 +49,7 @@ const Header = () => {
 
   const sectionItems = sections.map((id) => (
     <li key={id}>
-      <SectionLink href={`#${id}`} onNavigate={closeMobileMenu}>{t.nav[id]}</SectionLink>
+      <SectionLink href={`/#${id}`} onNavigate={closeMobileMenu}>{t.nav[id]}</SectionLink>
     </li>
   ));
 
@@ -78,7 +78,7 @@ const Header = () => {
           <button className="lang-toggle" onClick={toggleLang} aria-label={langAria}>
             {langLabels}
           </button>
-          <SectionLink href="#contacto" className="btn-primary nav-cta">
+          <SectionLink href="/#contacto" className="btn-primary nav-cta">
             {t.nav.cta}
           </SectionLink>
         </div>
@@ -105,10 +105,10 @@ const Header = () => {
           </li>
           {sectionItems}
           <li>
-            <SectionLink href="#contacto" onNavigate={closeMobileMenu}>{t.nav.contacto}</SectionLink>
+            <SectionLink href="/#contacto" onNavigate={closeMobileMenu}>{t.nav.contacto}</SectionLink>
           </li>
           <li className="mobile-cta">
-            <SectionLink href="#contacto" className="btn-primary" onNavigate={closeMobileMenu}>
+            <SectionLink href="/#contacto" className="btn-primary" onNavigate={closeMobileMenu}>
               {t.nav.cta}
             </SectionLink>
           </li>

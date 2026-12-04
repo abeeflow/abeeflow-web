@@ -158,3 +158,19 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Enlace legal en la franja inferior. */
+.footer-legal {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+    transition: color 200ms ease;
+}
+
+.footer-legal:hover {
+    color: var(--yellow-hover);
+}
