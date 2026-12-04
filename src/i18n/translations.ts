@@ -563,9 +563,9 @@ export const translations = {
             'Scalable business platforms.',
             'Web applications and admin panels.',
             'Integrations with existing systems.',
-            'Platforms that let you manage multiple companies from a single system.'
+            'Platforms that enable multiple companies to be managed within a single system.'
           ],
-          note: 'We build software as a service (SaaS) platforms, accessible from the browser with no local installation required.',
+          note: 'We develop Software as a Service (SaaS) platforms that are accessible through a web browser, without requiring local installations.',
           cta: 'Explore our software solutions'
         },
         {
@@ -614,7 +614,7 @@ export const translations = {
       kicker: 'Technology built by Abeeflow',
       title: 'VetSuite',
       subtitle: 'Veterinary management from a single platform',
-      desc: 'Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a platform designed to simplify your operations, strengthen clinical management, and make patient care easier.',
+      desc: "Manage your veterinary clinic's appointments, medical records, sales, and inventory from a single platform designed to simplify your operations, improve clinical management, and facilitate patient care.",
       demoNote: 'Explore its features with an interactive demo.',
       demo: 'Try VetSuite',
       more: 'See its features',
@@ -630,7 +630,7 @@ export const translations = {
       back: 'Back to home',
       vetsuite: {
         title: 'VetSuite',
-        subtitle: 'Manage your veterinary clinic’s appointments, medical records, sales, and inventory from a platform designed to simplify your operations, strengthen clinical management, and make patient care easier. Explore its features with an interactive demo.',
+        subtitle: "Manage your veterinary clinic's appointments, medical records, sales, and inventory from a single platform designed to simplify your operations, improve clinical management, and facilitate patient care. Explore its features with an interactive demo.",
         featuresTitle: 'Features',
         features: [
           { title: 'Schedule and appointments', description: 'Organize appointments, the waiting room, and each veterinarian’s daily schedule.' },
@@ -684,8 +684,8 @@ export const translations = {
       subtitle: 'We support you from identifying your needs to implementing and running the technology solution.',
       steps: [
         { number: '01', title: 'Needs assessment', description: 'We learn about your company’s processes, identify improvement opportunities, and assess how technology can optimize your operations.' },
-        { number: '02', title: 'Pilot implementation', description: 'When the project allows it, we run a pilot implementation with a defined scope, timeline, and cost, so you can evaluate the results before expanding the solution.' },
-        { number: '03', title: 'Implementation and support', description: 'We implement the solution in the agreed processes and provide technical support, monitoring, and maintenance under the terms of the contracted service.' }
+        { number: '02', title: 'Pilot implementation', description: 'When the project allows, we carry out a pilot implementation with a defined scope, timeline, and cost. This allows you to evaluate the results before expanding the solution.' },
+        { number: '03', title: 'Implementation and support', description: 'We implement the solution across the agreed processes and provide technical support, monitoring, and maintenance according to the contracted service terms.' }
       ],
       cta: 'Start your digital transformation'
     },
@@ -772,7 +772,7 @@ export const translations = {
       paragraphs: [
         'We are a company specialized in automation, artificial intelligence, and software development, committed to the digital transformation of businesses.',
         'We work with companies of different sizes and industries, from startups and micro-businesses to large organizations, building solutions tailored to their operational needs and business goals.',
-        'We design secure, scalable, and maintainable technology solutions that optimize resources and support our clients’ growth through sound software engineering practices.'
+        "We design secure, scalable, and maintainable technology solutions focused on optimizing resources and supporting our clients' growth through software engineering best practices."
       ],
       photoAlt: 'Photo of {name}',
       teamTitle: 'Our team',
@@ -805,7 +805,7 @@ export const translations = {
     contact: {
       kicker: 'Let’s talk about your project',
       title: 'Let’s grow your business together',
-      subtitle: 'Tell us what your company needs. Together, we’ll identify the technology solutions that can help you optimize your processes and reach your goals.',
+      subtitle: 'Tell us what your business needs. Together, we will identify technology solutions that can help you optimize your processes and achieve your business goals.',
       complement: 'Book a free 30-minute meeting, with no commitment.',
       featuresLabel: 'Meeting details',
       features: ['Length: 30 minutes', 'Format: Google Meet', 'No sales commitment'],
